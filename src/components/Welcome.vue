@@ -9,7 +9,7 @@
 	<template #descriptionPart>
 		<figure class="exampleFigure">
 			<ImageZoomer is-ai :title="t( 'welcome.imageTitle' )">
-				<AniImage :alt="t( 'welcome.imageTitle' )" has-animation :src="welcomeImg" />
+				<AniImage :alt="t( 'welcome.imageTitle' )" fetchpriority="high" has-animation loading="eager" :src="welcomeImg" />
 			</ImageZoomer>
 		</figure>
 		<h2 id="willkommen">{{ t( "welcome.heading" ) }}</h2>

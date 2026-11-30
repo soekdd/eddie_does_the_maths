@@ -74,7 +74,7 @@ import {
 import { useDisplay } from "vuetify";
 import { useI18n } from "@/utils/i18n.mjs";
 import AniImage from "@/components/AniImage.vue";
-import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
+import { imageDimensionsByOriginal, thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 
 const props = defineProps( {
 	title:    { type: String, default: "" },
@@ -120,7 +120,7 @@ function replaceImageSourcesWithThumbnails( vnode ) {
 
 	if ( thumbnailSource ) {
 		return cloneVNode(
-			vnode, { src: thumbnailSource }, children
+			vnode, { ...imageDimensionsByOriginal[ originalSource ], ...vnode.props, src: thumbnailSource }, children
 		);
 	}
 

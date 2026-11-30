@@ -18,6 +18,8 @@ const thumbnailPublicDirectory = path.join(
 	projectRoot, "public", "thumbnails"
 );
 const THUMBNAIL_WIDTH_PX = 360;
+const THUMBNAIL_QUALITY = 70;
+const ICON_WIDTH_PX = 64;
 
 // vite.config.js
 
@@ -98,6 +100,7 @@ async function thumbnailNeedsUpdate( sourcePath, thumbnailPath ) {
 
 function imageThumbnailPlugin() {
 	let sourceImages = [];
+	const imageDimensions = new Map();
 
 	return {
 		name: "eddie-image-thumbnails",
@@ -108,21 +111,34 @@ function imageThumbnailPlugin() {
 				onlyFiles: true
 			} );
 
+			// Regenerate cached thumbnails when encoder settings change, even if source mtimes do not.
+			const settingsPath = path.join( thumbnailPublicDirectory, ".settings.json" );
+			const settings = JSON.stringify( { width: THUMBNAIL_WIDTH_PX, quality: THUMBNAIL_QUALITY, iconWidth: ICON_WIDTH_PX } );
+			const previousSettings = await fs.promises.readFile( settingsPath, "utf8" ).catch( () => "" );
+			const settingsChanged = previousSettings !== settings;
+
 			await Promise.all( sourceImages.map( async( sourcePath ) => {
 				const relativePath = toPosixPath( path.relative( sourceImagesDirectory, sourcePath ) );
 				const thumbnailPath = path.join( thumbnailPublicDirectory, relativePath );
+				const metadata = await sharp( sourcePath ).metadata();
+				const swapAxes = metadata.orientation >= 5 && metadata.orientation <= 8;
+				imageDimensions.set( sourcePath, {
+					width: swapAxes ? metadata.height : metadata.width,
+					height: swapAxes ? metadata.width : metadata.height
+				} );
 
-				if ( ! await thumbnailNeedsUpdate( sourcePath, thumbnailPath ) ) {
+				if ( !settingsChanged && ! await thumbnailNeedsUpdate( sourcePath, thumbnailPath ) ) {
 					return;
 				}
 
 				await fs.promises.mkdir( path.dirname( thumbnailPath ), { recursive: true } );
 				await sharp( sourcePath )
 					.rotate()
-					.resize( { width: THUMBNAIL_WIDTH_PX, withoutEnlargement: true } )
-					.webp( { quality: 82 } )
+					.resize( { width: relativePath === "images/favicon.webp" ? ICON_WIDTH_PX : THUMBNAIL_WIDTH_PX, withoutEnlargement: true } )
+					.webp( { quality: THUMBNAIL_QUALITY } )
 					.toFile( thumbnailPath );
 			} ) );
+			await fs.promises.writeFile( settingsPath, settings );
 		},
 		resolveId( id ) {
 			return id === thumbnailVirtualModuleId ? resolvedThumbnailVirtualModuleId : null;
@@ -139,11 +155,14 @@ function imageThumbnailPlugin() {
 
 				return `[ image${index} ]: thumbnailBasePath + ${JSON.stringify( relativePath )}`;
 			} );
+			const dimensions = sourceImages.map( ( sourcePath, index ) =>
+				`[ image${index} ]: ${JSON.stringify( imageDimensions.get( sourcePath ) )}` );
 
 			return [
 				...imports,
 				"const thumbnailBasePath = import.meta.env.BASE_URL + \"thumbnails/\";",
-				`export const thumbnailByOriginal = Object.freeze( { ${entries.join( ", " )} } );`
+				`export const thumbnailByOriginal = Object.freeze( { ${entries.join( ", " )} } );`,
+				`export const imageDimensionsByOriginal = Object.freeze( { ${dimensions.join( ", " )} } );`
 			].join( "\n" );
 		}
 	};

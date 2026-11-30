@@ -209,7 +209,7 @@ export function parseLocalizedNumber( raw,
 
 function setHtmlLanguage( value ) {
 	if ( typeof document !== "undefined" ) {
-		document.documentElement.lang = value;
+		document.documentElement.lang = value === "se" ? "sv" : value;
 	}
 }
 

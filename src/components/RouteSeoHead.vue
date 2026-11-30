@@ -9,7 +9,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "@/utils/i18n.mjs";
 import {
-	normalizeSeoText, resolveRouteMetaDescription, resolveRouteMetaTitle
+	normalizeSeoText, resolveLocaleFromPath, resolveRouteMetaDescription, resolveRouteMetaTitle
 } from "@/router.js";
 
 const route = useRoute();
@@ -24,6 +24,7 @@ const pageTitle = computed( () => {
 const pageDescription = computed( () => normalizeSeoText( resolveRouteMetaDescription( route, locale.value ) ) );
 
 useHead( () => ( {
+	htmlAttrs: { lang: resolveLocaleFromPath( route.path ) === "se" ? "sv" : resolveLocaleFromPath( route.path ) },
 	title: pageTitle.value,
 	meta:  [
 		{

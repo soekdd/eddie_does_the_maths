@@ -37,7 +37,7 @@
 					:title="t( 'app.home' )"
 					:to="homeLinkTarget"
 				>
-					<img :alt="t( 'app.home' )" class="homeBadgeIcon" :src="favicon" />
+					<img alt="" class="homeBadgeIcon" height="32" :src="homeIcon" width="32" />
 				</router-link>
 				<!-- <div v-else-if="shortText" class="badge">{{ shortText }}</div> -->
 				<template v-if="showFormalTitle">
@@ -52,6 +52,7 @@
 									<template v-if="difficultyIcon">
 										<v-tooltip
 											v-if="hasMounted"
+											:aria-label="difficultyLabel"
 											location="bottom"
 											:text="difficultyLabel"
 										>
@@ -372,6 +373,7 @@ import {
 	contentRoutes, localizePath, resolveLocaleFromPath, resolveRouteMetaTitle, stripLocalePrefix
 } from "@/router.js";
 import favicon from "../images/favicon.webp";
+import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 import EinsteinHatFill from "./EinsteinHatFill.vue";
 import ForumThreadPocketBase from "./ForumThreadPocketBase.vue";
 import MarkdownDownload from "./MarkdownDownload.vue";
@@ -399,13 +401,15 @@ const slots = useSlots();
 const route = useRoute();
 const router = useRouter();
 const hasMounted = ref( false );
+const homeIcon = thumbnailByOriginal[ favicon ] || favicon;
 
 // Vuetify's built-in "mobile" flag defaults to < lg (1280px), which is too wide for our
 // header-wrapping case. Match the app's existing "mobile-ish" breakpoint (see eddie.css).
 const isMobile = computed( () => hasMounted.value ? width.value < 860 : false );
 const appBarHeight = computed( () => isMobile.value ? 122 : 72 );
 const uiLocale = computed( () => locale.value === "en" ? "en-US" : "de-DE" );
-const fileDate = computed( () => new Date( props.vueDate ).toLocaleString( uiLocale.value ) );
+// Use the same time zone during SSG and hydration, regardless of the reader's OS.
+const fileDate = computed( () => new Date( props.vueDate ).toLocaleString( uiLocale.value, { timeZone: "Europe/Berlin" } ) );
 const errorMessage = computed( () => {
 	if ( route.meta?.error === true ) {
 		return t( "app.knownError" );

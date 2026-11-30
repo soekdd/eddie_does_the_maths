@@ -1,6 +1,6 @@
 <template>
 <span class="aniImage">
-	<img :alt :loading :src="imageSource" />
+	<img :alt :fetchpriority :height="imageDimensions?.height" :loading :src="imageSource" :width="imageDimensions?.width" />
 	<video
 		v-if="videoUrl"
 		ref="videoRef"
@@ -25,14 +25,15 @@
 import {
 	computed, onBeforeUnmount, onMounted, ref, watch
 } from "vue";
-import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
+import { imageDimensionsByOriginal, thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 
 const props = defineProps( {
 	src:          { type: String, required: true },
 	thumbnail:    { type: Boolean, default: false },
 	hasAnimation: { type: Boolean, default: false },
 	alt:          { type: String, default: "" },
-	loading:      { type: String, default: "lazy" }
+	loading:      { type: String, default: "lazy" },
+	fetchpriority: { type: String, default: "auto" }
 } );
 
 const images = import.meta.glob( "../**/*.webp", { eager: true, import: "default" } );
@@ -41,6 +42,7 @@ const animationByImage = Object.fromEntries( Object.entries( images )
 	.map( ( [ path, imageUrl ] ) => [ imageUrl, animations[ path.replace( /\.webp$/, ".mp4" ) ] ] )
 	.filter( ( [ , animationUrl ] ) => animationUrl ) );
 const imageSource = computed( () => props.thumbnail ? thumbnailByOriginal[ props.src ] || props.src : props.src );
+const imageDimensions = computed( () => imageDimensionsByOriginal[ props.src ] );
 
 const mounted = ref( false );
 const videoRef = ref( null );
