@@ -14,7 +14,9 @@
 			alt=""
 			aria-hidden="true"
 			class="eddieCommentIcon"
-			:src="favicon"
+			height="24"
+			:src="thumbnailByOriginal[ favicon ] || favicon"
+			width="24"
 		/>
 	</template>
 
@@ -31,6 +33,7 @@
 <script setup>
 import { useI18n } from "@/utils/i18n.mjs";
 import favicon from "@/images/favicon.webp";
+import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 
 const { t } = useI18n( "components.lang" );
 

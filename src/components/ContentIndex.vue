@@ -2,25 +2,27 @@
 <template>
 <div class="contentIndex">
 	<p class="muted mb-2">{{ displayTitle }}</p>
-	<client-only>
-		<v-tabs
-			v-if="bookTabs.length"
-			v-model="activeBook"
-			align-tabs="center"
-			class="contentIndexTabs mb-4"
-			color="primary"
-			density="comfortable"
-			show-arrows
-		>
-			<v-tab
-				v-for="book in bookTabs"
-				:key="book.value"
-				:title="book.title"
-				:value="book.value"
-				v-html="book.short"
-			/>
-		</v-tabs>
-	</client-only>
+	<div v-if="bookTabs.length" class="contentIndexTabsContainer">
+		<client-only>
+			<v-tabs
+				v-if="bookTabs.length"
+				v-model="activeBook"
+				align-tabs="center"
+				class="contentIndexTabs mb-4"
+				color="primary"
+				density="comfortable"
+				show-arrows
+			>
+				<v-tab
+					v-for="book in bookTabs"
+					:key="book.value"
+					:title="book.title"
+					:value="book.value"
+					v-html="book.short"
+				/>
+			</v-tabs>
+		</client-only>
+	</div>
 	<v-window v-if="bookTabs.length" v-model="activeBook" class="contentIndexWindow">
 		<v-window-item
 			v-for="book in bookTabs"
@@ -49,6 +51,7 @@
 					<template v-if="it.difficulty !== null">
 						<v-tooltip
 							v-if="hasMounted"
+							:aria-label="difficultyLabel(it.difficulty)"
 							location="bottom"
 							:text="difficultyLabel(it.difficulty)"
 						>
@@ -561,6 +564,11 @@ function tileHasRecentComment( item ) {
 }
 </script>
 <style scoped>
+.contentIndexTabsContainer {
+	/* Reserve the 44px comfortable tabs plus their 16px bottom margin during SSG. */
+	min-height: 60px;
+}
+
 .contentIndexTabs :deep(.v-tab) {
   text-transform: none;
   font-weight: 500;
