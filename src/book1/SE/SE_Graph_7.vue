@@ -27,8 +27,8 @@
 				:height="rect.h"
 				:stroke="rect.stroke"
 				:width="rect.w"
-				:x="rect.x"
-				:y="rect.y"
+				:x="svgNumber(rect.x)"
+				:y="svgNumber(rect.y)"
 			/>
 		</g>
 	</svg>
@@ -44,6 +44,7 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import { svgNumber } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
 
 const { t } = useI18n( "book1.SE" );

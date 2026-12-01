@@ -1,13 +1,12 @@
 <!-- i18n-ally-scope: useI18n("components.lang") -->
 <template>
 <div class="frame">
-	<v-app-bar class="topBar pa-0" flat :height="appBarHeight">
+	<header class="topBar">
 		<div aria-hidden="true" class="topBarBackdrop">
 			<EinsteinHatFill
 				class="topBarBackdropFill"
 				:fill-opacity="0.5"
 				:generation-steps="3"
-				:height="150"
 				instant-fill
 				:stroke-width="1.1"
 				:world-scale="34"
@@ -97,7 +96,7 @@
 				<slot v-else name="title" />
 			</div>
 		</v-container>
-	</v-app-bar>
+	</header>
 
 	<v-main class="mainArea">
 		<div aria-hidden="true" class="mainBackdrop">
@@ -114,7 +113,7 @@
 				v-if="showError"
 				border="start"
 				class="wipAlert"
-				:density="isMobile ? 'compact' : 'comfortable'"
+				density="comfortable"
 				type="error"
 				variant="tonal"
 			>
@@ -125,7 +124,7 @@
 				v-if="showWarning"
 				border="start"
 				class="wipAlert"
-				:density="isMobile ? 'compact' : 'comfortable'"
+				density="comfortable"
 				icon="mdi-alert-outline"
 				type="warning"
 				variant="tonal"
@@ -137,7 +136,7 @@
 				v-if="showCorrectorAlert"
 				border="start"
 				class="wipAlert"
-				:density="isMobile ? 'compact' : 'comfortable'"
+				density="comfortable"
 				icon="mdi-file-edit-outline"
 				type="success"
 				variant="tonal"
@@ -376,7 +375,6 @@ import {
 	computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, useSlots, watch
 } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { useDisplay } from "vuetify";
 import {
 	mdiDownload, mdiHexagonSlice2, mdiHexagonSlice4, mdiHexagonSlice6
 } from "@mdi/js";
@@ -408,7 +406,6 @@ const props = defineProps( {
 	}
 } );
 
-const { width } = useDisplay();
 const {
 	t, locale, availableLocales
 } = useI18n( "components.lang" );
@@ -418,14 +415,9 @@ const router = useRouter();
 const hasMounted = ref( false );
 const homeIcon = thumbnailByOriginal[ favicon ] || favicon;
 
-// Vuetify's built-in "mobile" flag defaults to < lg (1280px), which is too wide for our
-// header-wrapping case. Match the app's existing "mobile-ish" breakpoint (see eddie.css).
-const isMobile = computed( () => hasMounted.value ? width.value < 860 : false );
-const appBarHeight = computed( () => isMobile.value ? 122 : 72 );
-const uiLocale = computed( () => locale.value === "en" ? "en-US" : "de-DE" );
 // Use the same time zone during SSG and hydration, regardless of the reader's OS.
 const fileDate = computed( () => new Date( props.vueDate )
-	.toLocaleString( uiLocale.value, { timeZone: "Europe/Berlin" } ) );
+	.toLocaleString( locale.value, { timeZone: "Europe/Berlin" } ) );
 const errorMessage = computed( () => {
 	if ( route.meta?.error === true ) {
 		return t( "app.knownError" );
@@ -1008,8 +1000,16 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 	height: 100%;
 }
 
+.frame {
+	--app-header-height: 72px;
+	padding-top: var(--app-header-height);
+}
+
 .topBar {
-	position: relative;
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 1004;
+	height: var(--app-header-height);
 	isolation: isolate;
 	overflow: hidden;
 }
@@ -1027,6 +1027,7 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 	--hat-fill-stroke: var(--theme-hat-fill-backdrop-stroke, rgba(15, 23, 42, 0.18));
 	width: 100%;
 	height: 100%;
+	min-height: 0;
 }
 
 .topBarContent {
@@ -1035,16 +1036,14 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 }
 
 .mainArea {
+	display: flow-root;
 	position: relative;
 	isolation: isolate;
 }
 
 .mainBackdrop {
 	position: absolute;
-	top: var(--v-layout-top, 0px);
-	right: 0;
-	bottom: var(--v-layout-bottom, 0px);
-	left: 0;
+	inset: 0;
 	z-index: 0;
 	pointer-events: none;
 	overflow: hidden;
@@ -1236,6 +1235,14 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 }
 
 @media (max-width: 860px) {
+	.frame {
+		--app-header-height: 122px;
+	}
+
+	.wipAlert.v-alert--density-comfortable {
+		padding-block: 8px;
+	}
+
 	.lang-btn {
 		background-position: center;
 		background-repeat: no-repeat;
@@ -1259,6 +1266,14 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 }
 
 @media print {
+	.frame {
+		padding-top: 0;
+	}
+
+	.topBar {
+		position: relative;
+	}
+
 	.descriptionPartHeader {
 		display: none;
 	}

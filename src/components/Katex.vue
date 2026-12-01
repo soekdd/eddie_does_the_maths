@@ -55,17 +55,14 @@ const safeAs = computed( () => {
 </script>
 
 <template>
-<client-only>
-	<component
-		:is="safeAs"
-		v-bind="attrs"
-		:data-katex-aligned="alignedFlag"
-		:data-katex-display="displayFlag"
-		:data-katex-render-tex="renderTex"
-		:data-katex-render-tex-b64="renderTexB64"
-		:data-katex-tex="sourceTex"
-		:data-katex-tex-b64="sourceTexB64"
-		v-html="html"
-	/>
-</client-only>
+<component
+	:is="safeAs"
+	v-bind="{ ...attrs, innerHTML: html }"
+	:data-katex-aligned="alignedFlag"
+	:data-katex-display="displayFlag"
+	:data-katex-render-tex="renderTex"
+	:data-katex-render-tex-b64="renderTexB64"
+	:data-katex-tex="sourceTex"
+	:data-katex-tex-b64="sourceTexB64"
+/>
 </template>

@@ -9,7 +9,15 @@ const DEFAULT_ROUTE_LOCALES = [ "de", "en" ];
 export const LOCALE_ROUTE_PATTERN = SUPPORTED_LOCALES.join( "|" );
 const fallbackDescription = {
 	de: "Interaktive Mathematik mit Eddie: Rechenwege, Visualisierungen und Übungen zum Mitmachen.",
-	en: "Interactive mathematics with Eddie: calculations, visualizations, and hands-on exercises."
+	en: "Interactive mathematics with Eddie: calculations, visualizations, and hands-on exercises.",
+	sv: "Interaktiv matematik med Eddie: uträkningar, visualiseringar och övningar att prova själv.",
+	fi: "Vuorovaikutteista matematiikkaa Eddien kanssa: laskelmia, visualisointeja ja harjoituksia."
+};
+const chapterDescription = {
+	de: ( title ) => `Interaktive Mathe-Seite: ${title}. Rechenwege, Visualisierungen und Übungen zum Mitmachen.`,
+	en: ( title ) => `Interactive math page: ${title}. Calculations, visualizations, and hands-on exercises.`,
+	sv: ( title ) => `Interaktiv matematiksida: ${title}. Uträkningar, visualiseringar och övningar att prova själv.`,
+	fi: ( title ) => `Vuorovaikutteinen matematiikkasivu: ${title}. Laskelmia, visualisointeja ja harjoituksia.`
 };
 
 function normalizeMetaLocale( value ) {
@@ -18,9 +26,11 @@ function normalizeMetaLocale( value ) {
 		.split( /[-_]/ )[ 0 ] || FALLBACK_LOCALE;
 }
 
-export function normalizeSupportedLocale( value ) {
-	const normalized = normalizeMetaLocale( value );
-	return SUPPORTED_LOCALES.includes( normalized ) ? normalized : FALLBACK_LOCALE;
+export function normalizeSupportedLocale( value, fallback = FALLBACK_LOCALE ) {
+	const normalized = String( value ?? "" ).trim()
+		.toLowerCase()
+		.split( /[-_]/ )[ 0 ];
+	return SUPPORTED_LOCALES.includes( normalized ) ? normalized : fallback;
 }
 
 export { SUPPORTED_LOCALES };
@@ -185,7 +195,7 @@ export function resolveRouteMetaDescription(
 	routeName = ""
 ) {
 	const meta = resolveRouteMetaObject( routeOrMeta );
-	const nextLocale = normalizeMetaLocale( locale );
+	const nextLocale = normalizeSupportedLocale( locale );
 	const fromMeta = normalizeSeoText( resolveLocalizedMetaText( meta?.description, nextLocale ) );
 
 	if ( fromMeta ) {
@@ -196,13 +206,7 @@ export function resolveRouteMetaDescription(
 		routeOrMeta, nextLocale, routeName
 	) );
 
-	if ( title ) {
-		return nextLocale === "en" ?
-			`Interactive math page: ${title}. Calculations, visualizations, and hands-on exercises.` :
-			`Interaktive Mathe-Seite: ${title}. Rechenwege, Visualisierungen und Übungen zum Mitmachen.`;
-	}
-
-	return fallbackDescription[ nextLocale ] ?? fallbackDescription[ FALLBACK_LOCALE ];
+	return title ? chapterDescription[ nextLocale ]( title ) : fallbackDescription[ nextLocale ];
 }
 
 export const contentRoutes = [

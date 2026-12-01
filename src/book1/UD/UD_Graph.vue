@@ -44,33 +44,33 @@
 			v-for="(rect, i) in edgeRectangles"
 			:key="`rect-${i}`"
 			class="edgeRect"
-			:points="rect.points"
+			:points="svgCoordinates(rect.points)"
 		/>
 
 		<polyline
 			class="polygon"
-			:points="polylinePoints"
+			:points="svgCoordinates(polylinePoints)"
 		/>
 
 		<path
 			v-for="slice in cornerSlices"
 			:key="`slice-${slice.index}`"
 			:class="slice.kind === 'convex' ? 'cornerSliceConvex' : 'cornerSliceConcave'"
-			:d="slice.d"
+			:d="svgCoordinates(slice.d)"
 		/>
 		<g class="slicePack">
 			<path
 				v-for="slice in packedCornerSlices"
 				:key="`slice-pack-${slice.index}`"
 				:class="slice.kind === 'convex' ? 'cornerSliceConvex' : 'cornerSliceConcave'"
-				:d="slice.d"
-				:transform="slice.transform"
+				:d="svgCoordinates(slice.d)"
+				:transform="svgCoordinates(slice.transform)"
 			/>
 			<circle
 				class="slicePackCircle"
-				:cx="SLICE_PACK_CENTER.x"
-				:cy="SLICE_PACK_CENTER.y"
-				:r="stripHeight"
+				:cx="svgNumber(SLICE_PACK_CENTER.x)"
+				:cy="svgNumber(SLICE_PACK_CENTER.y)"
+				:r="svgNumber(stripHeight)"
 			/>
 		</g>
 
@@ -78,32 +78,32 @@
 			v-for="(edge, i) in edgeLines"
 			:key="`edge-${i}`"
 			class="edge"
-			:x1="edge.x1"
-			:x2="edge.x2"
-			:y1="edge.y1"
-			:y2="edge.y2"
+			:x1="svgNumber(edge.x1)"
+			:x2="svgNumber(edge.x2)"
+			:y1="svgNumber(edge.y1)"
+			:y2="svgNumber(edge.y2)"
 		/>
 
 		<g v-for="(point, i) in model.points" :key="`point-${i}`">
 			<circle
 				class="pointHit"
-				:cx="point.x"
-				:cy="point.y"
+				:cx="svgNumber(point.x)"
+				:cy="svgNumber(point.y)"
 				r="12"
 				@mouseenter="hoveredIndex = i"
 				@mouseleave="hoveredIndex = -1"
 			/>
 			<circle
 				:class="[ 'point', { active: hoveredIndex === i } ]"
-				:cx="point.x"
-				:cy="point.y"
+				:cx="svgNumber(point.x)"
+				:cy="svgNumber(point.y)"
 				r="4.5"
 			/>
 			<text
 				v-if="hoveredIndex === i"
 				class="pointLabel"
-				:x="point.x + 8"
-				:y="point.y - 10"
+				:x="svgNumber(point.x + 8)"
+				:y="svgNumber(point.y - 10)"
 			>
 				P{{ i + 1 }} ({{ fmt( point.x ) }}, {{ fmt( point.y ) }})
 			</text>
@@ -118,7 +118,9 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import { svgCoordinates, svgNumber } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
+import { createSeededRandom } from "@/utils/seeded-random.mjs";
 
 const VIEWBOX_WIDTH = 640;
 const VIEWBOX_HEIGHT = 420;
@@ -135,7 +137,7 @@ const SLICE_PACK_CENTER = {
 };
 
 const vertexCountTarget = ref( 6 );
-const model = ref( createPolygonModel( vertexCountTarget.value ) );
+const model = ref( createPolygonModel( vertexCountTarget.value, createSeededRandom( 1 ) ) );
 const hoveredIndex = ref( -1 );
 const { locale, t } = useI18n( "book1.UD" );
 
@@ -395,11 +397,11 @@ function regenerate() {
 	hoveredIndex.value = -1;
 }
 
-function createPolygonModel( vertexCountInput ) {
+function createPolygonModel( vertexCountInput, random = Math.random ) {
 	const vertexCount = clampVertexCount( vertexCountInput );
 
 	for ( let attempt = 0; attempt < MAX_GENERATION_ATTEMPTS; attempt++ ) {
-		const rawPoints = makeAngularPolygon( vertexCount );
+		const rawPoints = makeAngularPolygon( vertexCount, random );
 
 		if ( !isSimplePolygon( rawPoints ) ) {
 			continue;
@@ -444,9 +446,9 @@ function createPolygonModel( vertexCountInput ) {
 	};
 }
 
-function makeAngularPolygon( vertexCount ) {
-	const baseRadius = randFloat( 90,
-		165 );
+function makeAngularPolygon( vertexCount, random ) {
+	const randFloat = ( min, max ) => min + random() * ( max - min );
+	const baseRadius = randFloat( 90, 165 );
 	const step = Math.PI * 2 / vertexCount;
 	const angles = [];
 
@@ -460,9 +462,8 @@ function makeAngularPolygon( vertexCount ) {
 
 	const radii = angles.map( () => baseRadius * randFloat( 0.58, 1 ) );
 
-	if ( Math.random() < 0.72 ) {
-		const idx = randInt( 0,
-			vertexCount - 1 );
+	if ( random() < 0.72 ) {
+		const idx = Math.floor( random() * vertexCount );
 		radii[ idx ] *= randFloat( 0.28, 0.55 );
 	}
 
@@ -726,14 +727,6 @@ function crossZ(
 	a, b, c
 ) {
 	return ( b.x - a.x ) * ( c.y - b.y ) - ( b.y - a.y ) * ( c.x - b.x );
-}
-
-function randFloat( min, max ) {
-	return min + Math.random() * ( max - min );
-}
-
-function randInt( min, max ) {
-	return min + Math.floor( Math.random() * ( max - min + 1 ) );
 }
 
 function clampVertexCount( value ) {

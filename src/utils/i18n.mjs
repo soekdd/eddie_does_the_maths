@@ -247,16 +247,28 @@ function resolveMessage(
 	return null;
 }
 
+export function readLocalePreference() {
+	try {
+		return globalThis.localStorage?.getItem( STORAGE_KEY );
+	} catch {
+		return null;
+	}
+}
+
 export function createI18n( initialLocale = FALLBACK_LOCALE ) {
 	const locale = ref( normalizeLocale( initialLocale ) );
 
-	function setLocale( value ) {
+	function setLocale( value, { persist = true } = {} ) {
 		const nextLocale = normalizeLocale( value );
 		locale.value = nextLocale;
 		setHtmlLanguage( nextLocale );
 
-		if ( typeof window !== "undefined" ) {
-			window.localStorage?.setItem( STORAGE_KEY, nextLocale );
+		if ( persist && typeof window !== "undefined" ) {
+			try {
+				window.localStorage?.setItem( STORAGE_KEY, nextLocale );
+			} catch {
+				// The active locale is still available when storage is disabled.
+			}
 		}
 	}
 

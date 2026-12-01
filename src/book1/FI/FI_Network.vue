@@ -82,44 +82,44 @@
 					v-for="line in reGridLines"
 					:key="`re-grid-${line.value}`"
 					class="gridLine"
-					:x1="line.x1"
-					:x2="line.x2"
-					:y1="line.y1"
-					:y2="line.y2"
+					:x1="svgNumber(line.x1)"
+					:x2="svgNumber(line.x2)"
+					:y1="svgNumber(line.y1)"
+					:y2="svgNumber(line.y2)"
 				/>
 				<line
 					v-for="line in imGridLines"
 					:key="`im-grid-${line.value}`"
 					class="gridLine"
-					:x1="line.x1"
-					:x2="line.x2"
-					:y1="line.y1"
-					:y2="line.y2"
+					:x1="svgNumber(line.x1)"
+					:x2="svgNumber(line.x2)"
+					:y1="svgNumber(line.y1)"
+					:y2="svgNumber(line.y2)"
 				/>
 
 				<line
 					v-if="realAxisLine"
 					class="axisLine"
-					:x1="realAxisLine.x1"
-					:x2="realAxisLine.x2"
-					:y1="realAxisLine.y1"
-					:y2="realAxisLine.y2"
+					:x1="svgNumber(realAxisLine.x1)"
+					:x2="svgNumber(realAxisLine.x2)"
+					:y1="svgNumber(realAxisLine.y1)"
+					:y2="svgNumber(realAxisLine.y2)"
 				/>
 				<line
 					v-if="imagAxisLine"
 					class="axisLine"
-					:x1="imagAxisLine.x1"
-					:x2="imagAxisLine.x2"
-					:y1="imagAxisLine.y1"
-					:y2="imagAxisLine.y2"
+					:x1="svgNumber(imagAxisLine.x1)"
+					:x2="svgNumber(imagAxisLine.x2)"
+					:y1="svgNumber(imagAxisLine.y1)"
+					:y2="svgNumber(imagAxisLine.y2)"
 				/>
 
 				<text
 					v-for="tick in reTickLabels"
 					:key="`re-tick-${tick.value}`"
 					class="tickLabel"
-					:x="tick.x"
-					:y="tick.y"
+					:x="svgNumber(tick.x)"
+					:y="svgNumber(tick.y)"
 				>
 					{{ tick.text }}
 				</text>
@@ -127,8 +127,8 @@
 					v-for="tick in imTickLabels"
 					:key="`im-tick-${tick.value}`"
 					class="tickLabel"
-					:x="tick.x"
-					:y="tick.y"
+					:x="svgNumber(tick.x)"
+					:y="svgNumber(tick.y)"
 				>
 					{{ tick.text }}
 				</text>
@@ -136,16 +136,16 @@
 				<text
 					v-if="realAxisLabel"
 					class="axisLabel"
-					:x="realAxisLabel.x"
-					:y="realAxisLabel.y"
+					:x="svgNumber(realAxisLabel.x)"
+					:y="svgNumber(realAxisLabel.y)"
 				>
 					{{ t( "network.axisRe" ) }}
 				</text>
 				<text
 					v-if="imagAxisLabel"
 					class="axisLabel"
-					:x="imagAxisLabel.x"
-					:y="imagAxisLabel.y"
+					:x="svgNumber(imagAxisLabel.x)"
+					:y="svgNumber(imagAxisLabel.y)"
 				>
 					{{ t( "network.axisIm" ) }}
 				</text>
@@ -157,10 +157,10 @@
 					:key="edge.key"
 					class="edge"
 					:class="`edge--${edge.style}`"
-					:x1="pos[edge.from].x"
-					:x2="pos[edge.to].x"
-					:y1="pos[edge.from].y"
-					:y2="pos[edge.to].y"
+					:x1="svgNumber(pos[edge.from].x)"
+					:x2="svgNumber(pos[edge.to].x)"
+					:y1="svgNumber(pos[edge.from].y)"
+					:y2="svgNumber(pos[edge.to].y)"
 				/>
 			</g>
 
@@ -168,9 +168,9 @@
 				<circle
 					v-if="distractionCircle"
 					class="distractionCircle"
-					:cx="distractionCircle.cx"
-					:cy="distractionCircle.cy"
-					:r="distractionCircle.r"
+					:cx="svgNumber(distractionCircle.cx)"
+					:cy="svgNumber(distractionCircle.cy)"
+					:r="svgNumber(distractionCircle.r)"
 				/>
 
 				<polygon
@@ -178,14 +178,14 @@
 					:key="triangle.key"
 					class="triangleArea"
 					:class="`triangleArea--${triangle.label}`"
-					:points="triangle.points"
+					:points="svgCoordinates(triangle.points)"
 				/>
 				<text
 					v-for="triangle in distractionTriangles"
 					:key="`${triangle.key}-label`"
 					class="triangleLabel"
-					:x="triangle.labelX"
-					:y="triangle.labelY"
+					:x="svgNumber(triangle.labelX)"
+					:y="svgNumber(triangle.labelY)"
 				>
 					{{ triangle.label }}
 				</text>
@@ -194,7 +194,7 @@
 					v-for="marker in rightAngleMarkers"
 					:key="marker.key"
 					class="rightAngleMark"
-					:points="marker.points"
+					:points="svgCoordinates(marker.points)"
 				/>
 			</g>
 
@@ -203,9 +203,9 @@
 					v-for="node in nodes"
 					:key="node.id"
 					class="node"
-					:cx="pos[node.id].x"
-					:cy="pos[node.id].y"
-					:r="nodeRadius(node)"
+					:cx="svgNumber(pos[node.id].x)"
+					:cy="svgNumber(pos[node.id].y)"
+					:r="svgNumber(nodeRadius(node))"
 					@mouseenter="hoverId = node.id"
 					@mouseleave="hoverId = null"
 				/>
@@ -216,8 +216,8 @@
 					v-for="node in nodes"
 					:key="`label-${node.id}`"
 					class="label"
-					:x="pos[node.id].x + 6"
-					:y="pos[node.id].y - 6"
+					:x="svgNumber(pos[node.id].x + 6)"
+					:y="svgNumber(pos[node.id].y - 6)"
 				>
 					{{ nodeLabel(node) }}
 				</text>
@@ -229,13 +229,13 @@
 					:height="hoverBox.h"
 					rx="6"
 					:width="hoverBox.w"
-					:x="pos[hoverNode.id].x + 10"
-					:y="pos[hoverNode.id].y + 10"
+					:x="svgNumber(pos[hoverNode.id].x + 10)"
+					:y="svgNumber(pos[hoverNode.id].y + 10)"
 				/>
 				<text
 					class="hoverText"
-					:x="pos[hoverNode.id].x + 18"
-					:y="pos[hoverNode.id].y + 32"
+					:x="svgNumber(pos[hoverNode.id].x + 18)"
+					:y="svgNumber(pos[hoverNode.id].y + 32)"
 				>
 					{{ hoverNode.name }}
 				</text>
@@ -250,6 +250,7 @@
 import {
 	computed, ref, watch
 } from "vue";
+import { svgCoordinates, svgNumber } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
 import finlandData from "./maps/finland.json";
 import helsinkiData from "./maps/helsinki.json";

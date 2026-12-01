@@ -1,6 +1,12 @@
 <template>
 <span class="aniImage">
-	<img :alt :fetchpriority :height="imageDimensions?.height" :loading :src="imageSource" :width="imageDimensions?.width" />
+	<img :alt
+		:fetchpriority
+		:height="imageDimensions?.height"
+		:loading
+		:src="imageSource"
+		:width="imageDimensions?.width"
+	/>
 	<video
 		v-if="videoUrl"
 		ref="videoRef"
@@ -28,14 +34,16 @@ import {
 import { imageDimensionsByOriginal, thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 
 const props = defineProps( {
-	src:          { type: String, required: true },
-	thumbnail:    { type: Boolean, default: false },
-	hasAnimation: { type: Boolean, default: false },
-	alt:          { type: String, default: "" },
-	loading:      { type: String, default: "lazy" },
-	fetchpriority: { type: String, default: "auto" }
+	src:                 { type: String, required: true },
+	thumbnail:           { type: Boolean, default: false },
+	hasAnimation:        { type: Boolean, default: false },
+	alt:                 { type: String, default: "" },
+	loading:             { type: String, default: "lazy" },
+	fetchpriority:       { type: String, default: "auto" },
+	minAnimationDelayMs: { type: Number, default: 3000 }
 } );
 
+const createdAt = performance.now();
 const images = import.meta.glob( "../**/*.webp", { eager: true, import: "default" } );
 const animations = import.meta.glob( "../**/*.mp4", { eager: true, import: "default" } );
 const animationByImage = Object.fromEntries( Object.entries( images )
@@ -50,8 +58,11 @@ const videoUrl = ref( null );
 const isPlaying = ref( false );
 let objectUrl = null;
 let started = false;
+let startTimer = null;
 
 function finishVideo() {
+	clearTimeout( startTimer );
+	startTimer = null;
 	isPlaying.value = false;
 	videoUrl.value = null;
 	started = false;
@@ -63,7 +74,17 @@ function finishVideo() {
 }
 
 function startVideo() {
+	clearTimeout( startTimer );
+	startTimer = null;
+
 	if ( started || !videoRef.value ) {
+		return;
+	}
+
+	const remainingDelay = props.minAnimationDelayMs - ( performance.now() - createdAt );
+
+	if ( remainingDelay > 0 ) {
+		startTimer = setTimeout( startVideo, Math.ceil( remainingDelay ) );
 		return;
 	}
 
@@ -105,6 +126,12 @@ watch(
 		}
 	}, { immediate: true }
 );
+
+watch( () => props.minAnimationDelayMs, () => {
+	if ( startTimer !== null ) {
+		startVideo();
+	}
+} );
 
 onMounted( () => {
 	mounted.value = true;

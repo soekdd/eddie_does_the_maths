@@ -114,10 +114,10 @@
 				v-for="(line, idx) in coneLines"
 				:key="`cone-${idx}`"
 				class="coneLine"
-				:x1="line.x1"
-				:x2="line.x2"
-				:y1="line.y1"
-				:y2="line.y2"
+				:x1="svgNumber(line.x1)"
+				:x2="svgNumber(line.x2)"
+				:y1="svgNumber(line.y1)"
+				:y2="svgNumber(line.y2)"
 			/>
 
 			<circle v-if="showDistanceCircles && distA > 0"
@@ -180,6 +180,7 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import { svgNumber } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
 
 const { t } = useI18n( "book1.NV" );

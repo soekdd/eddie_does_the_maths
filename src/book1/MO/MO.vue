@@ -58,7 +58,7 @@
 				<RouterLink class="task-link" :to="taskLink( '/O3' )">{{ t( "tasks.a3.link" ) }}</RouterLink>
 			</div>
 			<p v-html="t( 'tasks.a3.p1' )"/>
-			<p v-html="t( 'tasks.a3.p2' )"/>
+			<p>{{ t( "tasks.a3.p2" ) }}</p>
 			<Katex
 				tex="o\!\bigl(Q_{i_1}+Q_{i_2}+\dots+Q_{i_n}\bigr)\;\ge\;o\!\bigl(Q_{i_1}\bigr)."
 			/>
@@ -89,7 +89,7 @@
 			</div>
 			<p v-html="t( 'tasks.b3.p1' )"/>
 			<Katex tex="x_{n+1}=x_n\left(x_n+\frac{1}{n}\right)\quad (n=1,2,3,\dots)." />
-			<p v-html="t( 'tasks.b3.p2' )"/>
+			<p>{{ t( "tasks.b3.p2" ) }}</p>
 		</section>
 	</template>
 

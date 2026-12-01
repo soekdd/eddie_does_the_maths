@@ -143,3 +143,4 @@ public/thumbnails/
 
 .DS_Store
 src/components/App.vue
+.vite-ssg-temp/

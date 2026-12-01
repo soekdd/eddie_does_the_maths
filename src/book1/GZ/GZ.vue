@@ -413,6 +413,7 @@ import {
 	computed, ref, watch
 } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
+import { createSeededRandom } from "@/utils/seeded-random.mjs";
 import titleImg from "./GZ.webp";
 
 const {
@@ -448,11 +449,9 @@ const pPercent = ref( DEFAULT_STATE.pPercent );
 const tries = ref( DEFAULT_STATE.tries );
 const runs = ref( DEFAULT_STATE.runs );
 const explanationMode = ref( "story" );
-const simulation = ref( {
-	successes:  0,
-	proportion: 0,
-	sample:     []
-} );
+const simulation = ref( simulateAtLeastOne(
+	DEFAULT_STATE.pPercent / 100, DEFAULT_STATE.tries, DEFAULT_STATE.runs, createSeededRandom( 1 )
+) );
 
 const subChapter = computed( () => tm( "subChapter" ) ?? {} );
 const p = computed( () => clampNumber(
@@ -540,7 +539,7 @@ watch(
 		runs
 	], () => {
 		rerollSimulation();
-	}, { immediate: true }
+	}
 );
 
 function clampNumber(
@@ -604,7 +603,7 @@ function trialsForTargetProbability( probability, target ) {
 }
 
 function simulateAtLeastOne(
-	probability, count, totalRuns
+	probability, count, totalRuns, random = Math.random
 ) {
 	const safeProbability = clampNumber(
 		probability, 0, 1
@@ -619,7 +618,7 @@ function simulateAtLeastOne(
 		let firstHit = null;
 
 		for ( let step = 0; step < safeCount; step++ ) {
-			if ( Math.random() < safeProbability ) {
+			if ( random() < safeProbability ) {
 				success = true;
 				firstHit = step + 1;
 				break;

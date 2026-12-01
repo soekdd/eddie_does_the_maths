@@ -6,16 +6,16 @@
 			:aria-label="t( 'graph.aria' )"
 			class="svg"
 			role="img"
-			:viewBox="`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`"
+			:viewBox="svgCoordinates(`${viewBox.x} ${viewBox.y} ${viewBox.w} ${viewBox.h}`)"
 		>
 			<!-- Geometry in cartesian coordinates (y up) -->
 			<g transform="scale(1,-1)">
 				<!-- Base circle through A,C -->
 				<circle
-					:cx="geom.O.x"
-					:cy="geom.O.y"
+					:cx="svgNumber(geom.O.x)"
+					:cy="svgNumber(geom.O.y)"
 					fill="none"
-					:r="geom.baseRadius"
+					:r="svgNumber(geom.baseRadius)"
 					stroke="var(--o5-ink)"
 					stroke-width="0.025"
 				/>
@@ -23,20 +23,20 @@
 				<!-- Circumcircles used in proof -->
 				<circle
 					v-if="geom.circABC"
-					:cx="geom.circABC.center.x"
-					:cy="geom.circABC.center.y"
+					:cx="svgNumber(geom.circABC.center.x)"
+					:cy="svgNumber(geom.circABC.center.y)"
 					fill="none"
-					:r="geom.circABC.radius"
+					:r="svgNumber(geom.circABC.radius)"
 					stroke="var(--o5-muted)"
 					stroke-dasharray="0.08 0.08"
 					stroke-width="0.018"
 				/>
 				<circle
 					v-if="geom.circKBN"
-					:cx="geom.circKBN.center.x"
-					:cy="geom.circKBN.center.y"
+					:cx="svgNumber(geom.circKBN.center.x)"
+					:cy="svgNumber(geom.circKBN.center.y)"
 					fill="none"
-					:r="geom.circKBN.radius"
+					:r="svgNumber(geom.circKBN.radius)"
 					stroke="var(--o5-muted)"
 					stroke-dasharray="0.08 0.08"
 					stroke-width="0.018"
@@ -45,7 +45,7 @@
 				<!-- Triangle and secants -->
 				<polyline
 					fill="none"
-					:points="ptsStr([ geom.A, geom.B, geom.C, geom.A ])"
+					:points="svgCoordinates(ptsStr([ geom.A, geom.B, geom.C, geom.A ]))"
 					stroke="var(--o5-primary)"
 					stroke-linejoin="round"
 					stroke-width="0.03"
@@ -53,18 +53,18 @@
 				<line
 					stroke="var(--o5-secondary)"
 					stroke-width="0.026"
-					:x1="geom.B.x"
-					:x2="geom.K.x"
-					:y1="geom.B.y"
-					:y2="geom.K.y"
+					:x1="svgNumber(geom.B.x)"
+					:x2="svgNumber(geom.K.x)"
+					:y1="svgNumber(geom.B.y)"
+					:y2="svgNumber(geom.K.y)"
 				/>
 				<line
 					stroke="var(--o5-secondary)"
 					stroke-width="0.026"
-					:x1="geom.B.x"
-					:x2="geom.N.x"
-					:y1="geom.B.y"
-					:y2="geom.N.y"
+					:x1="svgNumber(geom.B.x)"
+					:x2="svgNumber(geom.N.x)"
+					:y1="svgNumber(geom.B.y)"
+					:y2="svgNumber(geom.N.y)"
 				/>
 
 				<!-- Radical-axis related lines -->
@@ -72,44 +72,44 @@
 					stroke="var(--o5-accent)"
 					stroke-dasharray="0.07 0.06"
 					stroke-width="0.022"
-					:x1="geom.A.x"
-					:x2="geom.C.x"
-					:y1="geom.A.y"
-					:y2="geom.C.y"
+					:x1="svgNumber(geom.A.x)"
+					:x2="svgNumber(geom.C.x)"
+					:y1="svgNumber(geom.A.y)"
+					:y2="svgNumber(geom.C.y)"
 				/>
 				<line
 					stroke="var(--o5-accent)"
 					stroke-dasharray="0.07 0.06"
 					stroke-width="0.022"
-					:x1="geom.K.x"
-					:x2="geom.N.x"
-					:y1="geom.K.y"
-					:y2="geom.N.y"
+					:x1="svgNumber(geom.K.x)"
+					:x2="svgNumber(geom.N.x)"
+					:y1="svgNumber(geom.K.y)"
+					:y2="svgNumber(geom.N.y)"
 				/>
 				<line
 					stroke="var(--o5-ink)"
 					stroke-width="0.028"
-					:x1="geom.B.x"
-					:x2="geom.M.x"
-					:y1="geom.B.y"
-					:y2="geom.M.y"
+					:x1="svgNumber(geom.B.x)"
+					:x2="svgNumber(geom.M.x)"
+					:y1="svgNumber(geom.B.y)"
+					:y2="svgNumber(geom.M.y)"
 				/>
 
 				<!-- Segment OM for right-angle statement -->
 				<line
 					stroke="var(--o5-ink)"
 					stroke-width="0.028"
-					:x1="geom.O.x"
-					:x2="geom.M.x"
-					:y1="geom.O.y"
-					:y2="geom.M.y"
+					:x1="svgNumber(geom.O.x)"
+					:x2="svgNumber(geom.M.x)"
+					:y1="svgNumber(geom.O.y)"
+					:y2="svgNumber(geom.M.y)"
 				/>
 
 				<!-- Right-angle marker at M between MO and MB -->
 				<polyline
 					v-if="rightMarker"
 					fill="none"
-					:points="rightMarker"
+					:points="svgCoordinates(rightMarker)"
 					stroke="var(--o5-ink)"
 					stroke-width="0.02"
 				/>
@@ -119,8 +119,8 @@
 					<circle
 						v-for="p in geom.points"
 						:key="p.name"
-						:cx="p.x"
-						:cy="p.y"
+						:cx="svgNumber(p.x)"
+						:cy="svgNumber(p.y)"
 						r="0.035"
 					/>
 				</g>
@@ -131,8 +131,8 @@
 				<text
 					v-for="p in geom.points"
 					:key="`label-${p.name}`"
-					:x="labelPos(p).x"
-					:y="labelPos(p).y"
+					:x="svgNumber(labelPos(p).x)"
+					:y="svgNumber(labelPos(p).y)"
 				>
 					{{ p.name }}
 				</text>
@@ -165,6 +165,7 @@
 
 <script setup>
 import { computed } from "vue";
+import { svgCoordinates, svgNumber } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
 
 const { t } = useI18n( "book1.O5" );

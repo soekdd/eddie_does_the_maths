@@ -202,7 +202,7 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, useId } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
 
 import { gcd, parseIntStrict } from "./DG_diophantine";
@@ -280,10 +280,7 @@ function majorStepFor( maxUnits ) {
 	return 50;
 }
 
-const arrowId = `dg-arrow-${
-	globalThis.crypto?.randomUUID?.() ?? Math.random().toString( 16 )
-		.slice( 2 )
-}`;
+const arrowId = `dg-arrow-${useId()}`;
 
 const model = computed( () => {
 	const aRaw = parseMaybeInt( props.a );

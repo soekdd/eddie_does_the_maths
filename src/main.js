@@ -1,8 +1,11 @@
 import {
-	defineAsyncComponent, h, nextTick, onMounted, Suspense, useSSRContext
+	defineAsyncComponent, h, nextTick, onMounted, onUnmounted, Suspense, useSSRContext, watch
 } from "vue";
-import { RouterView, useRoute } from "vue-router";
+import {
+	RouterView, useRoute, useRouter
+} from "vue-router";
 import { ViteSSG } from "vite-ssg";
+import { useTheme } from "vuetify";
 import { VApp } from "vuetify/components";
 import AppFrame from "@/components/App.vue";
 import AniImage from "@/components/AniImage.vue";
@@ -12,9 +15,9 @@ import EddieComment from "@/components/EddieComment.vue";
 import { catalogSsrModules, createI18n } from "@/utils/i18n.mjs";
 import { resolveLocaleFromPath, resolveRouteTranslationNamespace } from "@/route-meta.js";
 import {
-	installRouteLocale, routes, scrollBehavior
+	installRouteLocale, resolveLocaleEntry, routes, scrollBehavior
 } from "@/router.js";
-import { vuetify } from "@/utils/vuetify";
+import { createEddieVuetify } from "@/utils/vuetify";
 import "@/eddie.css";
 import { installMatomoTracking } from "@/utils/matomo.mjs";
 
@@ -44,89 +47,50 @@ function rewriteLegacyShortcuts() {
 	}
 }
 
-// Keep the active theme synchronized with the OS preference.
-function setupThemeSync() {
-	const darkModeMql = globalThis.matchMedia?.( "(prefers-color-scheme: dark)" );
-	const printMql = globalThis.matchMedia?.( "print" );
-	const win = typeof window !== "undefined" ? window : null;
-	let isPrinting = false;
-	const nameFromSystem = () => darkModeMql?.matches ? "eddieDark" : "eddieLight";
+function listenForMediaChange( query, callback ) {
+	if ( query?.addEventListener ) {
+		query.addEventListener( "change", callback );
+		return () => query.removeEventListener( "change", callback );
+	}
 
-	const apply = () => {
-		const theme = vuetify.theme;
+	query?.addListener( callback );
+	return () => query?.removeListener( callback );
+}
 
-		if ( !theme ) {
-			return;
-		}
+// Match the SSR theme during hydration, then apply the system and print preferences.
+function setupThemeSync( theme ) {
+	const darkMode = window.matchMedia?.( "(prefers-color-scheme: dark)" );
+	const printMode = window.matchMedia?.( "print" );
+	let isPrinting = Boolean( printMode?.matches );
 
-		const next = isPrinting ? "eddieLight" : nameFromSystem();
-		const current = theme.global?.name?.value;
+	function apply() {
+		const next = !isPrinting && darkMode?.matches ? "eddieDark" : "eddieLight";
 
-		if ( current !== next ) {
+		if ( theme.global.name.value !== next ) {
 			theme.change( next );
 		}
-	};
+	}
 
-	const onBeforePrint = () => {
-		isPrinting = true;
+	function setPrinting( value ) {
+		isPrinting = value;
 		apply();
-	};
+	}
 
-	const onAfterPrint = () => {
-		isPrinting = false;
-		apply();
-	};
-
-	const onPrintModeChange = ( event ) => {
-		isPrinting = Boolean( event?.matches );
-		apply();
-	};
+	const onBeforePrint = () => setPrinting( true );
+	const onAfterPrint = () => setPrinting( false );
+	const stopDarkMode = listenForMediaChange( darkMode, apply );
+	const stopPrintMode = listenForMediaChange( printMode, ( event ) => setPrinting( event.matches ) );
 
 	apply();
+	window.addEventListener( "beforeprint", onBeforePrint );
+	window.addEventListener( "afterprint", onAfterPrint );
 
-	if ( darkModeMql ) {
-		const onChange = () => apply();
-
-		if ( darkModeMql.addEventListener ) {
-			darkModeMql.addEventListener( "change", onChange );
-		} else {
-			darkModeMql.addListener( onChange );
-		}
-
-		import.meta.hot?.dispose( () => {
-			if ( darkModeMql.removeEventListener ) {
-				darkModeMql.removeEventListener( "change", onChange );
-			} else {
-				darkModeMql.removeListener( onChange );
-			}
-		} );
-	}
-
-	if ( printMql ) {
-		if ( printMql.addEventListener ) {
-			printMql.addEventListener( "change", onPrintModeChange );
-		} else {
-			printMql.addListener( onPrintModeChange );
-		}
-
-		import.meta.hot?.dispose( () => {
-			if ( printMql.removeEventListener ) {
-				printMql.removeEventListener( "change", onPrintModeChange );
-			} else {
-				printMql.removeListener( onPrintModeChange );
-			}
-		} );
-	}
-
-	if ( win ) {
-		win.addEventListener( "beforeprint", onBeforePrint );
-		win.addEventListener( "afterprint", onAfterPrint );
-
-		import.meta.hot?.dispose( () => {
-			win.removeEventListener( "beforeprint", onBeforePrint );
-			win.removeEventListener( "afterprint", onAfterPrint );
-		} );
-	}
+	return () => {
+		stopDarkMode();
+		stopPrintMode();
+		window.removeEventListener( "beforeprint", onBeforePrint );
+		window.removeEventListener( "afterprint", onAfterPrint );
+	};
 }
 
 function scrollPageToTop() {
@@ -187,9 +151,23 @@ const Root = {
 				modules.add( id );
 			}
 		} else {
+			const router = useRouter();
+			const theme = useTheme();
+			let stopThemeSync;
+
 			onMounted( () => {
-				setupThemeSync();
+				stopThemeSync = setupThemeSync( theme );
+
+				// The static root is English. Resolve browser preferences after that DOM is hydrated.
+				watch(
+					router.currentRoute, ( route ) => {
+						if ( route.path === "/" ) {
+							void router.replace( resolveLocaleEntry( route ) );
+						}
+					}, { immediate: true, flush: "post" }
+				);
 			} );
+			onUnmounted( () => stopThemeSync?.() );
 		}
 
 		return () => h(
@@ -232,7 +210,7 @@ export const createApp = ViteSSG(
 		const i18n = createI18n( isClient ? document.documentElement.lang : undefined );
 		installRouteLocale( router, i18n );
 
-		app.use( vuetify );
+		app.use( createEddieVuetify() );
 		app.use( i18n );
 
 		// Global layout component so views don't need to import it explicitly.

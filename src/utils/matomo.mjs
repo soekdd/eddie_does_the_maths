@@ -13,7 +13,7 @@ export function installMatomoTracking( router ) {
 	const track = ( to ) => {
 		// Hash/query changes do not represent a new chapter. Also deduplicates
 		// the initial afterEach callback and router.isReady().
-		if ( to.path === previousPath ) {
+		if ( to.path === "/" || to.path === previousPath ) {
 			return;
 		}
 

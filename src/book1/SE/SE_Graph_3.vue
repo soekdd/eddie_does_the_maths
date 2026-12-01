@@ -32,7 +32,7 @@
 			</text>
 		</g>
 
-		<path class="spiralPath" :d="spiralPathD"/>
+		<path class="spiralPath" :d="svgCoordinates(spiralPathD)"/>
 	</svg>
 
 	<div class="seGraphMeta mono">
@@ -44,6 +44,7 @@
 
 <script setup>
 import { computed, ref } from "vue";
+import { svgCoordinates } from "@/utils/svg-coordinates.mjs";
 import { useI18n } from "@/utils/i18n.mjs";
 
 const { t } = useI18n( "book1.SE" );

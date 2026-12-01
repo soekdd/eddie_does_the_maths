@@ -1,5 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { createI18n, loadCatalogs } from "@/utils/i18n.mjs";
+import {
+	createI18n, loadCatalogs, readLocalePreference
+} from "@/utils/i18n.mjs";
 import {
 	LOCALE_ROUTE_PATTERN, SUPPORTED_LOCALES, contentRoutes, findContentRouteForBasePath, getRouteSupportedLocales,
 	localizePath, normalizeSupportedLocale, resolveLocaleFromPath, resolveRouteLocaleForPath, resolveRouteTranslationNamespace
@@ -34,7 +36,7 @@ export function installRouteLocale( router, i18n ) {
 		to, _from, failure
 	) => {
 		if ( !failure ) {
-			i18n.setLocale( resolveLocaleFromPath( to.path ) );
+			i18n.setLocale( resolveLocaleFromPath( to.path ), { persist: to.path !== "/" } );
 		}
 	} );
 }
@@ -69,24 +71,14 @@ function localizedRouteName( name,
 	return normalizedName ? `${normalizedName}__${locale}` : undefined;
 }
 
-function detectBrowserLocale() {
-	if ( typeof navigator === "undefined" ) {
-		return FALLBACK_LOCALE;
-	}
+function preferredLocale( queryLocale ) {
+	return [ queryLocale, readLocalePreference(), ... globalThis.navigator?.languages ?? [] , globalThis.navigator?.language ]
+		.map( ( value ) => normalizeSupportedLocale( value, "" ) )
+		.find( Boolean );
+}
 
-	const browserLocales = Array.isArray( navigator.languages ) ?
-		navigator.languages :
-		[ navigator.language ];
-
-	for ( const browserLocale of browserLocales ) {
-		const normalized = normalizeSupportedLocale( browserLocale );
-
-		if ( SUPPORTED_LOCALES.includes( normalized ) ) {
-			return normalized;
-		}
-	}
-
-	return FALLBACK_LOCALE;
+export function resolveLocaleEntry( route ) {
+	return buildLocalizedRedirect( route, resolveRouteLocaleForPath( "/", preferredLocale( route.query.lang ) ) );
 }
 
 export const scrollBehavior = (
@@ -125,21 +117,8 @@ const localizedRoutes = SUPPORTED_LOCALES.flatMap( ( locale ) =>
 
 export const routes = [
 	{
-		path:     "/",
-		name:     "LocaleRoot",
-		redirect: ( to ) => {
-			const queryLocale = typeof to.query.lang === "string" ? to.query.lang : "";
-			const nextLocale = resolveRouteLocaleForPath( "/", queryLocale || detectBrowserLocale() );
-			const nextQuery = { ...to.query };
-			delete nextQuery.lang;
-
-			return {
-				path:    withTrailingSlash( localizePath( "/", nextLocale ) ),
-				query:   nextQuery,
-				hash:    to.hash,
-				replace: true
-			};
-		}
+		...contentRoutes.find( ( route ) => route.name === "ER" ),
+		component: loadWelcome
 	},
 	...localizedRoutes,
 	{
@@ -183,7 +162,7 @@ export function createClientRouter( i18n = createI18n() ) {
 		const rawPath = typeof to.path === "string" && to.path.trim() ? to.path : "/";
 		const pathLocaleMatch = rawPath.match( new RegExp( `^/(${LOCALE_ROUTE_PATTERN})(?=/|$)` ) );
 		const queryLocale = typeof to.query.lang === "string" ? to.query.lang : "";
-		const requestedLocale = pathLocaleMatch?.[ 1 ] || queryLocale || detectBrowserLocale();
+		const requestedLocale = pathLocaleMatch?.[ 1 ] || preferredLocale( queryLocale );
 		const nextLocale = resolveRouteLocaleForPath( rawPath, requestedLocale );
 
 		if ( pathLocaleMatch ) {

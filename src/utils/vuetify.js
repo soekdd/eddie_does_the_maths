@@ -41,7 +41,7 @@ const mdiExtended = {
 		} )
 };
 
-export const vuetify = createVuetify( {
+export const createEddieVuetify = () => createVuetify( {
 	ssr:   true,
 	icons: {
 		defaultSet: "mdi",

@@ -235,10 +235,6 @@ const activeBook = ref( resolveActiveBook(
 ) );
 const hasMounted = ref( false );
 
-onMounted( () => {
-	hasMounted.value = true;
-} );
-
 const items = computed( () => {
 	return appRoutes
 		.map( ( r ) => ( {
@@ -358,11 +354,14 @@ async function refreshCommentCounts( nextItems ) {
 	}
 }
 
-watch(
-	items, ( nextItems ) => {
-		void refreshCommentCounts( nextItems );
-	}, { immediate: true }
-);
+onMounted( () => {
+	hasMounted.value = true;
+	watch(
+		items, ( nextItems ) => {
+			void refreshCommentCounts( nextItems );
+		}, { immediate: true }
+	);
+} );
 
 function tileClasses( item ) {
 	return [

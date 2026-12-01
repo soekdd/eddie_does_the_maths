@@ -95,6 +95,35 @@ Behebe Ursachen mit deterministischem Initialzustand und gegebenenfalls pro App 
 Akzeptanz: Keine Hydration-Warnungen beim direkten Öffnen von /math/, /math/de/, /math/en/, /math/sv/, /math/fi/ und repräsentativen Kapiteln; prüfe Desktop und Mobile, helle/dunkle Systemdarstellung und unterschiedliche Browserzeitzonen. Alle Sprachvarianten müssen im statischen HTML korrekt sein (Schwedisch: sv). Zeichne Layout-Shift-Einträge auf und vergleiche unter gleichen Bedingungen. Ziel CLS < 0,1. Dokumentiere verbleibende Trade-offs.
 ```
 
+#### Hydration und Layout Shifts im Produktionsbuild
+
+Verglichen wurden `main` bei `f5c337e` und der korrigierte Stand. Beide Messreihen verwendeten minifiziertes ViteSSG-HTML unter `/math/`, Headless Chrome 145, kalte Browserkontexte, blockierte externe Requests und 400 ms Wartezeit für das App-Modul. Das Messfenster lief bis 1,9 Sekunden nach dem Vue-Mount. Die Messung erfasste Layout-Shift-Einträge mit Zeit, Wert und betroffenen Rechtecken. Der ausgewiesene CLS ist die höchste Summe pro Sitzungsfenster. Einträge mit `hadRecentInput` blieben außen vor. [Layout Shifts und CLS](https://web.dev/articles/cls)
+
+Je 12 Aufrufe liefen in vier Profilen. Desktop war 1440 × 900 in Hell mit Europe/Berlin und Dunkel mit America/Los_Angeles. Mobil war 390 × 844 in Hell mit Europe/Helsinki und Dunkel mit Asia/Tokyo. Geprüft wurden Root, alle vier Sprachstarts und DG, MO, O1, BA, RC, QC und HA.
+
+| Direktaufrufe | Desktop CLS vorher → nachher | Mobil CLS vorher → nachher |
+| --- | ---: | ---: |
+| `/math/` mit Browser-Sprachwahl | 0,00000 → 0,00221 | 0,14455 → 0,00000 |
+| `/math/de/`, `/math/en/`, `/math/sv/`, `/math/fi/` | 0,10951 → 0,00000 | 0,14455 → 0,00000 |
+| Sieben Kapitel | 0,08472 → 0,00042 | 0,14455 → 0,00000 |
+
+Die Tabelle zeigt jeweils den höchsten gemessenen Wert. Hydration-Warnungen traten vorher bei 11 von 48 Aufrufen auf, danach bei 0 von 48. Betroffen waren vorher der Root bei abweichender Browsersprache sowie DG und MO.
+
+| Beispiel aus den Layout-Shift-Einträgen | Wert | Beobachtung |
+| --- | ---: | --- |
+| Vorher, Desktop EN | 0,08472 | `div.mainBackdrop` rückte beim Mount um 72 px nach unten. |
+| Vorher, Desktop EN | 0,00990 | `section#interactiv` rückte während der anschließenden Anpassung des Kopfbereichs um rund 21 px nach oben. |
+| Vorher, Mobil EN | 0,14455 | Der erst beim Mount reservierte Kopfbereich verschob `section#description` und weitere Elemente. |
+| Nachher, Root mit Deutsch | 0,00221 | Beim Sprachwechsel änderten sich die Zeilenumbrüche im Willkommenstext. |
+| Nachher, Desktop O1 | 0,00042 | Die Breiten einzelner Formelbestandteile änderten sich beim Laden der KaTeX-Schrift. |
+
+- Der Root wird auf Englisch ausgeliefert und in derselben Sprache hydriert. Danach wählt der Router zuerst `?lang`, dann die gespeicherte Sprache, dann die erste unterstützte Browsersprache. Englisch ist der Fallback. Andere Query-Parameter und der Hash bleiben bei der Weiterleitung erhalten. Lokalisierte Direktaufrufe verwenden die Sprache ihrer URL. Der Sprachzustand war bereits pro App isoliert, Vuetify erhält jetzt ebenfalls eine Instanz pro App.
+- Der Header reserviert vom ersten Layout an 72 px beziehungsweise 122 px bei höchstens 860 px Breite. Die gleiche CSS-Höhe steuert den fixierten Header und den Abstand zum Inhalt. Die Größe des Einstein-Hintergrunds folgt dem Layout. Seine SVG-Polygone werden nach dem Mount aufgebaut und bei Größenänderungen per ResizeObserver neu berechnet. Der vorhandene Tab-Platzhalter hält weiter den Platz für die interaktiven Tabs frei. Kommentarzahlen werden erst nach dem Mount angefragt.
+- DG verwendet `useId()` für SVG-Marker. In MO werden mathematische Kleinerzeichen in den betroffenen Absätzen als Text ausgegeben, damit der HTML-Parser sie korrekt behandelt. KaTeX-Formeln stehen bereits im statischen HTML und ihre Datenattribute bleiben für den Markdown-Export verfügbar. [Vue: serverseitiges Rendering und Hydration](https://vuejs.org/guide/scaling-up/ssr)
+- Zwei parallel gestartete Builds mit 20 beziehungsweise 7 gleichzeitigen Renderaufträgen ergaben dieselben 95 Pfade. Verglichen wurden `html lang`, Titel und Beschreibung, sichtbare Überschrift, Datumsangaben, Startlink und IDs. Änderungsdaten verwenden die Seitensprache und die Zeitzone Europe/Berlin. Die generischen Meta-Beschreibungen für Schwedisch und Finnisch sind lokalisiert. Der Produktionsbuild erzeugte DG und MO in Deutsch und Englisch als PDF neu.
+
+Der englische Root-Inhalt kann vor der sprachabhängigen Navigation kurz sichtbar sein. Die dunkle Systemdarstellung wird nach der Hydration angewendet. Das frühere Rendern der Formeln vergrößert das HTML formelreicher Kapitel, etwa EN/O6 von 157 auf 412 KiB unkomprimiert. Die CLS-Werte stammen aus lokalen Aufrufen mit dem beschriebenen Messfenster.
+
 ### 3. Priorität mittel: Animationen und Index-Bilder aus dem Ladepfad nehmen
 
 ```text

@@ -10,7 +10,7 @@ import { localizedExplicitDynamicRoutes } from "./src/utils/ssg-routes.js";
 import { translationCatalogs } from "./scripts/vite-translation-catalogs.mjs";
 import fs from "node:fs";
 
-const buildDate = String( process.env.VITE_BULD_DATE || "" ).trim();
+const buildDate = String( process.env.VITE_BUILD_DATE || "" ).trim();
 const projectRoot = fileURLToPath( new URL( ".", import.meta.url ) );
 const thumbnailVirtualModuleId = "virtual:eddie-image-thumbnails";
 const resolvedThumbnailVirtualModuleId = `\0${thumbnailVirtualModuleId}`;
