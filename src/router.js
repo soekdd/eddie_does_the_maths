@@ -42,7 +42,7 @@ const error = true;
 const warning = true;
 const wip = true;
 const FALLBACK_LOCALE = "en";
-const SUPPORTED_LOCALES = [ "de", "en", "se", "fi" ];
+const SUPPORTED_LOCALES = [ "de", "en", "sv", "fi" ];
 const DEFAULT_ROUTE_LOCALES = [ "de", "en" ];
 const LOCALE_ROUTE_PATTERN = SUPPORTED_LOCALES.join( "|" );
 const fallbackDescription = {
@@ -322,7 +322,7 @@ export const contentRoutes = [
 		path:      "/",
 		name:      "ER",
 		component: Welcome,
-		meta:      { languages: [ "de", "en", "se", "fi" ] }
+		meta:      { languages: SUPPORTED_LOCALES }
 	},
 	{
 		path:      "/ST",
@@ -549,7 +549,7 @@ export const contentRoutes = [
 		component: AL,
 		meta:      {
 			difficulty: 2,
-			languages:  [ "de", "en", "se" ],
+			languages:  [ "de", "en", "sv" ],
 			index:      true,
 			book:       1,
 			order:      190
@@ -594,7 +594,7 @@ export const contentRoutes = [
 		component: HA,
 		meta:      {
 			difficulty: 1,
-			languages:  [ "de", "en", "se" ],
+			languages:  [ "de", "en", "sv" ],
 			index:      true,
 			book:       1,
 			order:      215

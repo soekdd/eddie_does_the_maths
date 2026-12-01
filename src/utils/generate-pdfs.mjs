@@ -37,7 +37,7 @@ const cacheDir = path.join(
 	distRootDir, ".pdf-cache", ...baseSegments
 );
 const navigationTimeoutMs = Number.parseInt( process.env.PDF_NAV_TIMEOUT_MS || "120000", 10 );
-const supportedLocales = [ "de", "en", "se", "fi" ];
+const supportedLocales = [ "de", "en", "sv", "fi" ];
 const pdfSourceDependencyExts = new Set( [
 	".css",
 	".jpeg",

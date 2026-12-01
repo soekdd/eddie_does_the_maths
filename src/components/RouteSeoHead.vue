@@ -24,7 +24,7 @@ const pageTitle = computed( () => {
 const pageDescription = computed( () => normalizeSeoText( resolveRouteMetaDescription( route, locale.value ) ) );
 
 useHead( () => ( {
-	htmlAttrs: { lang: resolveLocaleFromPath( route.path ) === "se" ? "sv" : resolveLocaleFromPath( route.path ) },
+	htmlAttrs: { lang: resolveLocaleFromPath( route.path ) },
 	title: pageTitle.value,
 	meta:  [
 		{

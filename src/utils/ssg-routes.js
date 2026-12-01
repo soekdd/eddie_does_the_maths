@@ -1,4 +1,4 @@
-export const supportedLocales = [ "de", "en", "se", "fi" ];
+export const supportedLocales = [ "de", "en", "sv", "fi" ];
 
 /**
  * SSG helper for concrete dynamic paths.

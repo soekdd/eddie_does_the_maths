@@ -53,7 +53,7 @@ Prüfe insbesondere: Der ViteSSG-Hook in src/main.js liest router.currentRoute v
 
 Behebe Ursachen mit deterministischem Initialzustand und gegebenenfalls pro App isoliertem Zustand. Ersetze den sichtbaren SSG-Inhalt nicht pauschal durch ClientOnly und unterdrücke keine Warnungen mit data-allow-mismatch. Die gewünschte Weiterleitung nach Browser-/Nutzersprache muss konsistent mit dem ausgelieferten Root-HTML sein.
 
-Akzeptanz: Keine Hydration-Warnungen beim direkten Öffnen von /math/, /math/de/, /math/en/, /math/se/, /math/fi/ und repräsentativen Kapiteln; prüfe Desktop und Mobile, helle/dunkle Systemdarstellung und unterschiedliche Browserzeitzonen. Alle Sprachvarianten müssen im statischen HTML korrekt sein (Schwedisch: sv). Zeichne Layout-Shift-Einträge auf und vergleiche unter gleichen Bedingungen. Ziel CLS < 0,1. Dokumentiere verbleibende Trade-offs.
+Akzeptanz: Keine Hydration-Warnungen beim direkten Öffnen von /math/, /math/de/, /math/en/, /math/sv/, /math/fi/ und repräsentativen Kapiteln; prüfe Desktop und Mobile, helle/dunkle Systemdarstellung und unterschiedliche Browserzeitzonen. Alle Sprachvarianten müssen im statischen HTML korrekt sein (Schwedisch: sv). Zeichne Layout-Shift-Einträge auf und vergleiche unter gleichen Bedingungen. Ziel CLS < 0,1. Dokumentiere verbleibende Trade-offs.
 ```
 
 ### 3. Priorität mittel: Animationen und Index-Bilder aus dem Ladepfad nehmen

@@ -7,7 +7,7 @@ import { katexHTML } from "./katex.js";
 const I18N_KEY = Symbol( "eddie-i18n" );
 const STORAGE_KEY = "eddie.locale";
 const FALLBACK_LOCALE = "en";
-const SUPPORTED_LOCALES = [ "de", "en", "se", "fi" ];
+const SUPPORTED_LOCALES = [ "de", "en", "sv", "fi" ];
 const KATEX_MARKER_RE = /<katex\b((?:[^"'/>]|"[^"]*"|'[^']*')*)\s*\/?>/gi;
 
 const rawModules = {
@@ -209,7 +209,7 @@ export function parseLocalizedNumber( raw,
 
 function setHtmlLanguage( value ) {
 	if ( typeof document !== "undefined" ) {
-		document.documentElement.lang = value === "se" ? "sv" : value;
+		document.documentElement.lang = value;
 	}
 }
 

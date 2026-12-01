@@ -943,7 +943,7 @@ onMounted( () => {
 		);
 }
 
-.lang-btn--se {
+.lang-btn--sv {
 	--lang-flag:
 		linear-gradient(
 			90deg,
@@ -974,7 +974,7 @@ onMounted( () => {
 
 .lang-btn--de::before,
 .lang-btn--fi::before,
-.lang-btn--se::before,
+.lang-btn--sv::before,
 .lang-btn--en::before {
 	background-image: var(--lang-flag);
 }
