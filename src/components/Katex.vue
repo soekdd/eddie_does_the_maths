@@ -1,9 +1,11 @@
 <script setup>
 import { computed, useAttrs } from "vue";
 
-import { katexHTML } from "@/utils/katex";
+import { katexHTML, preloadKatexStyles } from "@/utils/katex";
 
 defineOptions( { inheritAttrs: false } );
+
+preloadKatexStyles();
 
 const props = defineProps( {
 	tex:     { type: String, required: true },

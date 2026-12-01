@@ -7,6 +7,7 @@ import sharp from "sharp";
 import { defineConfig } from "vite";
 import vuetify from "vite-plugin-vuetify";
 import { localizedExplicitDynamicRoutes } from "./src/utils/ssg-routes.js";
+import { translationCatalogs } from "./scripts/vite-translation-catalogs.mjs";
 import fs from "node:fs";
 
 const buildDate = String( process.env.VITE_BULD_DATE || "" ).trim();
@@ -20,6 +21,8 @@ const thumbnailPublicDirectory = path.join(
 const THUMBNAIL_WIDTH_PX = 360;
 const THUMBNAIL_QUALITY = 70;
 const ICON_WIDTH_PX = 64;
+const TONE_SAMPLE_SIZE_PX = 24;
+const LIGHT_TILE_MIN_LUMINANCE = 145;
 
 // vite.config.js
 
@@ -98,9 +101,26 @@ async function thumbnailNeedsUpdate( sourcePath, thumbnailPath ) {
 	}
 }
 
+async function thumbnailTone( file ) {
+	const pixels = await sharp( file )
+		.resize( TONE_SAMPLE_SIZE_PX, TONE_SAMPLE_SIZE_PX, { fit: "fill" } )
+		.flatten( { background: "#000" } )
+		.toColourspace( "srgb" )
+		.raw()
+		.toBuffer();
+	let luminance = 0;
+
+	for ( let index = 0; index < pixels.length; index += 3 ) {
+		luminance += 0.2126 * pixels[ index ] + 0.7152 * pixels[ index + 1 ] + 0.0722 * pixels[ index + 2 ];
+	}
+
+	return luminance / ( pixels.length / 3 ) >= LIGHT_TILE_MIN_LUMINANCE ? "light" : "dark";
+}
+
 function imageThumbnailPlugin() {
 	let sourceImages = [];
 	const imageDimensions = new Map();
+	const imageTones = new Map();
 
 	return {
 		name: "eddie-image-thumbnails",
@@ -127,16 +147,15 @@ function imageThumbnailPlugin() {
 					height: swapAxes ? metadata.width : metadata.height
 				} );
 
-				if ( !settingsChanged && ! await thumbnailNeedsUpdate( sourcePath, thumbnailPath ) ) {
-					return;
+				if ( settingsChanged || await thumbnailNeedsUpdate( sourcePath, thumbnailPath ) ) {
+					await fs.promises.mkdir( path.dirname( thumbnailPath ), { recursive: true } );
+					await sharp( sourcePath )
+						.rotate()
+						.resize( { width: relativePath === "images/favicon.webp" ? ICON_WIDTH_PX : THUMBNAIL_WIDTH_PX, withoutEnlargement: true } )
+						.webp( { quality: THUMBNAIL_QUALITY } )
+						.toFile( thumbnailPath );
 				}
-
-				await fs.promises.mkdir( path.dirname( thumbnailPath ), { recursive: true } );
-				await sharp( sourcePath )
-					.rotate()
-					.resize( { width: relativePath === "images/favicon.webp" ? ICON_WIDTH_PX : THUMBNAIL_WIDTH_PX, withoutEnlargement: true } )
-					.webp( { quality: THUMBNAIL_QUALITY } )
-					.toFile( thumbnailPath );
+				imageTones.set( sourcePath, await thumbnailTone( thumbnailPath ) );
 			} ) );
 			await fs.promises.writeFile( settingsPath, settings );
 		},
@@ -157,12 +176,15 @@ function imageThumbnailPlugin() {
 			} );
 			const dimensions = sourceImages.map( ( sourcePath, index ) =>
 				`[ image${index} ]: ${JSON.stringify( imageDimensions.get( sourcePath ) )}` );
+			const tones = sourceImages.map( ( sourcePath, index ) =>
+				`[ image${index} ]: ${JSON.stringify( imageTones.get( sourcePath ) )}` );
 
 			return [
 				...imports,
 				"const thumbnailBasePath = import.meta.env.BASE_URL + \"thumbnails/\";",
 				`export const thumbnailByOriginal = Object.freeze( { ${entries.join( ", " )} } );`,
-				`export const imageDimensionsByOriginal = Object.freeze( { ${dimensions.join( ", " )} } );`
+				`export const imageDimensionsByOriginal = Object.freeze( { ${dimensions.join( ", " )} } );`,
+				`export const imageToneByOriginal = Object.freeze( { ${tones.join( ", " )} } );`
 			].join( "\n" );
 		}
 	};
@@ -223,7 +245,7 @@ export default defineConfig( {
 		"import.meta.env.VITE_BUILD_DATE":       JSON.stringify( buildDate ),
 		__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: true
 	},
-	plugins:    [ imageThumbnailPlugin(), sfcMtimePlugin(), vue(), vuetify( { autoImport: true } ) ],
+	plugins:    [ imageThumbnailPlugin(), translationCatalogs( sourceImagesDirectory ), sfcMtimePlugin(), vue(), vuetify( { autoImport: true } ) ],
 	resolve:    { alias: { "@": fileURLToPath( new URL( "./src", import.meta.url ) ) } },
 	ssr:        { noExternal: [ "vuetify" ] },
 	ssgOptions: {

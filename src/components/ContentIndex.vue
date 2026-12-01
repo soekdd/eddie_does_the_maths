@@ -100,10 +100,10 @@ import {
 import { useRoute } from "vue-router";
 import PocketBase from "pocketbase";
 import { useI18n } from "@/utils/i18n.mjs";
-import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
+import { imageToneByOriginal, thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 import {
 	contentRoutes as appRoutes, localizePath, resolveRouteMetaTitle
-} from "@/router.js";
+} from "@/route-meta.js";
 
 const props = defineProps( { title: { type: String, default: "" } } );
 
@@ -146,14 +146,14 @@ const imageByRouteName = Object.entries( imageModules ).reduce( ( acc, [ path, u
 	if ( file ) {
 		const originalUrl = String( url );
 
-		acc[ file ] = thumbnailByOriginal[ originalUrl ] ?? originalUrl;
+		acc[ file ] = {
+			url:  thumbnailByOriginal[ originalUrl ] ?? originalUrl,
+			tone: imageToneByOriginal[ originalUrl ] ?? "dark"
+		};
 	}
 
 	return acc;
 }, {} );
-
-const tileToneByImageUrl = ref( {} );
-const toneCache = new Map();
 
 function normalizeBookIndex( value ) {
 	const normalized = Number( value );
@@ -261,7 +261,7 @@ const items = computed( () => {
 			corrector:  normalizeMetaPersonName( r?.meta?.corrector ),
 			corrected:  normalizeMetaPersonName( r?.meta?.corrected ),
 			imageKey:   String( r.name ?? "" ).toUpperCase(),
-			imageUrl:   imageByRouteName[ String( r.name ?? "" ).toUpperCase() ] ?? null
+			image:      imageByRouteName[ String( r.name ?? "" ).toUpperCase() ] ?? null
 		} ) )
 		.sort( ( a, b ) => {
 			if ( a.order !== null && b.order !== null ) {
@@ -364,95 +364,10 @@ watch(
 	}, { immediate: true }
 );
 
-async function detectImageTone( imageUrl ) {
-	if ( typeof window === "undefined" ) {
-		return "dark";
-	}
-
-	return new Promise( ( resolve ) => {
-		const img = new Image();
-		img.decoding = "async";
-
-		img.onload = () => {
-			const canvas = document.createElement( "canvas" );
-			const size = 24;
-			canvas.width = size;
-			canvas.height = size;
-
-			const ctx = canvas.getContext( "2d", { willReadFrequently: true } );
-
-			if ( !ctx ) {
-				resolve( "dark" );
-				return;
-			}
-
-			ctx.drawImage(
-				img, 0, 0, size, size
-			);
-			const { data } = ctx.getImageData(
-				0, 0, size, size
-			);
-			let luminanceSum = 0;
-
-			for ( let i = 0; i < data.length; i += 4 ) {
-				const r = data[ i ];
-				const g = data[ i + 1 ];
-				const b = data[ i + 2 ];
-				luminanceSum += 0.2126 * r + 0.7152 * g + 0.0722 * b;
-			}
-
-			const avgLuminance = luminanceSum / ( data.length / 4 );
-			resolve( avgLuminance >= 145 ? "light" : "dark" );
-		};
-
-		img.onerror = () => resolve( "dark" );
-		img.src = imageUrl;
-	} );
-}
-
-async function ensureTone( imageUrl ) {
-	if ( !imageUrl || tileToneByImageUrl.value[ imageUrl ] ) {
-		return;
-	}
-
-	if ( toneCache.has( imageUrl ) ) {
-		tileToneByImageUrl.value = {
-			...tileToneByImageUrl.value,
-			[ imageUrl ]: toneCache.get( imageUrl )
-		};
-		return;
-	}
-
-	const tone = await detectImageTone( imageUrl );
-	toneCache.set( imageUrl, tone );
-	tileToneByImageUrl.value = {
-		...tileToneByImageUrl.value,
-		[ imageUrl ]: tone
-	};
-}
-
-watch(
-	items, ( nextItems ) => {
-		nextItems.forEach( ( item ) => {
-			if ( item.imageUrl ) {
-				void ensureTone( item.imageUrl );
-			}
-		} );
-	}, { immediate: true }
-);
-
-function tileTone( item ) {
-	if ( !item.imageUrl ) {
-		return "dark";
-	}
-
-	return tileToneByImageUrl.value[ item.imageUrl ] ?? "dark";
-}
-
 function tileClasses( item ) {
 	return [
-		item.imageUrl ? "has-image" : "no-image",
-		tileTone( item ) === "light" ? "is-light-image" : "is-dark-image",
+		item.image?.url ? "has-image" : "no-image",
+		item.image?.tone === "light" ? "is-light-image" : "is-dark-image",
 		item.wip ? "is-wip" : ""
 	];
 }
@@ -460,12 +375,12 @@ function tileClasses( item ) {
 function tileStyle( item ) {
 	return {
 		"--tile-size":     `${TILE_SIZE_PX}px`,
-		"--tile-bg-image": item.imageUrl ? `url("${item.imageUrl}")` : "none"
+		"--tile-bg-image": item.image ? `url("${item.image.url}")` : "none"
 	};
 }
 
 function tileTitleClass( item ) {
-	const isLight = tileTone( item ) === "light";
+	const isLight = item.image?.tone === "light";
 
 	if ( isLight ) {
 		return item.wip ? "tile-title-light-wip" : "tile-title-light";

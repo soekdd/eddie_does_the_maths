@@ -37,7 +37,12 @@
 					:title="t( 'app.home' )"
 					:to="homeLinkTarget"
 				>
-					<img alt="" class="homeBadgeIcon" height="32" :src="homeIcon" width="32" />
+					<img alt=""
+						class="homeBadgeIcon"
+						height="32"
+						:src="homeIcon"
+						width="32"
+					/>
 				</router-link>
 				<!-- <div v-else-if="shortText" class="badge">{{ shortText }}</div> -->
 				<template v-if="showFormalTitle">
@@ -249,10 +254,17 @@
 					</v-btn>
 				</div>
 			</nav>
-			<section id="forum" class="card glassSection">
+			<section id="forum" ref="forumSection" class="card glassSection">
 				<ForumThreadPocketBase
+					v-if="showForum"
 					:forum-key="shortText"
 				/>
+				<div v-else>
+					<div class="text-h6">{{ t( "forumThread.title" ) }}</div>
+					<div class="text-caption text-medium-emphasis">
+						{{ t( "forumThread.thread" ) }}: <code>{{ shortText }}</code>
+					</div>
+				</div>
 			</section>
 
 			<footer class="foot">
@@ -361,23 +373,24 @@
 </template>
 <script setup>
 import {
-	computed, nextTick, onMounted, ref, useSlots, watch
+	computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, useSlots, watch
 } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useDisplay } from "vuetify";
 import {
 	mdiDownload, mdiHexagonSlice2, mdiHexagonSlice4, mdiHexagonSlice6
 } from "@mdi/js";
-import { i18nApi, useI18n } from "@/utils/i18n.mjs";
+import { useI18n } from "@/utils/i18n.mjs";
 import {
 	contentRoutes, localizePath, resolveLocaleFromPath, resolveRouteMetaTitle, stripLocalePrefix
-} from "@/router.js";
+} from "@/route-meta.js";
 import favicon from "../images/favicon.webp";
 import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 import EinsteinHatFill from "./EinsteinHatFill.vue";
-import ForumThreadPocketBase from "./ForumThreadPocketBase.vue";
 import MarkdownDownload from "./MarkdownDownload.vue";
 import Page from "./Page.vue";
+
+const ForumThreadPocketBase = defineAsyncComponent( () => import( "./ForumThreadPocketBase.vue" ) );
 
 const disclaimerModules = import.meta.glob( "../utils/disclaimer/*_{de,en}.html", {
 	eager:  true,
@@ -396,7 +409,9 @@ const props = defineProps( {
 } );
 
 const { width } = useDisplay();
-const { t, locale } = useI18n( "components.lang" );
+const {
+	t, locale, availableLocales
+} = useI18n( "components.lang" );
 const slots = useSlots();
 const route = useRoute();
 const router = useRouter();
@@ -409,7 +424,8 @@ const isMobile = computed( () => hasMounted.value ? width.value < 860 : false );
 const appBarHeight = computed( () => isMobile.value ? 122 : 72 );
 const uiLocale = computed( () => locale.value === "en" ? "en-US" : "de-DE" );
 // Use the same time zone during SSG and hydration, regardless of the reader's OS.
-const fileDate = computed( () => new Date( props.vueDate ).toLocaleString( uiLocale.value, { timeZone: "Europe/Berlin" } ) );
+const fileDate = computed( () => new Date( props.vueDate )
+	.toLocaleString( uiLocale.value, { timeZone: "Europe/Berlin" } ) );
 const errorMessage = computed( () => {
 	if ( route.meta?.error === true ) {
 		return t( "app.knownError" );
@@ -492,6 +508,9 @@ const showPartsCard = computed( () => hasInteractivePart.value || hasCalculation
 const showReportErrorDialog = ref( false );
 const showImpressumDialog = ref( false );
 const showPrivacyDialog = ref( false );
+const forumSection = ref( null );
+const showForum = ref( false );
+let forumObserver;
 const DEFAULT_ROUTE_LANGUAGES = [ "de", "en" ];
 
 function normalizePathForHashLinks( pathValue ) {
@@ -509,7 +528,7 @@ const supportedLanguages = computed( () =>
 	( Array.isArray( route.meta?.languages ) ? route.meta.languages : DEFAULT_ROUTE_LANGUAGES )
 		.map( ( value ) => String( value ?? "" ).trim()
 			.toLowerCase() )
-		.filter( ( value ) => i18nApi.availableLocales.includes( value ) )
+		.filter( ( value ) => availableLocales.includes( value ) )
 		.filter( (
 			value, index, values
 		) => value && values.indexOf( value ) === index ) );
@@ -824,31 +843,20 @@ function chapterButtonLabel( direction,
 	return chapterTitle ? `${baseLabel}: ${chapterTitle}` : baseLabel;
 }
 
-watch(
-	[
-		routeLanguage,
-		activeLanguages
-	],
-	( [
-		requestedLanguage
-	] ) => {
-		const fallbackLanguage = activeLanguages.value[ 0 ] || "en";
-		const nextLanguage = activeLanguages.value.includes( requestedLanguage ) ?
-			requestedLanguage :
-			fallbackLanguage;
-
-		if ( currentLanguage.value !== nextLanguage ) {
-			i18nApi.setLocale( nextLanguage );
-		}
-	},
-	{ immediate: true }
-);
+function activateForum() {
+	showForum.value = true;
+	forumObserver?.disconnect();
+}
 
 watch(
 	() => route.hash,
 	async( hash ) => {
 		if ( !hasMounted.value || !hash ) {
 			return;
+		}
+
+		if ( hash === "#forum" ) {
+			activateForum();
 		}
 
 		await nextTick();
@@ -859,6 +867,17 @@ watch(
 
 onMounted( () => {
 	hasMounted.value = true;
+
+	if ( route.hash === "#forum" || typeof IntersectionObserver === "undefined" ) {
+		activateForum();
+	} else {
+		forumObserver = new IntersectionObserver( ( entries ) => {
+			if ( entries.some( ( entry ) => entry.isIntersecting ) ) {
+				activateForum();
+			}
+		}, { rootMargin: "320px 0px" } );
+		forumObserver.observe( forumSection.value );
+	}
 
 	if ( route.hash ) {
 		nextTick( () => {
@@ -873,6 +892,8 @@ onMounted( () => {
 		behavior: "auto"
 	} );
 } );
+
+onBeforeUnmount( () => forumObserver?.disconnect() );
 </script>
 <style scoped>
 .lang-switch {

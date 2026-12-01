@@ -16,8 +16,6 @@
 
 <script setup>
 import { computed, ref } from "vue";
-import TurndownService from "turndown";
-import { gfm } from "turndown-plugin-gfm";
 import { mdiDownload } from "@mdi/js";
 import { useI18n } from "@/utils/i18n.mjs";
 const props = defineProps( {
@@ -164,9 +162,14 @@ function normalizeMarkdown( markdown ) {
 		.trim() + "\n";
 }
 
-function toMarkdown( element ) {
+async function toMarkdown( element ) {
 	const root = element.cloneNode( true );
 	removeIgnoredElements( root );
+
+	const [ { default: TurndownService }, { gfm } ] = await Promise.all( [
+		import( "turndown" ),
+		import( "turndown-plugin-gfm" )
+	] );
 
 	const turndown = new TurndownService( {
 		headingStyle:     "atx",
@@ -205,7 +208,7 @@ function triggerDownload( content, fileName ) {
 	URL.revokeObjectURL( url );
 }
 
-function downloadMarkdown() {
+async function downloadMarkdown() {
 	if ( typeof document === "undefined" ) {
 		return;
 	}
@@ -217,10 +220,11 @@ function downloadMarkdown() {
 	}
 
 	isBusy.value = true;
+	const fileName = effectiveFileName.value;
 
 	try {
-		const markdown = toMarkdown( source );
-		triggerDownload( markdown, effectiveFileName.value );
+		const markdown = await toMarkdown( source );
+		triggerDownload( markdown, fileName );
 	} finally {
 		isBusy.value = false;
 	}

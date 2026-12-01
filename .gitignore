@@ -142,3 +142,4 @@ vite.config.ts.timestamp-*
 public/thumbnails/
 
 .DS_Store
+src/components/App.vue

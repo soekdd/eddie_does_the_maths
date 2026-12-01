@@ -39,9 +39,9 @@ PDFs (`dist/.pdf-cache/math`) und Thumbnails (`public/thumbnails`) werden mit ei
 
 ## Neue Themen hinzufügen (Checkliste)
 
-1. Neues Thema unter `eddie_does_the_maths/src/book<n>/` anlegen.
-2. Route in `eddie_does_the_maths/src/router.js` eintragen.
-3. `meta: { title, index: true, order }` setzen, dann taucht es im Index auf.
+1. Neues Thema mit zweistelligem Kürzel unter `src/book<n>/<Kürzel>/<Kürzel>.vue` anlegen.
+2. Route in `src/route-meta.js` eintragen und `meta.book` setzen.
+3. Den Titel in die jeweilige Sprachdatei eintragen oder `meta.title` setzen. `meta.index` und `meta.order` bestimmen die Aufnahme und Position im Index.
 4. Formeln über `<Katex ... />` reinwerfen.
 5. 
 ## Lizenz

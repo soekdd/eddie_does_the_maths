@@ -1,47 +1,58 @@
 import {
 	inject, readonly, ref
 } from "vue";
-import { parse } from "yaml";
-import { katexHTML } from "./katex.js";
 
 const I18N_KEY = Symbol( "eddie-i18n" );
 const STORAGE_KEY = "eddie.locale";
 const FALLBACK_LOCALE = "en";
 const SUPPORTED_LOCALES = [ "de", "en", "sv", "fi" ];
-const KATEX_MARKER_RE = /<katex\b((?:[^"'/>]|"[^"]*"|'[^']*')*)\s*\/?>/gi;
 
-const rawModules = {
-	...import.meta.glob( "../**/*.yaml", {
-		eager:  true,
-		import: "default",
-		query:  "?raw"
-	} ),
-	...import.meta.glob( "../**/*.yml", {
-		eager:  true,
-		import: "default",
-		query:  "?raw"
-	} )
-};
-
+const catalogLoaders = import.meta.glob( [ "../book*/*/*.{yaml,yml}", "../components/lang/*.{yaml,yml}" ], { query: "?eddie-catalog" } );
 const catalog = new Map();
+let renderRichMessage;
 
-for ( const [ path, raw ] of Object.entries( rawModules ) ) {
-	const match = path.match( /^\.\.\/(.+)\/([a-z]{2})\.ya?ml$/i );
-
-	if ( !match ) {
-		continue;
-	}
-
-	const namespace = match[ 1 ];
-	const locale = normalizeLocale( match[ 2 ] );
-	const parsed = parse( String( raw ?? "" ) ) ?? {};
-	const bucket = catalog.get( namespace ) ?? {};
-
-	bucket[ locale ] = parsed;
-	catalog.set( namespace, bucket );
+function catalogFile( namespace, locale ) {
+	const stem = `../${namespace}/${locale}`;
+	return catalogLoaders[ `${stem}.yml` ] ? `${stem}.yml` : `${stem}.yaml`;
 }
 
-const locale = ref( detectInitialLocale() );
+async function loadCatalog( file ) {
+	if ( catalog.has( file ) ) {
+		return;
+	}
+
+	const messages = await catalogLoaders[ file ]();
+
+	if ( messages.hasKatex && !renderRichMessage ) {
+		( { renderRichMessage } = await import( "./i18n-katex.mjs" ) );
+	}
+
+	catalog.set( file, messages );
+}
+
+function routeCatalogFiles( locale, chapter ) {
+	const normalized = normalizeLocale( locale );
+	const namespaces = chapter ? [ "components/lang", normalizeNamespace( chapter ) ] : [ "components/lang" ];
+	const locales = normalized === FALLBACK_LOCALE ? [ normalized ] : [ normalized, FALLBACK_LOCALE ];
+	return namespaces.flatMap( ( namespace ) => locales.map( ( language ) => catalogFile( namespace, language ) ) )
+		.filter( ( file ) => Object.hasOwn( catalogLoaders, file ) );
+}
+
+export async function loadCatalogs( locale, chapter = "" ) {
+	await Promise.all( routeCatalogFiles( locale, chapter ).map( loadCatalog ) );
+}
+
+export function catalogSsrModules( locale, chapter ) {
+	const files = routeCatalogFiles( locale, chapter );
+	// Vue tracks SFCs automatically. Register the non-Vue modules for ViteSSG's preload links.
+	const modules = files.map( ( file ) => `src/${file.slice( 3 )}?eddie-catalog` );
+
+	if ( files.some( ( file ) => catalog.get( file )?.hasKatex ) ) {
+		modules.push( "src/utils/i18n-katex.mjs", "src/utils/katex.css" );
+	}
+
+	return modules;
+}
 
 function normalizeLocale( value ) {
 	const normalized = String( value ?? "" )
@@ -58,37 +69,7 @@ function normalizeNamespace( value ) {
 		.replace( /\./g, "/" );
 }
 
-function detectInitialLocale() {
-	if ( typeof window !== "undefined" ) {
-		const pathLocale = window.location.pathname.match( /^\/([a-z]{2})(?=\/|$)/i )?.[ 1 ];
-
-		if ( pathLocale ) {
-			return normalizeLocale( pathLocale );
-		}
-
-		const urlLang = new URLSearchParams( window.location.search ).get( "lang" );
-
-		if ( urlLang ) {
-			return normalizeLocale( urlLang );
-		}
-
-		const stored = window.localStorage?.getItem( STORAGE_KEY );
-
-		if ( stored ) {
-			return normalizeLocale( stored );
-		}
-
-		const browserLang = window.navigator?.language || window.navigator?.languages?.[ 0 ];
-
-		if ( browserLang ) {
-			return normalizeLocale( browserLang );
-		}
-	}
-
-	return FALLBACK_LOCALE;
-}
-
-function resolveLocaleArgument( value ) {
+function resolveLocaleArgument( value, fallback = FALLBACK_LOCALE ) {
 	if ( typeof value === "string" ) {
 		return normalizeLocale( value );
 	}
@@ -97,7 +78,7 @@ function resolveLocaleArgument( value ) {
 		return normalizeLocale( value.value );
 	}
 
-	return locale.value;
+	return fallback;
 }
 
 function escapeRegExp( value ) {
@@ -132,7 +113,7 @@ function parseWithNumberFormat( raw,
 	return Number.isFinite( parsed ) ? parsed : null;
 }
 
-function getNumberFormatsForLocale( targetLocale = locale.value ) {
+function getNumberFormatsForLocale( targetLocale = FALLBACK_LOCALE ) {
 	const parts = new Intl.NumberFormat( resolveLocaleArgument( targetLocale ) ).formatToParts( 12345.6 );
 	const decimal = parts.find( ( part ) => part.type === "decimal" )?.value ?? ".";
 	const group = parts.find( ( part ) => part.type === "group" )?.value ?? ",";
@@ -172,9 +153,9 @@ function chooseClosestNumber( values,
 		.sort( ( a, b ) => Math.abs( a - fallback ) - Math.abs( b - fallback ) )[ 0 ];
 }
 
-export function parseLocalizedNumber( raw,
+function parseLocalizedNumber( raw,
 	{
-		locale: targetLocale = locale.value,
+		locale: targetLocale = FALLBACK_LOCALE,
 		fallback = Number.NaN
 	} = {} ) {
 	if ( typeof raw === "number" ) {
@@ -232,118 +213,12 @@ function formatMessage( message, params = {} ) {
 		params[ name ] == null ? `{${name}}` : String( params[ name ] ) );
 }
 
-function escapeHtmlAttribute( value ) {
-	return String( value ?? "" )
-		.replaceAll( "&", "&amp;" )
-		.replaceAll( "\"", "&quot;" )
-		.replaceAll( "<", "&lt;" )
-		.replaceAll( ">", "&gt;" );
-}
-
-function encodeBase64Utf8( value ) {
-	if ( typeof value !== "string" ) {
-		return "";
-	}
-
-	if ( typeof Buffer !== "undefined" ) {
-		return Buffer.from( value, "utf8" )
-			.toString( "base64" );
-	}
-
-	if ( typeof TextEncoder !== "undefined" && typeof btoa === "function" ) {
-		let binary = "";
-
-		for ( const byte of new TextEncoder().encode( value ) ) {
-			binary += String.fromCharCode( byte );
-		}
-
-		return btoa( binary );
-	}
-
-	return "";
-}
-
-function parseMarkerAttributes( source = "" ) {
-	const attrs = {};
-	const attrRe = /([:@\w-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
-	let match = null;
-
-	while ( match = attrRe.exec( source ) ) {
-		const name = String( match[ 1 ] ?? "" )
-			.trim()
-			.toLowerCase();
-
-		if ( !name ) {
-			continue;
-		}
-
-		attrs[ name ] = match[ 2 ] ?? match[ 3 ] ?? match[ 4 ] ?? true;
-	}
-
-	return attrs;
-}
-
-function parseBooleanAttribute(
-	attrs,
-	name,
-	defaultValue = false
-) {
-	if ( !( name in attrs ) ) {
-		return defaultValue;
-	}
-
-	if ( attrs[ name ] === true ) {
-		return true;
-	}
-
-	const normalized = String( attrs[ name ] ?? "" )
-		.trim()
-		.toLowerCase();
-
-	return ![ "0", "false", "no", "off" ].includes( normalized );
-}
-
-function renderKatexMarker( attrSource = "" ) {
-	const attrs = parseMarkerAttributes( attrSource );
-	const sourceTex = typeof attrs.tex === "string" ? attrs.tex : "";
-
-	if ( !sourceTex ) {
-		return "";
-	}
-
-	const aligned = parseBooleanAttribute( attrs, "aligned" );
-	const display = parseBooleanAttribute( attrs, "inline" ) ?
-		false :
-		parseBooleanAttribute( attrs, "display" );
-	const tagName = attrs.as === "div" || display ? "div" : "span";
-	const renderTex = aligned ?
-		`\\begin{aligned}${sourceTex}\\end{aligned}` :
-		sourceTex;
-	const html = katexHTML( renderTex, display );
-	const sourceTexB64 = encodeBase64Utf8( sourceTex );
-	const renderTexB64 = encodeBase64Utf8( renderTex );
-
-	return `<${tagName} data-katex-aligned="${aligned ? "1" : "0"}" data-katex-display="${display ? "1" : "0"}" data-katex-render-tex="${escapeHtmlAttribute( renderTex )}" data-katex-render-tex-b64="${escapeHtmlAttribute( renderTexB64 )}" data-katex-tex="${escapeHtmlAttribute( sourceTex )}" data-katex-tex-b64="${escapeHtmlAttribute( sourceTexB64 )}">${html}</${tagName}>`;
-}
-
-function renderRichMessage( message ) {
-	if ( typeof message !== "string" || !message.toLowerCase().includes( "<katex" ) ) {
-		return message;
-	}
-
-	return message.replace( KATEX_MARKER_RE, ( _match,
-		attrSource = "" ) => renderKatexMarker( attrSource ) );
-}
-
-function resolveScopedCatalog(
-	namespace,
-	localeValue = locale.value
-) {
-	const scopedCatalog = catalog.get( normalizeNamespace( namespace ) ) ?? {};
-	const targetLocale = resolveLocaleArgument( localeValue );
+function resolveScopedCatalog( namespace,
+	localeValue ) {
+	const scope = normalizeNamespace( namespace );
 	return {
-		current:  scopedCatalog[ targetLocale ],
-		fallback: scopedCatalog[ FALLBACK_LOCALE ]
+		current:  catalog.get( catalogFile( scope, localeValue ) )?.default,
+		fallback: catalog.get( catalogFile( scope, FALLBACK_LOCALE ) )?.default
 	};
 }
 
@@ -351,14 +226,12 @@ function resolveMessage(
 	namespace,
 	key,
 	params,
-	localeValue = locale.value
+	localeValue
 ) {
 	const {
 		current,
 		fallback
-	} = resolveScopedCatalog(
-		namespace, localeValue
-	);
+	} = resolveScopedCatalog( namespace, localeValue );
 	const localized = getNestedValue( current, key );
 
 	if ( localized != null ) {
@@ -374,125 +247,74 @@ function resolveMessage(
 	return null;
 }
 
-export function setLocale( value ) {
-	const nextLocale = normalizeLocale( value );
+export function createI18n( initialLocale = FALLBACK_LOCALE ) {
+	const locale = ref( normalizeLocale( initialLocale ) );
 
-	locale.value = nextLocale;
-	setHtmlLanguage( nextLocale );
+	function setLocale( value ) {
+		const nextLocale = normalizeLocale( value );
+		locale.value = nextLocale;
+		setHtmlLanguage( nextLocale );
 
-	if ( typeof window !== "undefined" ) {
-		window.localStorage?.setItem( STORAGE_KEY, nextLocale );
+		if ( typeof window !== "undefined" ) {
+			window.localStorage?.setItem( STORAGE_KEY, nextLocale );
+		}
 	}
-}
 
-export function getLocale() {
-	return locale.value;
-}
+	function t(
+		namespace, key, params = {}, localeValue = locale.value
+	) {
+		const message = resolveMessage(
+			namespace, key, params, resolveLocaleArgument( localeValue, locale.value )
+		);
+		return message == null ? `${namespace}.${key}` : renderRichMessage?.( message ) ?? message;
+	}
 
-export function t(
-	namespace, key, params = {}, localeValue = locale.value
-) {
-	const message = resolveMessage(
-		namespace, key, params, localeValue
-	);
+	function tm(
+		namespace, key = "", localeValue = locale.value
+	) {
+		const { current, fallback } = resolveScopedCatalog( namespace, resolveLocaleArgument( localeValue, locale.value ) );
+		return getNestedValue( current ?? fallback ?? {}, key );
+	}
 
-	return message == null ?
-		`${namespace}.${key}` :
-		renderRichMessage( message );
-}
-
-export function th(
-	namespace, key, params = {}, localeValue = locale.value
-) {
-	const message = resolveMessage(
-		namespace, key, params, localeValue
-	);
-
-	return message == null ?
-		`${namespace}.${key}` :
-		renderRichMessage( message );
-}
-
-export function tm(
-	namespace,
-	key = "",
-	localeValue = locale.value
-) {
-	const {
-		current,
-		fallback
-	} = resolveScopedCatalog(
-		namespace, localeValue
-	);
-	return getNestedValue( current ?? fallback ?? {}, key );
-}
-
-export function useI18n( namespace ) {
-	const injected = inject( I18N_KEY, null );
-	const api = injected ?? i18nApi;
-	const scopedTranslate = ( key,
-		params = {} ) => api.t(
-		namespace, key, params
-	);
-
-	scopedTranslate.html = ( key,
-		params = {} ) => api.th(
-		namespace, key, params
-	);
+	const api = {
+		availableLocales:     SUPPORTED_LOCALES,
+		locale:               readonly( locale ),
+		getLocale:            () => locale.value,
+		parseLocalizedNumber: ( raw, { locale: targetLocale = locale.value, ...options } = {} ) =>
+			parseLocalizedNumber( raw, { ...options, locale: resolveLocaleArgument( targetLocale, locale.value ) } ),
+		setLocale,
+		t,
+		th: t,
+		tm
+	};
 
 	return {
-		locale:               api.locale,
-		parseLocalizedNumber: api.parseLocalizedNumber,
-		setLocale:            api.setLocale,
-		t:                    scopedTranslate,
-		th:                   ( key,
-			params = {} ) => api.th(
-			namespace, key, params
-		),
-		tm: ( key = "" ) => api.tm( namespace, key )
+		...api,
+		install( app ) {
+			setHtmlLanguage( locale.value );
+			app.provide( I18N_KEY, api );
+			app.provide( "i18n", api );
+			app.config.globalProperties.$i18n = api;
+			app.config.globalProperties.$t = Object.assign( t.bind( null ), { html: t } );
+			app.config.globalProperties.$th = t;
+		}
 	};
 }
 
-export const i18nApi = {
-	availableLocales: SUPPORTED_LOCALES,
-	locale:           readonly( locale ),
-	getLocale,
-	parseLocalizedNumber,
-	setLocale,
-	t,
-	th,
-	tm
-};
+export function useI18n( namespace ) {
+	const api = inject( I18N_KEY );
+	const t = ( key, params = {} ) => api.t(
+		namespace, key, params
+	);
+	t.html = t;
 
-export default {
-	install( app ) {
-		setHtmlLanguage( locale.value );
-		const globalTranslate = (
-			namespace,
-			key,
-			params = {}
-		) => t(
-			namespace, key, params
-		);
-
-		globalTranslate.html = (
-			namespace,
-			key,
-			params = {}
-		) => th(
-			namespace, key, params
-		);
-
-		app.provide( I18N_KEY, i18nApi );
-		app.provide( "i18n", i18nApi );
-		app.config.globalProperties.$i18n = i18nApi;
-		app.config.globalProperties.$t = globalTranslate;
-		app.config.globalProperties.$th = (
-			namespace,
-			key,
-			params = {}
-		) => th(
-			namespace, key, params
-		);
-	}
-};
+	return {
+		locale:               api.locale,
+		availableLocales:     api.availableLocales,
+		parseLocalizedNumber: api.parseLocalizedNumber,
+		setLocale:            api.setLocale,
+		t,
+		th:                   t,
+		tm:                   ( key = "" ) => api.tm( namespace, key )
+	};
+}

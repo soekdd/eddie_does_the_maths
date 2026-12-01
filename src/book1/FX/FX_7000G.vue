@@ -185,8 +185,10 @@ import {
 	computed, nextTick, onBeforeUnmount, onMounted, ref, watch
 } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
-import katex from "katex";
+import katex, { preloadKatexStyles } from "@/utils/katex.js";
 import { ensureCbiLoaded } from "./cbi/cbi.mjs";
+
+preloadKatexStyles();
 
 type FinishCb = ( errorCode: number, message: string, programs?: any, where?: string, lineNum?: number ) => void;
 

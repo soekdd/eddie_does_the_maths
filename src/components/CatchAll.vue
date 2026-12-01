@@ -2,12 +2,14 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "@/utils/i18n.mjs";
-import { resolveRouteMetaTitle } from "@/router.js";
+import { resolveRouteMetaTitle } from "@/route-meta.js";
 
 import ContentIndex from "@/components/ContentIndex.vue";
 
 const route = useRoute();
-const { locale, t, tm } = useI18n( "components.lang" );
+const {
+	locale, t, tm
+} = useI18n( "components.lang" );
 const subChapter = computed( () => tm( "catchAll.subChapter" ) ?? {} );
 const routeTitle = computed( () => resolveRouteMetaTitle( route, locale.value ) || t( "catchAll.title" ) );
 </script>

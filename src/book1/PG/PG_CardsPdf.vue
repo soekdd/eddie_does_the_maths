@@ -33,19 +33,11 @@ import {
 	nextTick,
 	onMounted
 } from "vue";
-import { i18nApi } from "@/utils/i18n.mjs";
 import PokerCard from "./PG_Card.vue";
 
 const suits = [ "pik", "herz", "karo", "kreuz" ];
 const ranks = [ "A", "K", "Q", "J", 10, 9, 8, 7, 6, 5, 4, 3, 2 ];
 const cardsPerSheet = 1;
-
-const params = new URLSearchParams( window.location.search );
-const locale = params.get( "locale" );
-
-if ( locale ) {
-	i18nApi.setLocale( locale );
-}
 
 const cards = suits.flatMap( ( suit ) => ranks.map( ( rank ) => ( {
 	key: `${suit}-${rank}`,

@@ -1,4 +1,15 @@
 import katex from "katex";
+import { useSSRContext } from "vue";
+import "./katex.css";
+
+export default katex;
+
+export function preloadKatexStyles() {
+	if ( import.meta.env.SSR ) {
+		const context = useSSRContext();
+		( context.modules ??= new Set() ).add( "src/utils/katex.css" );
+	}
+}
 
 function escapeHTML( s ) {
 	return String( s )

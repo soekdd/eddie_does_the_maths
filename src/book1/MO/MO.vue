@@ -105,7 +105,7 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useI18n } from "@/utils/i18n.mjs";
-import { localizePath, resolveLocaleFromPath } from "@/router.js";
+import { localizePath, resolveLocaleFromPath } from "@/route-meta.js";
 import titleImg from "./MO.webp";
 
 const route = useRoute();

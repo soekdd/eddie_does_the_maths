@@ -43,6 +43,45 @@ Erstelle zuerst eine Bundle- und Netzwerk-Baseline für /math/en/ und /math/de/ 
 Akzeptanz: Welcome lädt keine nicht benötigten Kapitel-Engines/Editoren; initiales App-JS ist gegenüber der Baseline deutlich kleiner. Alle zuvor erzeugten statischen Routen bleiben vorhanden. Prüfe direkte Aufrufe und Client-Navigation für Welcome, O1, DG, BA, RC und QC, Sprachwechsel, Forum, KaTeX und mindestens einen PDF-Export. Dokumentiere neue Bundle-Größen und Unterschiede im Request-Waterfall. Prüfe benötigte Source Maps gesondert; ihre Veröffentlichung ist kein SEO-Fix.
 ```
 
+#### Umsetzung und lokaler Vergleich
+
+Die Baseline verwendet den lokalen `main` bei `20c76c9`. Beide Stände wurden für `/math/` minifiziert gebaut und in Headless Chrome 145 bei 1440 × 900 px gemessen. Je Sprache und Encoding gab es drei kalte Aufrufe mit deaktiviertem Browsercache. Die Auswertung erfasst die abgeschlossenen lokalen Requests bis zwei Sekunden nach dem Laden und der Vue-Hydration. Externe Requests waren blockiert. Die Rohgröße zählt die unkomprimierten Dateien, die Transfergröße die tatsächlich ausgelieferten Antwortkörper ohne HTTP-Header. Der Testserver lieferte Textdateien einmal mit Gzip Stufe 9 und einmal mit Brotli Qualität 11 aus. Bilder, Videos und Fonts wurden unverändert ausgeliefert.
+
+| Ressource | Route | Rohgröße in KiB | Gzip-Transfer in KiB | Brotli-Transfer in KiB |
+| --- | --- | ---: | ---: | ---: |
+| App-Einstieg | EN und DE | 4.336,9 → 404,9 | 1.326,8 → 140,9 | 1.072,0 → 120,8 |
+| JavaScript insgesamt | EN | 5.140,0 → 475,3 | 1.420,5 → 164,6 | 1.135,7 → 141,9 |
+| JavaScript insgesamt | DE | 5.140,0 → 479,6 | 1.420,5 → 166,7 | 1.135,7 → 143,9 |
+| CSS insgesamt | EN und DE | 523,5 → 331,3 | 75,7 → 43,8 | 50,6 → 25,0 |
+| Alle lokalen Requests | EN | 10.676,6 → 5.055,1 | 6.441,5 → 4.394,6 | 6.130,1 → 4.351,8 |
+| Alle lokalen Requests | DE | 10.676,8 → 5.059,6 | 6.441,7 → 4.396,9 | 6.130,5 → 4.354,0 |
+
+Der gesamte JavaScript-Transfer sinkt bei beiden Sprachen um 87 bis 88 Prozent. Über alle lokalen Requests beträgt die Einsparung rund 32 Prozent mit Gzip und 29 Prozent mit Brotli. Die Zahl der abgeschlossenen Requests sinkt von jeweils 73 auf 48 (EN) und 49 (DE). Im Median über beide Encodings sinkt Chromes `ScriptDuration` von 305 auf 47 ms (EN) und von 304 auf 56 ms (DE). `TaskDuration` sinkt von 881 auf 417 ms (EN) und von 887 auf 361 ms (DE).
+
+- Die Kapitelmetadaten und aus YAML extrahierten Titel stehen Index, Kapitelnavigation und SEO unabhängig von den Kapitelkomponenten zur Verfügung. Vue Router lädt die Komponente bei der Navigation. Vite wandelt die YAML-Kataloge beim Build in Module um. Pro Route werden die Oberfläche, das benötigte Kapitel und der englische Fallback geladen. Jede SSG-Instanz hat ihren eigenen Sprachzustand. [Vue Router: Lazy Loading Routes](https://router.vuejs.org/guide/advanced/lazy-loading)
+- KaTeX und die Styles werden für Formelrouten geladen. Das statische HTML mit gerenderten Formeln verlinkt das Stylesheet bereits im Head. Giac, CBI, CBM BASIC, Three.js und der Tiptap-Editor liegen in Kapitelabhängigkeiten.
+- Der Forumkopf bleibt im statischen HTML. Die Forumkomponente mit Formular und Thread lädt beim Annähern an den Abschnitt oder beim Sprung zu `#forum`. Der Kapitelindex nutzt PocketBase für die Kommentarzahlen. Turndown und sein GFM-Plugin laden beim Klick auf Markdown.
+- Der Build berechnet die Textfarbe der Kapitelkacheln aus deren Vorschaubildern. Die zusätzlichen Bildabrufe und die Canvas-Auswertung beim Seitenstart entfallen.
+
+**Request-Waterfall**
+
+| Phase | Baseline | Nach der Änderung |
+| --- | --- | --- |
+| HTML und Preloads | Das HTML startet App-JS, App-CSS, `cbi` und `giacggb` parallel. | Das HTML startet die kleinere App, Welcome, den Index mit Styles und den passenden Oberflächenkatalog. Deutsch lädt zusätzlich den englischen Fallback. |
+| Abhängigkeiten | Der große App-Chunk enthält Kapitelcode, Textkataloge, Editor und Export. | PocketBase und die für den Index benötigten Vuetify-Tabs folgen mit ihren Stylesheets. Die Kapitel-Engines, KaTeX, Tiptap, Forumkomponente und Konvertierungsbibliothek erscheinen auf Welcome erst bei entsprechender Navigation oder Aktion. |
+| Bilder und Video | Auf beide Welcome-Seiten entfallen im Median je 32 doppelte Bildabrufe. | Die 32 doppelten Abrufe entfallen. Das automatisch abgespielte Welcome-Video umfasst weiterhin 3.407 KiB. |
+
+**Source Maps**
+
+Der normale SSG-Build für die Auslieferung erzeugt keine `.map`-Dateien. Für die separate Diagnose wurde `VITE_PUBLIC_BASE=/math/ npx vite build --sourcemap hidden --outDir /tmp/eddie-math-source-maps` in einem temporären Verzeichnis ausgeführt. Die Map des Einstiegspunkts enthält unter anderem `src/router.js` und `src/utils/i18n.mjs`. Im zugehörigen Bundle fehlt die automatische `sourceMappingURL`-Verknüpfung. Die Map-Dateien können bei Bedarf lokal oder in einem Fehlertracking-Dienst verwendet werden. SEO-Titel, Beschreibungen und Inhalte kommen aus dem SSG-HTML. [Vite: Build CLI](https://vite.dev/guide/cli)
+
+**Validierung**
+
+- `npm run build` erzeugt dieselben 95 SSG-Routen wie die Baseline. Der statische Vergleich umfasst Sprache, Seitentitel, Meta-Beschreibung, Kapitelüberschriften, interne Links und Formelausgabe. Kapitelüberschriften, die der frühere globale Sprachzustand auf einzelnen Seiten auf Englisch ausgab, erscheinen jetzt in der Seitensprache.
+- Geprüft wurden Direktaufrufe und Client-Navigation für Welcome, O1, DG, BA, RC und QC. Im Browser wurden die O1-Grafik und KaTeX, die DG-Eingabe, das BASIC-Beispielprogramm, das WebGL-Canvas in RC und der Konfigurationswechsel in QC geprüft. Der Sprachumschalter lief über Englisch, Schwedisch, Finnisch und Deutsch.
+- Mit einer lokalen PocketBase-Testantwort wurden das Einblenden des Forums beim Scrollen und bei `#forum`, die Kommentaranzeige und der Regeldialog geprüft. Der Markdown-Download lädt seinen Konverter beim Klick. Der Kapitel-PDF-Button liefert `MO_en.pdf`. Der Generator hat dieses PDF zusätzlich aus dem aktuellen HTML neu erzeugt. Der separate Pokerkarten-Export erzeugte je 55 Vorder- und Rückseiten.
+- Der SVG-ID-Hydration-Hinweis in DG und der Hinweis zur Kinderzahl in MO treten im direkten Baseline-Vergleich ebenfalls auf.
+
 ### 2. Priorität hoch: Hydration und verbleibende Layout Shifts
 
 ```text

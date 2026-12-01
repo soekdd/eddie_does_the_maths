@@ -5,10 +5,8 @@ import { execFile as execFileCallback } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
-import vue from "@vitejs/plugin-vue";
 import puppeteer from "puppeteer";
 import { createServer } from "vite";
-import vuetify from "vite-plugin-vuetify";
 
 const execFile = promisify( execFileCallback );
 
@@ -155,13 +153,10 @@ async function createBackgroundPdf() {
 }
 
 const server = await createServer( {
-	root:       projectRoot,
-	base:       "/",
-	logLevel:   "error",
-	configFile: false,
-	plugins:    [ vue(), vuetify( { autoImport: true } ) ],
-	resolve:    { alias: { "@": path.resolve( projectRoot, "src" ) } },
-	server:     {
+	root:     projectRoot,
+	base:     "/",
+	logLevel: "error",
+	server:   {
 		host: "127.0.0.1",
 		port: 0
 	},

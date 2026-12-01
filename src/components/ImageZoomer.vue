@@ -120,7 +120,9 @@ function replaceImageSourcesWithThumbnails( vnode ) {
 
 	if ( thumbnailSource ) {
 		return cloneVNode(
-			vnode, { ...imageDimensionsByOriginal[ originalSource ], ...vnode.props, src: thumbnailSource }, children
+			vnode, {
+				...imageDimensionsByOriginal[ originalSource ], ...vnode.props, src: thumbnailSource
+			}, children
 		);
 	}
 

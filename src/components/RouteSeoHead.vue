@@ -10,7 +10,7 @@ import { useRoute } from "vue-router";
 import { useI18n } from "@/utils/i18n.mjs";
 import {
 	normalizeSeoText, resolveLocaleFromPath, resolveRouteMetaDescription, resolveRouteMetaTitle
-} from "@/router.js";
+} from "@/route-meta.js";
 
 const route = useRoute();
 const { locale, t } = useI18n( "components.lang" );
@@ -25,8 +25,8 @@ const pageDescription = computed( () => normalizeSeoText( resolveRouteMetaDescri
 
 useHead( () => ( {
 	htmlAttrs: { lang: resolveLocaleFromPath( route.path ) },
-	title: pageTitle.value,
-	meta:  [
+	title:     pageTitle.value,
+	meta:      [
 		{
 			name:    "description",
 			content: pageDescription.value
