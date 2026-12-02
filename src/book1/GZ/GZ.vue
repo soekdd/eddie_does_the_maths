@@ -532,15 +532,13 @@ const targetRows = computed( () => [
 	};
 } ) );
 
-watch(
-	[
-		pPercent,
-		tries,
-		runs
-	], () => {
-		rerollSimulation();
-	}
-);
+watch( [
+	pPercent,
+	tries,
+	runs
+], () => {
+	rerollSimulation();
+} );
 
 function clampNumber(
 	value, min, max
