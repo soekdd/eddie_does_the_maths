@@ -91,7 +91,7 @@
 </template>
 <script setup>
 import {
-	computed, inject, onMounted, ref, watch
+	computed, inject, onMounted, ref
 } from "vue";
 import {
 	mdiAlertCircleOutline, mdiFileEditOutline, mdiAlertOutline, mdiHexagonSlice2, mdiHexagonSlice4, mdiHexagonSlice6,
@@ -113,15 +113,8 @@ const TILE_SIZE_PX = 195;
 const RECENT_COMMENT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 const commentBubbleIcon = mdiMessageOutline;
 const pbUrl = inject( "pbUrl", "" );
-const pb = pbUrl ? new PocketBase( pbUrl ) : null;
-
-if ( pb ) {
-	pb.autoCancellation( false );
-}
-
 const commentCountByForumKey = ref( {} );
 const recentCommentByForumKey = ref( {} );
-let commentCountRequestId = 0;
 
 const books = {
 	1: {
@@ -194,11 +187,6 @@ function normalizeRouteLinkPath( path ) {
 	return normalizedPath.endsWith( "/" ) ? normalizedPath : `${normalizedPath}/`;
 }
 
-function escapeFilterString( value ) {
-	return `"${String( value ).replace( /\\/g, "\\\\" )
-		.replace( /"/g, "\\\"" )}"`;
-}
-
 function parseIsoDateToTimestamp( value ) {
 	const timestamp = Date.parse( String( value ?? "" ) );
 	return Number.isFinite( timestamp ) ? timestamp : null;
@@ -234,14 +222,15 @@ const activeBook = ref( resolveActiveBook(
 	bookTabs.value, route?.meta?.book, null
 ) );
 const hasMounted = ref( false );
+const indexRoutes = appRoutes.filter( ( route ) => route.meta?.index === true );
 
 const items = computed( () => {
-	return appRoutes
+	return indexRoutes
 		.map( ( r ) => ( {
 			route: r,
 			title: resolveRouteMetaTitle( r, locale.value )
 		} ) )
-		.filter( ( entry ) => entry.route?.meta?.index === true && entry.title.trim() )
+		.filter( ( entry ) => entry.title.trim() )
 		.map( ( { route: r, title } ) => ( {
 			key:        String( r.name ?? r.path ),
 			title:      title.replace( /&shy;/gi, "\u00AD" ),
@@ -293,49 +282,33 @@ const itemsByBook = computed( () => Object.fromEntries( bookTabs.value.map( ( ta
 	);
 } ); */
 
-async function refreshCommentCounts( nextItems ) {
-	if ( !pb ) {
-		commentCountByForumKey.value = {};
-		recentCommentByForumKey.value = {};
+async function loadCommentCounts() {
+	if ( !pbUrl ) {
 		return;
 	}
 
-	const forumKeys = Array.from( new Set( nextItems.map( ( item ) => item.forumKey )
-		.filter( ( key ) => key.length > 0 ) ) );
+	const forumKeys = new Set( indexRoutes.map( ( route ) => toForumKey( route.name ) ).filter( Boolean ) );
 
-	if ( !forumKeys.length ) {
-		commentCountByForumKey.value = {};
-		recentCommentByForumKey.value = {};
+	if ( !forumKeys.size ) {
 		return;
 	}
-
-	const requestId = ++commentCountRequestId;
 
 	try {
-		const filter = forumKeys.map( ( key ) => `forumKey = ${escapeFilterString( key )}` ).join( " || " );
-		const records = await pb.collection( "forum_comments" ).getFullList( {
-			filter,
-			fields: "forumKey,created"
-		} );
-
-		if ( requestId !== commentCountRequestId ) {
-			return;
-		}
+		const pb = new PocketBase( pbUrl );
+		const records = await pb.collection( "forum_comments" ).getFullList( { fields: "forumKey,created" } );
 
 		const counts = {};
 		const recentByForumKey = {};
 		const nowMs = Date.now();
 
-		for ( const rec of records ) {
-			const forumKey = toForumKey( rec?.forumKey );
-
-			if ( !forumKey ) {
+		for ( const { forumKey, created } of records ) {
+			if ( !forumKeys.has( forumKey ) ) {
 				continue;
 			}
 
 			counts[ forumKey ] = ( counts[ forumKey ] ?? 0 ) + 1;
 
-			const createdAtTs = parseIsoDateToTimestamp( rec?.created );
+			const createdAtTs = parseIsoDateToTimestamp( created );
 
 			if ( createdAtTs !== null && nowMs - createdAtTs < RECENT_COMMENT_MAX_AGE_MS ) {
 				recentByForumKey[ forumKey ] = true;
@@ -346,21 +319,12 @@ async function refreshCommentCounts( nextItems ) {
 		recentCommentByForumKey.value = recentByForumKey;
 	} catch ( err ) {
 		console.warn( t( "contentIndex.comments.loadFailed" ), err );
-
-		if ( requestId === commentCountRequestId ) {
-			commentCountByForumKey.value = {};
-			recentCommentByForumKey.value = {};
-		}
 	}
 }
 
 onMounted( () => {
 	hasMounted.value = true;
-	watch(
-		items, ( nextItems ) => {
-			void refreshCommentCounts( nextItems );
-		}, { immediate: true }
-	);
+	void loadCommentCounts();
 } );
 
 function tileClasses( item ) {
