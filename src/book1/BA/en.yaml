@@ -25,7 +25,9 @@ sections:
   part3:
     title: "Part 3 - Caesar cipher"
     p1: "Caesar is the minimal version: one fixed shift <span class=\"font-weight-medium\">k</span>. Every letter is shifted forward by <span class=\"font-weight-medium\">k</span> positions."
-    formulaBox: '\textbf{Encryption:}\quad C \equiv P + k \pmod{26} \\\\ \textbf{Decryption:}\quad P \equiv C - k \pmod{26}'
+    formulaBox: >-
+      &\textbf{Encryption:}\quad C \equiv P + k \pmod{26} \\
+      &\textbf{Decryption:}\quad P \equiv C - k \pmod{26}
     example: "Example"
     plainShift: "Plaintext: <code>{plain}</code> | Shift: <code>k={k}</code>"
     result: "Result: <code>{cipher}</code>"
@@ -41,7 +43,9 @@ sections:
   part4:
     title: "Part 4 - Vigenere cipher"
     p1: "Vigenere is like Caesar, but with a <strong>rotating key</strong>. Instead of always taking the same shift, you use a sequence of shifts that repeats."
-    formulaBox: 'C_i \equiv P_i + K_i \pmod{26} \\\\ \text{where } K_i \text{ comes cyclically from the key.}'
+    formulaBox: >-
+      &C_i \equiv P_i + K_i \pmod{26} \\
+      &\text{where } K_i \text{ comes cyclically from the key.}
     classicTitle: "Example (classic word key)"
     classicText: "Plaintext: <code>{plain}</code><br />Key: <code>{key}</code> (repeated)"
     classicResult: "Result: <code>{cipher}</code>"

@@ -65,6 +65,7 @@
 				<Katex
 					as="div"
 					display
+					aligned
 					:tex="t( 'sections.part3.formulaBox' )"
 				/>
 			</div>
@@ -125,6 +126,7 @@
 				<Katex
 					as="div"
 					display
+					aligned
 					:tex="t( 'sections.part4.formulaBox' )"
 				/>
 			</div>
