@@ -291,7 +291,13 @@
 					>
 						{{ t( "app.impressum" ) }}
 					</button>
-					<span class="legalSep">·</span>
+					<button
+						:aria-disabled="matomoOptedOut"
+						aria-label=""
+						class="legalSep trackingOptOut"
+						type="button"
+						@click="disableTracking"
+					>·</button>
 					<button
 						class="legalLink"
 						type="button"
@@ -413,6 +419,7 @@ const slots = useSlots();
 const route = useRoute();
 const router = useRouter();
 const hasMounted = ref( false );
+const matomoOptedOut = ref( false );
 const homeIcon = thumbnailByOriginal[ favicon ] || favicon;
 
 // Use the same time zone during SSG and hydration, regardless of the reader's OS.
@@ -857,8 +864,14 @@ watch(
 	{ flush: "post" }
 );
 
+function disableTracking() {
+	window.disableMatomoTracking();
+	matomoOptedOut.value = window.matomoOptedOut;
+}
+
 onMounted( () => {
 	hasMounted.value = true;
+	matomoOptedOut.value = window.matomoOptedOut;
 
 	if ( route.hash === "#forum" || typeof IntersectionObserver === "undefined" ) {
 		activateForum();
@@ -1122,6 +1135,17 @@ onBeforeUnmount( () => forumObserver?.disconnect() );
 
 .legalSep {
   opacity: 0.6;
+}
+
+.trackingOptOut {
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.trackingOptOut[aria-disabled='true'] {
+  color: rgb(var(--v-theme-success));
+  opacity: 1;
 }
 
 .legalBuild {
