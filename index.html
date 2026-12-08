@@ -54,7 +54,32 @@
       }
     </style>
     <script>
-    if (!['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+    window.matomoOptedOut = false;
+    try {
+      window.matomoOptedOut = localStorage.getItem('notracking') !== null;
+    } catch {
+      // The browser may block access to local storage.
+    }
+
+    window.disableMatomoTracking = function () {
+      if (window.matomoOptedOut) return;
+      window.matomoOptedOut = true;
+
+      try {
+        localStorage.setItem('notracking', '1');
+      } catch {
+        // Keep tracking disabled for the current page if storage is blocked.
+      }
+
+      if (Array.isArray(window._paq)) {
+        // Discard tracking queued while the Matomo script was still loading.
+        window._paq.length = 0;
+      } else if (window._paq) {
+        window._paq.push(['optUserOut']);
+      }
+    };
+
+    if (!window.matomoOptedOut && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
       var _paq = window._paq = window._paq || [];
       /* Page views and custom dimensions are sent by the Vue router integration. */
       _paq.push(['enableLinkTracking']);

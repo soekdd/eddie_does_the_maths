@@ -3,7 +3,7 @@ const languageDimension = Number( import.meta.env.VITE_MATOMO_LANGUAGE_DIMENSION
 const chapterDimension = Number( import.meta.env.VITE_MATOMO_CHAPTER_DIMENSION_ID || 2 );
 
 export function installMatomoTracking( router ) {
-	if ( [ "localhost", "127.0.0.1" ].includes( window.location.hostname ) ) {
+	if ( window.matomoOptedOut || [ "localhost", "127.0.0.1" ].includes( window.location.hostname ) ) {
 		return;
 	}
 
@@ -13,7 +13,7 @@ export function installMatomoTracking( router ) {
 	const track = ( to ) => {
 		// Hash/query changes do not represent a new chapter. Also deduplicates
 		// the initial afterEach callback and router.isReady().
-		if ( to.path === "/" || to.path === previousPath ) {
+		if ( window.matomoOptedOut || to.path === "/" || to.path === previousPath ) {
 			return;
 		}
 
