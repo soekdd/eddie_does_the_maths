@@ -31,7 +31,7 @@ Output landet standardmäßig in `@/dist/math/` (abhängig von `VITE_PUBLIC_BASE
 
 ## Deployment per GitHub Actions
 
-Der Workflow `Build and deploy math` startet ausschließlich über **Actions → Build and deploy math → Run workflow**. Er baut `dist/math/` und überträgt nur diesen Ordner nach `soek.de:/var/www/soek.de/eddie/math/`.
+Der Workflow `Build and deploy math` startet bei jedem Push auf `main`. Über **Actions → Build and deploy math → Run workflow** lässt er sich auch manuell starten. Er baut `dist/math/` und überträgt nur diesen Ordner nach `soek.de:/var/www/soek.de/eddie/math/`.
 
 Für das Repository werden die Secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` und `DEPLOY_USER` benötigt. Optional kann die Variable `DEPLOY_PORT` gesetzt werden (Standard: `22`). Der Deploy-Job nutzt die Umgebung `production`.
 
