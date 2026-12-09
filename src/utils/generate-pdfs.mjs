@@ -32,7 +32,8 @@ function normalizeBasePath( basePath ) {
 const appBase = normalizeBasePath( process.env.VITE_PUBLIC_BASE || "/math/" );
 const baseSegments = appBase.split( "/" ).filter( Boolean );
 const buildOutDir = baseSegments.length > 0 ? path.join( distRootDir, ...baseSegments ) : distRootDir;
-const outDir = path.join( buildOutDir, "pdf" );
+const pdfDirectory = "pdf";
+const outDir = path.join( buildOutDir, pdfDirectory );
 const cacheDir = path.join(
 	distRootDir, ".pdf-cache", ...baseSegments
 );
@@ -347,6 +348,8 @@ function rewriteToExisting( reqUrl ) {
 export async function generatePdfs() {
 	await fsp.mkdir( outDir, { recursive: true } );
 
+	const pdfPathsByRoute = new Map();
+
 	// Alle HTML-Dateien der gebauten App-Basis sammeln (z.B. dist/math)
 	const htmlFiles = await fg( [ "**/*.html", "!pdf/**" ], { cwd: buildOutDir, onlyFiles: true } );
 	const routes = htmlFiles
@@ -381,7 +384,8 @@ export async function generatePdfs() {
 			const { routeLocale } = parseLocalizedRoute( route );
 			const locale = routeLocale || "en";
 			const pdfFileName = pdfFileNameFromRouteAndLocale( route, locale );
-			const filePath = path.join( outDir, pdfFileName );
+			const relativePdfPath = `${pdfDirectory}/${pdfFileName}`;
+			const filePath = path.join( buildOutDir, relativePdfPath );
 			const cachePath = path.join( cacheDir, pdfFileName );
 			const sourcePaths = resolvePdfSourcePaths( route, locale );
 			const decision = await shouldGeneratePdf(
@@ -401,6 +405,10 @@ export async function generatePdfs() {
 					if ( outPdfStat && ( !cachePdfStat || outPdfStat.mtimeMs > cachePdfStat.mtimeMs ) ) {
 						await fsp.mkdir( cacheDir, { recursive: true } );
 						await fsp.copyFile( filePath, cachePath );
+					}
+
+					if ( outPdfStat ) {
+						pdfPathsByRoute.set( route, relativePdfPath );
 					}
 				}
 
@@ -447,6 +455,7 @@ export async function generatePdfs() {
 			await fsp.copyFile( filePath, cachePath );
 
 			await page.close();
+			pdfPathsByRoute.set( route, relativePdfPath );
 			console.log(
 				"PDF OK:", `${route} [${locale}]`, "->", path.relative( projectRoot, filePath )
 			);
@@ -455,4 +464,6 @@ export async function generatePdfs() {
 		await browser.close();
 		await new Promise( ( resolve ) => server.close( resolve ) );
 	}
+
+	return pdfPathsByRoute;
 }

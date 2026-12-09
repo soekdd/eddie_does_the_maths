@@ -223,8 +223,56 @@ function resolveBuildOutDir( normalizedBasePath ) {
 	return segments.length > 0 ? `dist/${segments.join( "/" )}` : "dist";
 }
 
+function escapeXml( value ) {
+	const entities = {
+		"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&apos;"
+	};
+	return value.replace( /[&<>"']/g, ( character ) => entities[ character ] );
+}
+
+function renderSitemap(
+	chapterPaths, pdfPathsByRoute, basePath
+) {
+	const baseUrl = new URL( basePath, "https://eddies.world" );
+	const chapters = new Map();
+
+	for ( const chapterPath of [ ...chapterPaths ].sort() ) {
+		const [ , locale, ...segments ] = chapterPath.split( "/" );
+		const chapter = segments.join( "/" );
+		const variants = chapters.get( chapter ) ?? { pages: [], pdfs: [] };
+		const url = new URL( chapterPath.slice( 1 ), baseUrl );
+		const pdfPath = pdfPathsByRoute.get( chapterPath.replace( /\/$/, "" ) );
+		const language = escapeXml( locale );
+
+		variants.pages.push( { locale: language, url: escapeXml( url.href ) } );
+
+		if ( pdfPath ) {
+			variants.pdfs.push( { locale: language, url: escapeXml( new URL( pdfPath, baseUrl ).href ) } );
+		}
+
+		chapters.set( chapter, variants );
+	}
+
+	const groups = [ ...chapters.values() ].flatMap( ( { pages, pdfs } ) => [ pages, pdfs ] );
+	const entries = groups.flatMap( ( variants ) => {
+		const links = variants.map( ( { locale, url } ) =>
+			`    <xhtml:link rel="alternate" hreflang="${locale}" href="${url}" />` );
+
+		return variants.flatMap( ( { url } ) => [ "  <url>", `    <loc>${url}</loc>`, ...links, "  </url>" ] );
+	} );
+
+	return [
+		"<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+		"<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">",
+		...entries,
+		"</urlset>",
+		""
+	].join( "\n" );
+}
+
 const appBase = normalizeBasePath( process.env.VITE_PUBLIC_BASE || "/" );
 const buildOutDir = resolveBuildOutDir( appBase );
+const renderedChapterPaths = new Set();
 const isDebugNoMinify = [ "1", "true", "yes", "on" ].includes( String( process.env.VITE_DEBUG_NO_MINIFY || "" ).trim()
 	.toLowerCase() );
 const buildConfig = {
@@ -255,10 +303,29 @@ export default defineConfig( {
 	ssr:        { noExternal: [ "vuetify" ] },
 	ssgOptions: {
 		dirStyle: "nested",
+		onPageRendered(
+			route, _html, { router }
+		) {
+			const { meta, path: currentPath } = router.currentRoute.value;
+
+			if ( meta.isChapter && meta.wip !== true && currentPath === route ) {
+				renderedChapterPaths.add( route );
+			}
+		},
 		async onFinished() {
-      		const { generatePdfs } = await import( "./src/utils/generate-pdfs.mjs" );
-      		await generatePdfs();
-    	},
+			const { generatePdfs } = await import( "./src/utils/generate-pdfs.mjs" );
+			const pdfPathsByRoute = await generatePdfs();
+
+			await fs.promises.writeFile(
+				path.resolve(
+					projectRoot, buildOutDir, "sitemap.xml"
+				),
+				renderSitemap(
+					renderedChapterPaths, pdfPathsByRoute, appBase
+				),
+				"utf8"
+			);
+		},
 		includedRoutes( paths, routeRecords ) {
 			const concreteFromRouter = ( routeRecords ?? [] )
 				.map( ( route ) => route?.path )

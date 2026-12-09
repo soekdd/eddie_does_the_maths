@@ -108,12 +108,17 @@ export const scrollBehavior = (
 const localizedRoutes = SUPPORTED_LOCALES.flatMap( ( locale ) =>
 	contentRoutes
 		.filter( ( route ) => getRouteSupportedLocales( route ).includes( locale ) )
-		.map( ( route ) => ( {
-			...route,
-			component: resolveRouteView( route ),
-			path:      withTrailingSlash( localizePath( route.path, locale ) ),
-			name:      localizedRouteName( route.name, locale )
-		} ) ) );
+		.map( ( route ) => {
+			const component = resolveRouteView( route );
+
+			return {
+				...route,
+				component,
+				meta: { ...route.meta, isChapter: component !== loadWelcome && component !== loadCatchAll },
+				path: withTrailingSlash( localizePath( route.path, locale ) ),
+				name: localizedRouteName( route.name, locale )
+			};
+		} ) );
 
 export const routes = [
 	{
