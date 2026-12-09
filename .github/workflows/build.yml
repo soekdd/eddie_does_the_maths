@@ -37,7 +37,7 @@ jobs:
           path: |
             dist/.pdf-cache/math
             public/thumbnails
-          key: math-render-v1-${{ runner.os }}-${{ hashFiles('src/**', 'public/**', 'scripts/**', 'cover.jpg', 'index.html', 'vite.config.js', 'jsconfig.json', 'tsconfig.json', 'package.json', 'package-lock.json') }}
+          key: math-render-v1-${{ runner.os }}-${{ hashFiles('src/**', 'public/**', 'scripts/**', 'index.html', 'vite.config.js', 'jsconfig.json', 'tsconfig.json', 'package.json', 'package-lock.json') }}
 
       # The generators compare mtimes. A content-identical cache is safe to
       # mark newer than the freshly checked-out sources.

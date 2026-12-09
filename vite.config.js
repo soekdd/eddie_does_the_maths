@@ -103,7 +103,9 @@ async function thumbnailNeedsUpdate( sourcePath, thumbnailPath ) {
 
 async function thumbnailTone( file ) {
 	const pixels = await sharp( file )
-		.resize( TONE_SAMPLE_SIZE_PX, TONE_SAMPLE_SIZE_PX, { fit: "fill" } )
+		.resize(
+			TONE_SAMPLE_SIZE_PX, TONE_SAMPLE_SIZE_PX, { fit: "fill" }
+		)
 		.flatten( { background: "#000" } )
 		.toColourspace( "srgb" )
 		.raw()
@@ -133,7 +135,9 @@ function imageThumbnailPlugin() {
 
 			// Regenerate cached thumbnails when encoder settings change, even if source mtimes do not.
 			const settingsPath = path.join( thumbnailPublicDirectory, ".settings.json" );
-			const settings = JSON.stringify( { width: THUMBNAIL_WIDTH_PX, quality: THUMBNAIL_QUALITY, iconWidth: ICON_WIDTH_PX } );
+			const settings = JSON.stringify( {
+				width: THUMBNAIL_WIDTH_PX, quality: THUMBNAIL_QUALITY, iconWidth: ICON_WIDTH_PX
+			} );
 			const previousSettings = await fs.promises.readFile( settingsPath, "utf8" ).catch( () => "" );
 			const settingsChanged = previousSettings !== settings;
 
@@ -143,7 +147,7 @@ function imageThumbnailPlugin() {
 				const metadata = await sharp( sourcePath ).metadata();
 				const swapAxes = metadata.orientation >= 5 && metadata.orientation <= 8;
 				imageDimensions.set( sourcePath, {
-					width: swapAxes ? metadata.height : metadata.width,
+					width:  swapAxes ? metadata.height : metadata.width,
 					height: swapAxes ? metadata.width : metadata.height
 				} );
 
@@ -155,6 +159,7 @@ function imageThumbnailPlugin() {
 						.webp( { quality: THUMBNAIL_QUALITY } )
 						.toFile( thumbnailPath );
 				}
+
 				imageTones.set( sourcePath, await thumbnailTone( thumbnailPath ) );
 			} ) );
 			await fs.promises.writeFile( settingsPath, settings );

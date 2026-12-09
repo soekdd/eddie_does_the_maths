@@ -1,7 +1,7 @@
 # Eddie rechnet (eddie_does_the_maths)
 
 <p align="center">
-  <img src="./cover.jpg" alt="Eddie rechnet" width="560" />
+  <img src="./src/images/welcome.webp" alt="Eddie rechnet" width="560" />
 </p>
 
 Mathe, aber in Eddie-Logik: kein trockenes Tafel-Gekrakel, sondern ein Plan. Mit Variablen. Und Auswegen.
@@ -34,6 +34,8 @@ Output landet standardmäßig in `@/dist/math/` (abhängig von `VITE_PUBLIC_BASE
 Der Workflow `Build and deploy math` startet ausschließlich über **Actions → Build and deploy math → Run workflow**. Er baut `dist/math/` und überträgt nur diesen Ordner nach `soek.de:/var/www/soek.de/eddie/math/`.
 
 Für das Repository werden die Secrets `DEPLOY_SSH_KEY`, `DEPLOY_KNOWN_HOSTS` und `DEPLOY_USER` benötigt. Optional kann die Variable `DEPLOY_PORT` gesetzt werden (Standard: `22`). Der Deploy-Job nutzt die Umgebung `production`.
+
+Mit `./setDeployEnd.sh` richtest du die drei Secrets in `production` ein. Dafür brauchst du Schreibzugriff auf die GitHub-Secrets, einen funktionierenden SSH-Zugang zu `soek.de` und den geprüften Hostschlüssel in `~/.ssh/known_hosts`. Das Skript erzeugt beim ersten Aufruf den Schlüssel `~/.ssh/eddie_does_the_maths_production`, beschränkt dessen Serverzugriff auf das Mathe-Verzeichnis und prüft ihn vor dem Hochladen. Weitere Aufrufe verwenden denselben Schlüssel.
 
 PDFs (`dist/.pdf-cache/math`) und Thumbnails (`public/thumbnails`) werden mit einem Schlüssel aus den Build-Eingaben zwischengespeichert. Ein erneuter manueller Lauf mit unveränderten Eingaben verwendet denselben Cache.
 
