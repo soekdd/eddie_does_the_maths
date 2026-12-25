@@ -146,7 +146,7 @@
 		<section class="task">
 			<figure class="exampleFigure">
 				<ImageZoomer is-ai :title="t( 'sections.task5.imageTitle' )">
-					<img :alt="t( 'sections.task5.imageAlt' )" loading="lazy" :src="eddieImg" />
+					<img :alt="t( 'sections.task5.imageTitle' )" loading="lazy" :src="eddieImg" />
 				</ImageZoomer>
 			</figure>
 			<h3 id="bayes">{{ t( "sections.task5.title" ) }}</h3>

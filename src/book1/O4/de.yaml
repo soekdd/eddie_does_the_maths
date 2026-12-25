@@ -80,6 +80,7 @@ sections:
     countLabel: "Anzahl Zahlen in M"
     check: "Prüfen"
     random: "Zufallsgröße"
+    thresholdLabel: "Schwellenwert"
     theoremGuaranteed: "Theorem garantiert die Existenz."
     theoremExperiment: "Unterhalb der Schwelle ist es ein Experiment (kann klappen, muss nicht)."
     stageA: "Stufe A:"

@@ -56,7 +56,7 @@
 			:x="( xA + xB ) / 2"
 			y="36"
 		>
-			{{ t( "bd.graph.title" ) }}
+			{{ t( "graph.title" ) }}
 		</text>
 
 		<line class="beam"
@@ -119,7 +119,7 @@
 			:x="( xA + xB ) / 2 - 200"
 			:y="yDistLoadTop - 24"
 		>
-			{{ t( "bd.graph.beamWeight" ) }}
+			{{ t( "graph.beamWeight" ) }}
 		</text>
 
 		<line class="pointLoad"
@@ -129,7 +129,7 @@
 			:y2="yBeam - 8"
 		/>
 		<text class="label" :x="xMid + 14" :y="yPointLoadTop + 10">
-			{{ reduced ? t( "bd.graph.pointLoadShort" ) : t( "bd.graph.pointLoadFull", { value: fmt( pointLoadKN, 1, true ) } ) }}
+			{{ reduced ? t( "graph.pointLoadShort" ) : t( "graph.pointLoadFull", { value: fmt( pointLoadKN, 1, true ) } ) }}
 		</text>
 
 		<line class="reaction"
@@ -204,7 +204,7 @@
 				text-anchor="middle"
 				x="550"
 				y="452"
-			>{{ t( "bd.graph.compareTitle" ) }}</text>
+			>{{ t( "graph.compareTitle" ) }}</text>
 
 			<rect class="dinChip"
 				height="16"
@@ -215,7 +215,7 @@
 				y="470"
 			/>
 			<text class="valueDin" x="190" y="483">
-				{{ t( "bd.graph.dinValues", {
+				{{ t( "graph.dinValues", {
 					qg:       fmt( qgDinKNm, 3, true ),
 					reaction: fmt( reactionDinKN, 2, true )
 				} ) }}
@@ -230,7 +230,7 @@
 				y="500"
 			/>
 			<text class="valueTgl" x="190" y="513">
-				{{ t( "bd.graph.tglValues", {
+				{{ t( "graph.tglValues", {
 					qg:       fmt( qgTglKNm, 3, true ),
 					reaction: fmt( reactionTglKN, 2, true )
 				} ) }}

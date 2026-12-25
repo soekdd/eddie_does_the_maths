@@ -288,16 +288,16 @@ const model = computed( () => {
 	const cRaw = parseMaybeInt( props.c );
 
 	if ( aRaw === null || bRaw === null || cRaw === null ) {
-		return { ok: false, message: t( "dg.graph.invalidInput" ) };
+		return { ok: false, message: t( "graph.invalidInput" ) };
 	}
 
 	if ( aRaw === 0 || bRaw === 0 ) {
-		return { ok: false, message: t( "dg.graph.onlyNonzero" ) };
+		return { ok: false, message: t( "graph.onlyNonzero" ) };
 	}
 
 	// If a and b have different signs, there can be infinitely many solutions in the first quadrant.
 	if ( aRaw * bRaw < 0 ) {
-		return { ok: false, message: t( "dg.graph.sameSign" ) };
+		return { ok: false, message: t( "graph.sameSign" ) };
 	}
 
 	// Normalize global sign so we can work with a>0,b>0.
@@ -316,7 +316,7 @@ const model = computed( () => {
 			g:       gcd( a, b ),
 			dx:      0,
 			dy:      0,
-			message: t( "dg.graph.noPositiveC" )
+			message: t( "graph.noPositiveC" )
 		};
 	}
 
@@ -324,7 +324,7 @@ const model = computed( () => {
 
 	if ( c % g !== 0 ) {
 		return {
-			ok: true, a, b, c, points: [], g, dx: b / g, dy: a / g, message: t( "dg.graph.noInteger" )
+			ok: true, a, b, c, points: [], g, dx: b / g, dy: a / g, message: t( "graph.noInteger" )
 		};
 	}
 
@@ -362,7 +362,7 @@ const model = computed( () => {
 		g,
 		dx:      b / g,
 		dy:      a / g,
-		message: points.length ? "" : t( "dg.graph.noPositiveQuadrant" )
+		message: points.length ? "" : t( "graph.noPositiveQuadrant" )
 	};
 } );
 
@@ -590,13 +590,13 @@ const vector = computed( () => {
 
 const ariaLabel = computed( () => {
 	if ( !model.value.ok ) {
-		return t( "dg.graph.fallbackAria" );
+		return t( "graph.fallbackAria" );
 	}
 
 	const {
 		a, b, c
 	} = model.value;
-	return t( "dg.graph.aria", {
+	return t( "graph.aria", {
 		a,
 		xVar: props.xVar,
 		b,
@@ -642,7 +642,7 @@ const constraintLines = computed( () => {
 			line: {
 				x1: xPix( x ), y1: l.yTop, x2: xPix( x ), y2: l.bottom
 			},
-			label: t( "dg.graph.constraintX", { xVar: props.xVar, x } )
+			label: t( "graph.constraintX", { xVar: props.xVar, x } )
 		};
 	}
 
@@ -651,7 +651,7 @@ const constraintLines = computed( () => {
 			line: {
 				x1: l.left, y1: yPix( y ), x2: l.xEnd, y2: yPix( y )
 			},
-			label: t( "dg.graph.constraintY", { yVar: props.yVar, y } )
+			label: t( "graph.constraintY", { yVar: props.yVar, y } )
 		};
 	}
 
@@ -668,9 +668,9 @@ const legend = computed( () => {
 	const y0 = 110;
 
 	const lines = [
-		t( "dg.graph.legend1" ),
-		t( "dg.graph.legend2" ),
-		t( "dg.graph.legend3" )
+		t( "graph.legend1" ),
+		t( "graph.legend2" ),
+		t( "graph.legend3" )
 	];
 
 	const extra = [];
@@ -680,7 +680,7 @@ const legend = computed( () => {
 	}
 
 	if ( hasHiddenLabels.value ) {
-		extra.push( t( "dg.graph.more", { count: drawPoints.value.length - labelPoints.value.length } ) );
+		extra.push( t( "graph.more", { count: drawPoints.value.length - labelPoints.value.length } ) );
 	}
 
 	return {

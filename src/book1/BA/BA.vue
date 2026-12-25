@@ -623,7 +623,7 @@ const programs = [
 const selectedProgramId = ref( programs[ 0 ]?.id ?? "" );
 const programItems = computed( () =>
 	programs.map( ( p ) => ( {
-		title: t( `ba.programs.${p.id}` ),
+		title: t( `programs.${p.id}` ),
 		value: p.id
 	} ) ) );
 const selectedProgramSource =

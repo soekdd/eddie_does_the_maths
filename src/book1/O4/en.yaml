@@ -80,6 +80,7 @@ sections:
     countLabel: "Number of elements in M"
     check: "Check"
     random: "Random size"
+    thresholdLabel: "Threshold"
     theoremGuaranteed: "The theorem guarantees existence."
     theoremExperiment: "Below the threshold this is an experiment; it may work, but it does not have to."
     stageA: "Stage A:"
