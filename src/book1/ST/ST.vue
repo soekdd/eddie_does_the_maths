@@ -48,9 +48,9 @@
 			<div class="kbox">
 				<div class="mono">
 					{{ t( "sections.part2.example" ) }}
-					<code class="mono">t=5</code>
+					<Katex tex="t=5" />
 					{{ t( "sections.part2.and" ) }}
-					<code class="mono">f=1</code>
+					<Katex tex="f=1" />
 					{{ t( "sections.part2.perHour" ) }}
 					<span class="mono">→</span>
 					<Katex tex="p=\frac{5}{60}\approx 0{,}083" />
@@ -125,8 +125,8 @@ p_{\text{ges}} &= P(S\cup N) \\
 			<EddieComment :subtitle="t( 'sections.part6.commentTitle' )">
 				<ul>
 					<li>{{ t( "sections.part6.comment1" ) }}</li>
-					<li>{{ t( "sections.part6.comment2a" ) }} <code class="mono">p=0</code>. {{ t( "sections.part6.comment2b" ) }} <code class="mono">a=0</code>.</li>
-					<li>{{ t( "sections.part6.comment3a" ) }} <code class="mono">r</code> {{ t( "sections.part6.comment3b" ) }}</li>
+					<li>{{ t( "sections.part6.comment2a" ) }} <Katex tex="p=0" />. {{ t( "sections.part6.comment2b" ) }} <Katex tex="a=0" />.</li>
+					<li>{{ t( "sections.part6.comment3a" ) }} <Katex tex="r" /> {{ t( "sections.part6.comment3b" ) }}</li>
 				</ul>
 			</EddieComment>
 		</div>
@@ -153,9 +153,9 @@ p_{\text{ges}} &= P(S\cup N) \\
 			</div>
 
 			<p class="mini">
-				<b>{{ t( "calculator.ruleLabel" ) }}</b> <code class="mono">p ≈ f·t/60</code> {{ t( "calculator.ruleText" ) }}
+				<b>{{ t( "calculator.ruleLabel" ) }}</b> <Katex tex="p\approx \frac{f\,t}{60}" /> {{ t( "calculator.ruleText" ) }}
 				<br />
-				<span class="muted">{{ t( "calculator.note1a" ) }} <code class="mono">a</code> {{ t( "calculator.note1b" ) }} <code class="mono">r</code> {{ t( "calculator.note1c" ) }} <code class="mono">0</code> {{ t( "calculator.note1d" ) }} <code class="mono">1</code>. {{ t( "calculator.note1e" ) }} <code class="mono">0,65</code>.</span>
+				<span class="muted">{{ t( "calculator.note1a" ) }} <Katex tex="a" /> {{ t( "calculator.note1b" ) }} <Katex tex="r" /> {{ t( "calculator.note1c" ) }} <Katex tex="0" /> {{ t( "calculator.note1d" ) }} <Katex tex="1" />. {{ t( "calculator.note1e" ) }} <code class="mono">0,65</code>.</span>
 				<br />
 				<span class="muted">{{ t( "calculator.note2a" ) }} <Katex :tex="`${probabilityTex( 'results.labels.bus' )}=1-(1-p)^2`" /> {{ t( "calculator.note2b" ) }} <Katex tex="p" /> {{ t( "calculator.note2c" ) }} <Katex :tex="`${probabilityTex( 'results.labels.bus' )}\\approx 2p`" />).</span>
 			</p>

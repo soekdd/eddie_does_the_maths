@@ -98,8 +98,8 @@
 						<tbody>
 							<tr><td><code>V1</code></td><td>0</td><td class="mono text-right">{{ storeView(1) }}</td></tr>
 							<tr><td><code>V2</code></td><td>2</td><td class="mono text-right">{{ storeView(2) }}</td></tr>
-							<tr><td><code>V3</code></td><td>N</td><td class="mono text-right">{{ storeView(3) }}</td></tr>
-							<tr><td><code>V4</code></td><td>x0</td><td class="mono text-right">{{ storeView(4) }}</td></tr>
+							<tr><td><code>V3</code></td><td><Katex tex="N" /></td><td class="mono text-right">{{ storeView(3) }}</td></tr>
+							<tr><td><code>V4</code></td><td><Katex tex="x_0" /></td><td class="mono text-right">{{ storeView(4) }}</td></tr>
 							<tr><td><code>V5</code></td><td>1</td><td class="mono text-right">{{ storeView(5) }}</td></tr>
 						</tbody>
 					</v-table>
@@ -111,10 +111,14 @@
 					<div class="text-subtitle-2 px-2 py-1">{{ t( "common.workingColumns" ) }}</div>
 					<v-table density="compact">
 						<tbody>
-							<tr><td><code>V11</code></td><td>x_k</td><td class="mono text-right">{{ storeView(11) }}</td></tr>
-							<tr><td><code>V12</code></td><td>N/x_k</td><td class="mono text-right">{{ storeView(12) }}</td></tr>
+							<tr><td><code>V11</code></td><td><Katex tex="x_k" /></td><td class="mono text-right">{{ storeView(11) }}</td></tr>
+							<tr>
+								<td><code>V12</code></td>
+								<td><Katex tex="\frac{N}{x_k}" /></td>
+								<td class="mono text-right">{{ storeView(12) }}</td>
+							</tr>
 							<tr><td><code>V13</code></td><td>{{ t( "sqrt.store.sum" ) }}</td><td class="mono text-right">{{ storeView(13) }}</td></tr>
-							<tr><td><code>V14</code></td><td>x_{k+1}</td><td class="mono text-right">{{ storeView(14) }}</td></tr>
+							<tr><td><code>V14</code></td><td><Katex tex="x_{k+1}" /></td><td class="mono text-right">{{ storeView(14) }}</td></tr>
 							<tr>
 								<td><code>V16</code></td>
 								<td>{{ t( "sqrt.store.loopCounter" ) }}</td>
@@ -135,8 +139,8 @@
 								<td>{{ t( "sqrt.store.approximation" ) }}</td>
 								<td class="mono text-right">{{ storeView(21) }}</td>
 							</tr>
-							<tr><td><code>V22</code></td><td>x^2</td><td class="mono text-right">{{ storeView(22) }}</td></tr>
-							<tr><td><code>V23</code></td><td>x^2-N</td><td class="mono text-right">{{ storeView(23) }}</td></tr>
+							<tr><td><code>V22</code></td><td><Katex tex="x^2" /></td><td class="mono text-right">{{ storeView(22) }}</td></tr>
+							<tr><td><code>V23</code></td><td><Katex tex="x^2-N" /></td><td class="mono text-right">{{ storeView(23) }}</td></tr>
 						</tbody>
 					</v-table>
 				</v-card>

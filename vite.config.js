@@ -15,6 +15,9 @@ const projectRoot = fileURLToPath( new URL( ".", import.meta.url ) );
 const thumbnailVirtualModuleId = "virtual:eddie-image-thumbnails";
 const resolvedThumbnailVirtualModuleId = `\0${thumbnailVirtualModuleId}`;
 const sourceImagesDirectory = path.join( projectRoot, "src" );
+const glossaryImageDirectory = path.join(
+	sourceImagesDirectory, "images", "glossary"
+) + path.sep;
 const thumbnailPublicDirectory = path.join(
 	projectRoot, "public", "thumbnails"
 );
@@ -127,11 +130,13 @@ function imageThumbnailPlugin() {
 	return {
 		name: "eddie-image-thumbnails",
 		async buildStart() {
-			sourceImages = await fg( "src/**/*.webp", {
+			const images = await fg( "src/**/*.webp", {
 				absolute:  true,
 				cwd:       projectRoot,
 				onlyFiles: true
 			} );
+			// Glossary images are already final size. Keep them out of the eager image imports.
+			sourceImages = images.filter( ( file ) => !file.startsWith( glossaryImageDirectory ) );
 
 			// Regenerate cached thumbnails when encoder settings change, even if source mtimes do not.
 			const settingsPath = path.join( thumbnailPublicDirectory, ".settings.json" );
@@ -141,9 +146,16 @@ function imageThumbnailPlugin() {
 			const previousSettings = await fs.promises.readFile( settingsPath, "utf8" ).catch( () => "" );
 			const settingsChanged = previousSettings !== settings;
 
-			await Promise.all( sourceImages.map( async( sourcePath ) => {
+			await Promise.all( images.map( async( sourcePath ) => {
 				const relativePath = toPosixPath( path.relative( sourceImagesDirectory, sourcePath ) );
 				const thumbnailPath = path.join( thumbnailPublicDirectory, relativePath );
+
+				if ( sourcePath.startsWith( glossaryImageDirectory ) ) {
+					await fs.promises.mkdir( path.dirname( thumbnailPath ), { recursive: true } );
+					await fs.promises.copyFile( sourcePath, thumbnailPath );
+					return;
+				}
+
 				const metadata = await sharp( sourcePath ).metadata();
 				const swapAxes = metadata.orientation >= 5 && metadata.orientation <= 8;
 				imageDimensions.set( sourcePath, {

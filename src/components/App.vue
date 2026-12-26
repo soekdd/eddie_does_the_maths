@@ -1,6 +1,6 @@
 <!-- i18n-ally-scope: useI18n("components.lang") -->
 <template>
-<div class="frame">
+<div ref="frame" class="frame">
 	<header class="topBar">
 		<div aria-hidden="true" class="topBarBackdrop">
 			<EinsteinHatFill
@@ -172,7 +172,7 @@
 					</v-btn>
 				</div>
 			</nav>
-			<Page v-if="showBookCard">
+			<Page v-if="showBookCard" data-glossary>
 				<slot name="bookPart" />
 			</Page>
 			<section id="description" class="card glassSection">
@@ -192,7 +192,7 @@
 						target-id="descriptionPartMarkdownSource"
 					/>
 				</div>
-				<div id="descriptionPartMarkdownSource">
+				<div id="descriptionPartMarkdownSource" data-glossary>
 					<slot name="descriptionPart" />
 				</div>
 				<div class="lastUpdate">{{ t( "app.lastUpdate" ) }}: {{fileDate}}</div>
@@ -318,6 +318,8 @@
 		</v-container>
 	</v-main>
 
+	<Glossary v-if="hasMounted" :root="frame" />
+
 	<v-dialog
 		v-if="hasMounted"
 		v-model="showReportErrorDialog"
@@ -391,6 +393,7 @@ import {
 import favicon from "../images/favicon.webp";
 import { thumbnailByOriginal } from "virtual:eddie-image-thumbnails";
 import EinsteinHatFill from "./EinsteinHatFill.vue";
+import Glossary from "./Glossary.vue";
 import MarkdownDownload from "./MarkdownDownload.vue";
 import Page from "./Page.vue";
 
@@ -418,6 +421,7 @@ const {
 const slots = useSlots();
 const route = useRoute();
 const router = useRouter();
+const frame = ref( null );
 const hasMounted = ref( false );
 const matomoOptedOut = ref( false );
 const homeIcon = thumbnailByOriginal[ favicon ] || favicon;

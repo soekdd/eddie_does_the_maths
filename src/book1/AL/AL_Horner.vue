@@ -93,12 +93,12 @@
 							</tr>
 							<tr>
 								<td><code>V3</code></td>
-								<td>x</td>
+								<td><Katex tex="x" /></td>
 								<td class="mono text-right">{{ storeView(3) }}</td>
 							</tr>
 							<tr v-for="entry in coeffStoreEntries" :key="entry.col">
 								<td><code>V{{ entry.col }}</code></td>
-								<td>{{ entry.label }}</td>
+								<td><Katex :tex="entry.tex" /></td>
 								<td class="mono text-right">{{ storeView(entry.col) }}</td>
 							</tr>
 						</tbody>
@@ -113,7 +113,7 @@
 						<tbody>
 							<tr>
 								<td><code>V11</code></td>
-								<td>{{ t( "horner.store.accumulator" ) }}</td>
+								<td v-html="t( 'horner.store.accumulator' )" />
 								<td class="mono text-right">{{ storeView(11) }}</td>
 							</tr>
 						</tbody>
@@ -128,7 +128,7 @@
 						<tbody>
 							<tr>
 								<td><code>V21</code></td>
-								<td>{{ t( "horner.store.px" ) }}</td>
+								<td v-html="t( 'horner.store.px' )" />
 								<td class="mono text-right">{{ storeView(21) }}</td>
 							</tr>
 						</tbody>
@@ -408,7 +408,7 @@ async function run() {
 
 		coeffStoreEntries.value = coeffCols.map( ( col, i ) => ( {
 			col,
-			label: `a_${degree - i}`
+			tex: `a_{${degree - i}}`
 		} ) );
 
 		const d = buildHornerDeck( coeffCols );

@@ -413,7 +413,7 @@
 					</thead>
 					<tbody>
 						<tr v-for="p in result.points" :key="p.name">
-							<td><code>{{ p.name }}</code></td>
+							<td><Katex :tex="p.name" /></td>
 							<td class="mono text-right">{{ fmt(p.x, 6) }}</td>
 							<td class="mono text-right">{{ fmt(p.y, 6) }}</td>
 						</tr>
@@ -448,26 +448,27 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
+import { renderRichMessage } from "@/utils/i18n-katex.mjs";
 
 import O5Graph from "./O5_Graph.vue";
 import titleImg from "./O5.webp";
 
 const {
-	t, tm, parseLocalizedNumber
+	t, tm, locale, parseLocalizedNumber
 } = useI18n( "book1.O5" );
 
 const R = 1;
 const EPS = 1e-9;
 
-const bxInput = ref( "1.85" );
-const byInput = ref( "0.65" );
+const bxInput = ref( formatInput( 1.85 ) );
+const byInput = ref( formatInput( 0.65 ) );
 const alphaInput = ref( "190" );
 const betaInput = ref( "220" );
 
 const error = ref( "" );
 const result = ref( null );
 const subChapter = computed( () => tm( "subChapter" ) ?? {} );
-const commentItems = computed( () => tm( "sections.part6.commentItems" ) ?? [] );
+const commentItems = computed( () => ( tm( "sections.part6.commentItems" ) ?? [] ).map( renderRichMessage ) );
 
 function pt( x, y ) {
 	return {
@@ -660,6 +661,10 @@ function angleAt(
 	return Math.acos( c ) * 180 / Math.PI;
 }
 
+function formatInput( value ) {
+	return value.toLocaleString( locale.value, { useGrouping: false, maximumSignificantDigits: 17 } );
+}
+
 function parseNumber( v, label ) {
 	const s = String( v ?? "" ).trim();
 
@@ -837,10 +842,10 @@ function randomExample() {
 				alpha,
 				beta
 			} );
-			bxInput.value = String( bx );
-			byInput.value = String( by );
-			alphaInput.value = String( alpha );
-			betaInput.value = String( beta );
+			bxInput.value = formatInput( bx );
+			byInput.value = formatInput( by );
+			alphaInput.value = formatInput( alpha );
+			betaInput.value = formatInput( beta );
 			result.value = out;
 			return;
 		} catch {

@@ -311,12 +311,13 @@ import {
 	computed, onBeforeUnmount, ref, watch
 } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
+import { renderRichMessage } from "@/utils/i18n-katex.mjs";
 import titleImg from "./O2.webp";
 
 const { t, tm } = useI18n( "book1.O2" );
 
 const subChapter = computed( () => tm( "subChapter" ) ?? {} );
-const commentItems = computed( () => tm( "sections.part3.commentItems" ) ?? [] );
+const commentItems = computed( () => ( tm( "sections.part3.commentItems" ) ?? [] ).map( renderRichMessage ) );
 
 const n = ref( 10 );
 const k = ref( 3 );

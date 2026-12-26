@@ -29,7 +29,7 @@ sections:
       &\textbf{Encryption:}\quad C \equiv P + k \pmod{26} \\
       &\textbf{Decryption:}\quad P \equiv C - k \pmod{26}
     example: "Example"
-    plainShift: "Plaintext: <code>{plain}</code> | Shift: <code>k={k}</code>"
+    plainShift: "Plaintext: <code>{plain}</code> | Shift: <katex tex=\"k={k}\" />"
     result: "Result: <code>{cipher}</code>"
     whyTitle: "Why Caesar often falls quickly"
     why1: "There are only <strong>25</strong> meaningful keys (k=1...25)."

@@ -45,7 +45,25 @@ PDFs (`dist/.pdf-cache/math`) und Thumbnails (`public/thumbnails`) werden mit ei
 2. Route in `src/route-meta.js` eintragen und `meta.book` setzen.
 3. Den Titel in die jeweilige Sprachdatei eintragen oder `meta.title` setzen. `meta.index` und `meta.order` bestimmen die Aufnahme und Position im Index.
 4. Formeln über `<Katex ... />` reinwerfen.
-5. 
+5. Bei Bedarf Fachbegriffe ins [Glossar](#glossar) aufnehmen.
+
+## Glossar
+
+`AppFrame` erkennt Begriffe in `bookPart` und `descriptionPart` automatisch, auch in Texten mit `v-html`. Trage neue Begriffe direkt in die passenden Sprachdateien unter [src/components/glossary](src/components/glossary) ein. Verwende in allen Sprachen denselben Schlüssel, zum Beispiel `bernoulliNumbers`. Die Kapiteltexte brauchen keine Markierung.
+
+```yaml
+bernoulliNumbers:
+  term: Bernoulli-Zahlen
+  aliases: [Bernoullizahlen]
+  text: Mit dieser Zahlenfolge lassen sich Summen wie 1² + 2² + … + n² als Polynom in n schreiben.
+```
+
+`term` und `text` sind Pflicht. `aliases` ergänzt weitere Schreibweisen. Für ein Bild setzt du zusätzlich `image` auf einen Pfad relativ zu `public/` und ergänzt den übersetzten Alternativtext in `alt`. Ein Beispiel findest du unter `adaLovelace`.
+
+Die Erkennung sucht ganze Begriffe innerhalb eines Textknotens und bevorzugt den längsten Treffer. Links, Code, Formeln und Bedienelemente bleiben unverändert. Mit `data-no-glossary` lässt sich ein weiterer Bereich ausnehmen.
+
+Mit der Maus oder per Tab öffnest du die Erklärung. Klicken oder Tippen hält sie offen. Erneutes Auswählen, ein Klick außerhalb oder Escape schließt sie.
+
 ## Lizenz
 
 Dieses Subprojekt `eddie_does_the_maths` steht unter der MIT-Lizenz.

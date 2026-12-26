@@ -17,18 +17,18 @@ sections:
   part1:
     title: "Teil 1 - Eigentlich müsste man dynamische Lasten über Impuls rechnen"
     p1: "Bei einem Stoß ist die Last nicht nur „Gewicht“, sondern vor allem ein zeitlicher Kraftverlauf. Streng genommen läuft die Rechnung über den Impuls:"
-    p2: "Damit sieht man sofort: kurze Abbremszeit <code>\\Delta t</code> bedeutet große Kraftspitzen. Wie hoch die Spitze wirklich wird, hängt zusätzlich von Steifigkeit, Dämpfung und Kontaktverlauf ab."
+    p2: "Damit sieht man sofort: kurze Abbremszeit <katex tex=\"\\Delta t\" /> bedeutet große Kraftspitzen. Wie hoch die Spitze wirklich wird, hängt zusätzlich von Steifigkeit, Dämpfung und Kontaktverlauf ab."
     p3: "Im Entwurfsalltag machen es sich Ingenieure hier gern leicht und ersetzen die vollständige Stoßrechnung durch einen Zuschlagfaktor:"
-    p4: "Der Faktor <code>k</code> ist also ein Ersatz für „alles Dynamische“: Geschwindigkeit, Abbremszeit, Schwingungsverhalten und Unsicherheiten."
+    p4: "Der Faktor <katex tex=\"k\" /> ist also ein Ersatz für „alles Dynamische“: Geschwindigkeit, Abbremszeit, Schwingungsverhalten und Unsicherheiten."
   part2:
     title: "Teil 2 - Dynamische Lasten - anschaulich gedacht (TGL vs. DIN damals)"
     imageIdea: "Idee in einem Bild"
     slow: "<strong>Langsam:</strong> Ein dicker Mann setzt sich aufs Sofa. Schwer, aber eher ruhig."
     fast: "<strong>Schnell und hart:</strong> Ein Kind springt vom Sofa auf den Boden. Leichter, aber kurzer Knall."
     p1: "Für die Rechnung nutzen wir ein didaktisches Denkmodell:"
-    baseLoad: "Grundlast: <code>F_k</code>"
-    surcharge: "Zuschlag: <code>k</code>"
-    designLoad: "Bemessungslast: <code>F_d</code>"
+    baseLoad: "Grundlast: <katex tex=\"F_k\" />"
+    surcharge: "Zuschlag: <katex tex=\"k\" />"
+    designLoad: "Bemessungslast: <katex tex=\"F_d\" />"
     note: "Wichtig: Das ist bewusst einfach gehalten und keine exakte Normabschrift. Es zeigt nur, was mit „differenziert nach Lastcharakter“ gemeint ist."
   part3:
     title: "Teil 3 - Gemeinsame Eingaben für alle Rechenwege"
@@ -54,7 +54,7 @@ sections:
     title: "Teil 4 - Fazit"
     f1: "<strong>TGL-Denke:</strong> nicht nur „wie schwer“, sondern auch „wie passiert es?“"
     f2: "<strong>DIN (damals):</strong> ein Zuschlag für alles, robust und einfach"
-    p1: "Kurz gesagt: TGL wirkt feiner (<code>\\text{setzt sich}\\neq \\text{springt}</code>), DIN (damals) grober, dafür leichter anzuwenden. Heute unterscheidet auch die DIN nach Lastcharakter."
+    p1: "Kurz gesagt: TGL wirkt feiner (<katex tex=\"\\text{setzt sich}\\neq \\text{springt}\" />), DIN (damals) grober, dafür leichter anzuwenden. Heute unterscheidet auch die DIN nach Lastcharakter."
 interactive:
   title: "Interaktiv"
   massMan: "Masse Mann"

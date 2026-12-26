@@ -18,7 +18,7 @@
 	<template #intro>
 		<template v-if="result">
 			{{ t( "reduceFractions.intro.resultPrefix" ) }}
-			<code>{{ result.numIn }}/{{ result.denIn }}</code>:
+			<Katex :tex="`\\frac{${result.numIn}}{${result.denIn}}`" />:
 			<b><Katex :tex="result.reducedTex" /></b>
 			{{ t( "reduceFractions.intro.resultMiddle" ) }} <Katex :tex="`\\gcd(${result.absNumIn},${result.absDenIn})=${result.gcd}`" />.
 		</template>
@@ -112,7 +112,8 @@
 						<tbody>
 							<tr v-for="entry in section.entries" :key="`${section.key}-${entry.col}`">
 								<td><code>V{{ entry.col }}</code></td>
-								<td>{{ entry.label }}</td>
+								<td v-if="entry.tex"><Katex :tex="entry.tex" /></td>
+								<td v-else v-html="entry.label" />
 								<td class="mono text-right">{{ storeView(entry.col) }}</td>
 							</tr>
 						</tbody>
@@ -251,8 +252,8 @@ function buildReduceDeck( absNum, absDen ) {
 		}
 
 		const q = a / b;
-		const t = q * b;
-		const r = a - t;
+		const product = q * b;
+		const r = a - product;
 
 		push( 4, {
 			op: "DIV", a: { V: 11 }, b: { V: 12 }, dest: 13, label: t( "reduceFractions.deck.q", { step: guard } )
@@ -329,11 +330,11 @@ const storeLayout = computed( () => [
 		key:     "working",
 		title:   t( "common.workingColumns" ),
 		entries: [
-			{ col: 11, label: "a" },
-			{ col: 12, label: "b" },
-			{ col: 13, label: "q" },
-			{ col: 14, label: "t=q·b" },
-			{ col: 15, label: "r" },
+			{ col: 11, tex: "a" },
+			{ col: 12, tex: "b" },
+			{ col: 13, tex: "q" },
+			{ col: 14, tex: "t=q\\cdot b" },
+			{ col: 15, tex: "r" },
 			{ col: 16, label: t( "reduceFractions.store.loopCounter" ) }
 		]
 	},
@@ -342,8 +343,8 @@ const storeLayout = computed( () => [
 		title:   t( "common.resultColumns" ),
 		entries: [
 			{ col: 21, label: t( "reduceFractions.store.gcd" ) },
-			{ col: 22, label: "z'=z/g" },
-			{ col: 23, label: "n'=n/g" }
+			{ col: 22, tex: "z'=\\frac{z}{g}" },
+			{ col: 23, tex: "n'=\\frac{n}{g}" }
 		]
 	}
 ] );

@@ -93,7 +93,7 @@
 						<tbody>
 							<tr><td><code>V1</code></td><td>0</td><td class="mono text-right">{{ storeView(1) }}</td></tr>
 							<tr><td><code>V2</code></td><td>1</td><td class="mono text-right">{{ storeView(2) }}</td></tr>
-							<tr><td><code>V3</code></td><td>n</td><td class="mono text-right">{{ storeView(3) }}</td></tr>
+							<tr><td><code>V3</code></td><td><Katex tex="n" /></td><td class="mono text-right">{{ storeView(3) }}</td></tr>
 							<tr><td><code>V5</code></td><td>2</td><td class="mono text-right">{{ storeView(5) }}</td></tr>
 						</tbody>
 					</v-table>
@@ -105,12 +105,12 @@
 					<div class="text-subtitle-2 px-2 py-1">{{ t( "common.workingColumns" ) }}</div>
 					<v-table density="compact">
 						<tbody>
-							<tr><td><code>V11</code></td><td>d</td><td class="mono text-right">{{ storeView(11) }}</td></tr>
-							<tr><td><code>V12</code></td><td>d²</td><td class="mono text-right">{{ storeView(12) }}</td></tr>
-							<tr><td><code>V13</code></td><td>q=floor(n/d)</td>
+							<tr><td><code>V11</code></td><td><Katex tex="d" /></td><td class="mono text-right">{{ storeView(11) }}</td></tr>
+							<tr><td><code>V12</code></td><td><Katex tex="d^2" /></td><td class="mono text-right">{{ storeView(12) }}</td></tr>
+							<tr><td><code>V13</code></td><td><Katex tex="q=\left\lfloor\frac{n}{d}\right\rfloor" /></td>
 								<td class="mono text-right">{{ storeView(13) }}</td></tr>
-							<tr><td><code>V14</code></td><td>q*d</td><td class="mono text-right">{{ storeView(14) }}</td></tr>
-							<tr><td><code>V15</code></td><td>r</td><td class="mono text-right">{{ storeView(15) }}</td></tr>
+							<tr><td><code>V14</code></td><td><Katex tex="q\cdot d" /></td><td class="mono text-right">{{ storeView(14) }}</td></tr>
+							<tr><td><code>V15</code></td><td><Katex tex="r" /></td><td class="mono text-right">{{ storeView(15) }}</td></tr>
 							<tr>
 								<td><code>V16</code></td>
 								<td>{{ t( "primeTest.store.checks" ) }}</td>
@@ -322,8 +322,8 @@ function buildPrimeDeck( n ) {
 		} );
 
 		const q = n / d;
-		const t = q * d;
-		const r = n - t;
+		const product = q * d;
+		const r = n - product;
 
 		if ( r === 0n ) {
 			deck.push( {

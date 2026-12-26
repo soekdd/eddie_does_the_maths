@@ -249,7 +249,7 @@
 					</thead>
 					<tbody>
 						<tr v-for="row in result.rows" :key="row.i">
-							<td><code>Q{{ row.i }}</code></td>
+							<td><Katex :tex="`Q_{${row.i}}`" /></td>
 							<td><code>{{ row.binary }}</code></td>
 							<td class="text-right mono">{{ row.oddCount }}</td>
 							<td class="mono">{{ formatDegrees( row.oddDegrees ) }}</td>
@@ -312,13 +312,14 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
+import { renderRichMessage } from "@/utils/i18n-katex.mjs";
 import titleImg from "./O3.webp";
 import O3Graph from "./O3_Graph.vue";
 
 const { t, tm } = useI18n( "book1.O3" );
 
 const subChapter = computed( () => tm( "subChapter" ) ?? {} );
-const commentItems = computed( () => tm( "sections.part3.commentItems" ) ?? [] );
+const commentItems = computed( () => ( tm( "sections.part3.commentItems" ) ?? [] ).map( renderRichMessage ) );
 
 const inputExponents = ref( "1, 3, 4, 7" );
 const error = ref( "" );

@@ -7,7 +7,11 @@ const STORAGE_KEY = "eddie.locale";
 const FALLBACK_LOCALE = "en";
 const SUPPORTED_LOCALES = [ "de", "en", "sv", "fi" ];
 
-const catalogLoaders = import.meta.glob( [ "../book*/*/*.{yaml,yml}", "../components/lang/*.{yaml,yml}" ], { query: "?eddie-catalog" } );
+const catalogLoaders = import.meta.glob( [
+	"../book*/*/*.{yaml,yml}",
+	"../components/lang/*.{yaml,yml}",
+	"../components/glossary/*.{yaml,yml}"
+], { query: "?eddie-catalog" } );
 const catalog = new Map();
 let renderRichMessage;
 
@@ -34,8 +38,12 @@ function routeCatalogFiles( locale, chapter ) {
 	const normalized = normalizeLocale( locale );
 	const namespaces = chapter ? [ "components/lang", normalizeNamespace( chapter ) ] : [ "components/lang" ];
 	const locales = normalized === FALLBACK_LOCALE ? [ normalized ] : [ normalized, FALLBACK_LOCALE ];
-	return namespaces.flatMap( ( namespace ) => locales.map( ( language ) => catalogFile( namespace, language ) ) )
-		.filter( ( file ) => Object.hasOwn( catalogLoaders, file ) );
+	const files = namespaces.flatMap( ( namespace ) => locales.map( ( language ) => catalogFile( namespace, language ) ) );
+
+	// tm() reads the entire glossary, so only load English if the localized file is missing.
+	const glossary = catalogFile( "components/glossary", normalized );
+	files.push( Object.hasOwn( catalogLoaders, glossary ) ? glossary : catalogFile( "components/glossary", FALLBACK_LOCALE ) );
+	return files.filter( ( file ) => Object.hasOwn( catalogLoaders, file ) );
 }
 
 export async function loadCatalogs( locale, chapter = "" ) {

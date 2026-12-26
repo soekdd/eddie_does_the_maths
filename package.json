@@ -13,6 +13,7 @@
     "http": "npx serve ./dist -l 4173"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.7.6",
     "@mdi/js": "^7.4.47",
     "@tiptap/pm": "^3.21.0",
     "@tiptap/starter-kit": "^3.21.0",

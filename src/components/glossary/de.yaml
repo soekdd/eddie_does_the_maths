@@ -1,0 +1,533 @@
+adaLovelace:
+  term: Ada Lovelace
+  text: In ihrer „Note G“ beschrieb die Mathematikerin, wie Babbages Rechenmaschine Schritt für Schritt Bernoulli-Zahlen berechnen könnte.
+  image: thumbnails/images/glossary/adaLovelace.webp
+  alt: Porträt von Ada Lovelace mit Blumen im Haar, gemalt von Alfred Edward Chalon.
+analyticalEngine:
+  term: Analytical Engine
+  text: Charles Babbages Entwurf einer mechanischen Rechenmaschine. Lochkarten geben vor, welche Rechnungen sie ausführt.
+  image: thumbnails/images/glossary/analyticalEngine.webp
+  alt: Versuchsmodell der Analytical Engine mit senkrechten Achsen und Reihen von Zahnrädern.
+angleBisector:
+  term: Winkelhalbierende
+  aliases: [Winkelhalbierenden]
+  text: Sie teilt einen Winkel in zwei gleich große Winkel. Jeder Punkt auf ihr hat denselben senkrechten Abstand zu beiden Schenkeln.
+  image: thumbnails/images/glossary/angleBisector.webp
+  alt: Ein Strahl teilt den Winkel in zwei gleich markierte Teilwinkel.
+azimuth:
+  term: Azimut
+  aliases: [Azimuts]
+  text: Ein horizontaler Richtungswinkel. Auf der Karte zählt man von Norden im Uhrzeigersinn. Osten liegt bei 90°, Süden bei 180°.
+  image: thumbnails/images/glossary/azimuth.webp
+  alt: Ein Pfeil zeigt von Norden um 90° im Uhrzeigersinn nach Osten.
+basicInterpreter:
+  term: BASIC-Interpreter
+  text: Ein Programm, das BASIC-Anweisungen liest und ausführt. Bei PRINT 2+3 berechnet es die Summe und zeigt 5 an.
+bayesRule:
+  term: Satz von Bayes
+  aliases: [Bayes, Bayes-Updates]
+  text: Er zeigt, wie eine Beobachtung die Einschätzung einer Vermutung ändert. Entscheidend ist, wie gut die Beobachtung zu dieser Vermutung und zu ihren Alternativen passt.
+bernoulliNumbers:
+  term: Bernoulli-Zahlen
+  aliases: [Bernoullizahlen]
+  text: Mit dieser Zahlenfolge lassen sich Summen wie 1² + 2² + … + n² als Polynom in n schreiben.
+binaryTree:
+  term: Binärbaum
+  aliases: [binärer Baum, binären Baum, binäre Bäume]
+  text: Von jedem Knoten gehen höchstens zwei Äste nach unten. Beim Morsealphabet steht der eine Weg für einen Punkt, der andere für einen Strich.
+  image: thumbnails/images/glossary/binaryTree.webp
+  alt: Der Morsebaum verzweigt sich über E und T weiter zu I, A, N und M.
+binomialCoefficient:
+  term: Binomialkoeffizient
+  aliases: [Binomialkoeffizienten]
+  text: Er zählt, wie viele Auswahlen einer bestimmten Größe möglich sind, wenn die Reihenfolge egal ist. Aus 5 Personen lassen sich 10 verschiedene Zweierteams bilden.
+caseDistinction:
+  term: Fallunterscheidung
+  aliases: [Fallunterscheidungen]
+  text: Man zerlegt eine Aufgabe in Fälle, die zusammen alle Möglichkeiten abdecken. Ein Programm kann etwa für negative Zahlen, null und positive Zahlen verschiedene Wege wählen.
+casioFx7000G:
+  term: Casio fx-7000G
+  text: Eddies programmierbarer Grafikrechner aus dem Jahr 1985. Auf seinem Display mit 96 × 64 Bildpunkten kann Eddie Funktionsgraphen zeichnen.
+  image: thumbnails/images/glossary/casioFx7000G.webp
+  alt: Casio fx-7000G mit Grafikdisplay über der mehrfarbigen Tastatur.
+charlesBabbage:
+  term: Charles Babbage
+  aliases: [Charles Babbages]
+  text: Er entwarf die Analytical Engine. In seiner mechanischen Rechenmaschine sollten getrennte Teile die Zahlen speichern und die Rechnungen ausführen.
+  image: thumbnails/images/glossary/charlesBabbage.webp
+  alt: Porträt von Charles Babbage, Stich von Thomas Dewell Scott aus dem Jahr 1871.
+circularSector:
+  term: Kreissektor
+  aliases: [Kreissektoren]
+  text: Das Tortenstück zwischen zwei Radien und dem Kreisbogen. Bei einem Mittelpunktswinkel von 90° enthält es ein Viertel der Kreisfläche.
+  image: thumbnails/images/glossary/circularSector.webp
+  alt: Zwei senkrecht zueinander stehende Radien begrenzen das markierte Kreisviertel.
+circumcircle:
+  term: Umkreis
+  aliases: [Umkreise, Umkreises]
+  text: Ein Kreis durch alle Ecken eines Vielecks. Jedes Dreieck hat einen Umkreis. Bei einem Viereck gelingt das nur, wenn alle vier Ecken auf demselben Kreis liegen.
+  image: thumbnails/images/glossary/circumcircle.webp
+  alt: Alle drei Ecken des Dreiecks liegen auf der Kreislinie.
+codon:
+  term: Codon
+  aliases: [Codons, Kodon, Kodons]
+  text: Drei aufeinanderfolgende Basen der Boten-RNA bilden ein Codon. Es steht für eine Aminosäure oder ein Stoppsignal bei der Herstellung eines Proteins.
+commonDenominator:
+  term: Gemeinsamer Nenner
+  aliases: [gemeinsamen Nenner, gemeinsamen Nennern]
+  text: Auf denselben Nenner gebrachte Brüche zählen gleich große Teile. So wird aus ⅓ + ¼ die Summe 4/12 + 3/12 = 7/12.
+  image: thumbnails/images/glossary/commonDenominator.webp
+  alt: Vier und drei markierte Zwölftel ergeben zusammen sieben Zwölftel.
+commutator:
+  term: Kommutator
+  aliases: [Kommutatoren]
+  text: Führe A und dann B aus. Nimm zuerst A, dann B zurück. Bleibt am Würfel eine Veränderung übrig, kommt es auf die Reihenfolge der beiden Züge an.
+complementaryEvent:
+  term: Gegenereignis
+  aliases: [Komplement, Komplementwahrscheinlichkeiten]
+  text: Das Gegenereignis zu „mindestens ein Bus kommt“ lautet „kein Bus kommt“. Die beiden Wahrscheinlichkeiten ergänzen sich zu 100 %.
+complexPlane:
+  term: Komplexe Ebene
+  aliases: [komplexen Ebene]
+  text: Eine komplexe Zahl lässt sich als Punkt zeichnen. Bei 3 + 2i geht man vom Ursprung drei Einheiten nach rechts und zwei nach oben.
+  image: thumbnails/images/glossary/complexPlane.webp
+  alt: Der Weg zu 3 + 2i führt drei Kästchen nach rechts und zwei nach oben.
+conformality:
+  term: Konformität
+  aliases: [winkeltreu]
+  text: Zwei Kurven schneiden sich nach der Abbildung unter demselben Winkel wie zuvor. Ihre Längen können sich dabei ändern.
+  image: thumbnails/images/glossary/conformality.webp
+  alt: Die Gitterlinien schneiden sich auch nach der Verformung im rechten Winkel.
+conjugation:
+  term: Konjugation
+  text: Beim Würfel bringt man die gewünschten Steine mit einer Zugfolge X in Position, führt einen bekannten Trick aus und macht X rückgängig. So wirkt der Trick an anderer Stelle.
+convex:
+  term: Konvex
+  aliases: [konvexe, konvexen]
+  text: Verbindet man zwei beliebige Punkte der Fläche durch eine gerade Strecke, liegt die ganze Strecke in der Fläche. Eine Einbuchtung kann das verhindern.
+  image: thumbnails/images/glossary/convex.webp
+  alt: Oben bleibt die Strecke in der Fläche. Unten verläuft sie teilweise außerhalb.
+coprime:
+  term: Teilerfremd
+  aliases: [teilerfremde, teilerfremden]
+  text: Zwei ganze Zahlen sind teilerfremd, wenn 1 ihr einziger gemeinsamer positiver Teiler ist. Das gilt etwa für 8 und 15.
+cyclicQuadrilateral:
+  term: Sehnenviereck
+  aliases: [Sehnenvierecks, zyklisches Viereck, zyklischen Viereck]
+  text: Alle vier Ecken liegen auf einem Kreis. Bei einem konvexen Sehnenviereck ergeben zwei gegenüberliegende Winkel zusammen 180°.
+  image: thumbnails/images/glossary/cyclicQuadrilateral.webp
+  alt: Ein Viereck im Kreis mit zwei markierten gegenüberliegenden Winkeln.
+damping:
+  term: Dämpfung
+  text: Eine Schwingung verliert Energie, etwa durch Reibung. Ohne neuen Anstoß werden die Ausschläge deshalb immer kleiner.
+  image: thumbnails/images/glossary/damping.webp
+  alt: Die Ausschläge einer Schwingung werden mit der Zeit kleiner.
+decisionTree:
+  term: Entscheidungsbaum
+  aliases: [Entscheidungsbäume, Entscheidungsbaums]
+  text: An jeder Verzweigung steht eine Entscheidung oder ein Zufallsereignis. Ein Weg von der Wurzel bis zu einem Blatt beschreibt einen möglichen Ablauf.
+  image: thumbnails/images/glossary/decisionTree.webp
+  alt: Der markierte Pfad führt zuerst nach links und dann nach rechts zu einem Blatt.
+designLoad:
+  term: Bemessungslast
+  aliases: [Bemessungslasten]
+  text: Der Lastwert, mit dem ein Bauteil rechnerisch geprüft wird. In Eddies vereinfachtem Modell ergibt er sich aus der Grundlast mal Zuschlagfaktor.
+differentialEquation:
+  term: Differentialgleichung
+  aliases: [Differentialgleichungen, Differenzialgleichung, Differenzialgleichungen]
+  text: Eine Gleichung für eine gesuchte Funktion, in der auch Ableitungen dieser Funktion vorkommen. Sie kann etwa beschreiben, wie schnell eine Spannung steigt.
+dijkstra:
+  term: Dijkstra-Algorithmus
+  aliases: [Dijkstra]
+  text: Er findet kürzeste Wege in einem Netz mit nichtnegativen Kantenkosten. Steht an jeder Kante die Gehzeit in Minuten, findet er den schnellsten Weg.
+  image: thumbnails/images/glossary/dijkstra.webp
+  alt: Von A nach B kostet der obere Weg 2 + 3, der direkte Weg 7 und der untere 4 + 4.
+diophantineEquation:
+  term: Diophantische Gleichung
+  aliases: [diophantische Gleichungen, lineare diophantische Gleichungen, lineare diophantische Gleichung]
+  text: Eine Polynomgleichung mit ganzzahligen Koeffizienten, für die man ganzzahlige Lösungen sucht. So kann beim Viehkauf keine halbe Kuh herauskommen.
+diophantus:
+  term: Diophantos von Alexandria
+  aliases: [Diophantos, Diophant]
+  text: Ein Mathematiker der Antike, nach dem die diophantischen Gleichungen benannt sind. Ein bekanntes Rätsel erzählt sein Leben in Brüchen und fragt nach seinem Alter.
+distributedLoad:
+  term: Streckenlast
+  aliases: [Streckenlasten]
+  text: Eine Kraft, die sich über eine Länge verteilt. Das Eigengewicht eines gleichförmigen Balkens wirkt auf jeden Meter gleich stark.
+  image: thumbnails/images/glossary/distributedLoad.webp
+  alt: Gleich lange Kraftpfeile verteilen sich gleichmäßig über den Balken.
+downflooding:
+  term: Downflooding
+  text: Bei Schräglage geraten unverschlossene Öffnungen unter die Wasserlinie. Durch sie strömt Wasser ins Schiff, bei der Vasa etwa durch die offenen Stückpforten.
+  image: thumbnails/images/glossary/downflooding.webp
+  alt: Wasser strömt durch eine Öffnung auf der tiefer liegenden Schiffsseite.
+dynamicLoad:
+  term: Dynamische Last
+  aliases: [dynamische Lasten, dynamischen Lasten]
+  text: Eine Last, die sich so schnell ändert, dass die Bewegung des belasteten Körpers eine Rolle spielt. Ein Beispiel ist der Stoß bei einer Landung.
+eigenvalue:
+  term: Eigenwert
+  aliases: [Eigenwerte, Eigenwerten]
+  text: Eine Matrix kann einen Vektor ungleich null auf ein Vielfaches seiner selbst abbilden. Der Faktor ist der Eigenwert, der Vektor ein zugehöriger Eigenvektor.
+  image: thumbnails/images/glossary/eigenvalue.webp
+  alt: Die Pfeile v und 2v zeigen in dieselbe Richtung. Der zweite ist doppelt so lang.
+elementaryCharge:
+  term: Elementarladung
+  text: Die positive Ladungsmenge e ist der Betrag der elektrischen Ladung eines Elektrons. Ein Elektron trägt die Ladung −e, ein Proton +e.
+epitaph:
+  term: Epitaph
+  aliases: [Epitaphs]
+  text: Eine Grabinschrift oder ein Text zum Gedenken an einen Verstorbenen. Im Rätsel um Diophantos verbergen sich darin Hinweise auf sein Alter.
+expectedValue:
+  term: Erwartungswert
+  aliases: [Erwartungswerte, Erwartungswerten]
+  text: Der Durchschnitt aller möglichen Ergebnisse, gewichtet mit ihren Wahrscheinlichkeiten. Bei einem fairen Würfel ist er 3,5, obwohl keine Seite diese Zahl zeigt.
+  image: thumbnails/images/glossary/expectedValue.webp
+  alt: Sechs gleich hohe Balken balancieren genau zwischen 3 und 4.
+extendedEuclid:
+  term: Erweiterter euklidischer Algorithmus
+  aliases: [erweiterter Euklid]
+  text: Er berechnet den größten gemeinsamen Teiler und zeigt, wie er sich aus ganzzahligen Vielfachen der beiden Zahlen zusammensetzen lässt. Zum Beispiel gilt 6 = 3 · 18 − 48.
+fibonacciNumbers:
+  term: Fibonacci-Zahlen
+  aliases: [Fibonacci-Folge]
+  text: Jede Zahl ab der dritten ist die Summe ihrer beiden Vorgänger. Nach 1, 1, 2, 3, 5 und 8 folgt also 13.
+  image: thumbnails/images/glossary/fibonacciNumbers.webp
+  alt: Quadrate mit den Seitenlängen 1, 1, 2, 3 und 5 füllen ein Rechteck der Größe 5 mal 8.
+flange:
+  term: Flansch
+  aliases: [Flansche, Flanschen]
+  text: Die beiden breiten Teile oben und unten am I-Träger heißen Flansche. Der schmale Steg verbindet sie.
+  image: thumbnails/images/glossary/flange.webp
+  alt: Am I-Profil sind der obere und der untere Querbalken hervorgehoben.
+fourColorTheorem:
+  term: Vierfarbensatz
+  aliases: [Vierfarbensatzes]
+  text: Vier Farben reichen für jede ebene Landkarte mit zusammenhängenden Gebieten. Nur Gebiete mit einem gemeinsamen Grenzstück müssen verschieden gefärbt sein.
+  image: thumbnails/images/glossary/fourColorTheorem.webp
+  alt: Vier Gebiete grenzen jeweils an die drei anderen und brauchen vier verschiedene Farben.
+gameTheory:
+  term: Spieltheorie
+  text: Sie untersucht Entscheidungen, deren Folgen auch davon abhängen, wie andere handeln. Ob sich ein Bluff lohnt, hängt etwa davon ab, wie der Gegner reagiert.
+grayCode:
+  term: Gray-Code
+  aliases: [Gray Code]
+  text: Bei diesem Code wechselt von einem Wert zum nächsten nur ein Bit. Ein Beispiel mit zwei Bits ist 00 → 01 → 11 → 10.
+  image: thumbnails/images/glossary/grayCode.webp
+  alt: Der Rundweg von 00 über 01, 11 und 10 zurück zu 00 ändert bei jedem Schritt genau ein Bit.
+greatestCommonDivisor:
+  term: Größter gemeinsamer Teiler
+  aliases: [ggT, größten gemeinsamen Teiler, grössten gemeinsamen Teiler]
+  text: Die größte positive Zahl, die beide Zahlen ohne Rest teilt. Bei 48 und 18 ist das 6.
+  image: thumbnails/images/glossary/greatestCommonDivisor.webp
+  alt: In die Strecke der Länge 48 passt die 6 achtmal, in die der Länge 18 dreimal.
+gutshot:
+  term: Gutshot
+  aliases: [Gutshot Draw]
+  text: Bei dieser unvollständigen Straße fehlt ein Wert in der Mitte. Zu 6, 7, 9 und 10 passt nur eine 8.
+  image: thumbnails/images/glossary/gutshot.webp
+  alt: Zwischen 6, 7 und 9, 10 ist die fehlende 8 gestrichelt umrandet.
+hallResistance:
+  term: Hall-Widerstand
+  aliases: [Hall-Widerstands]
+  text: Man misst die Spannung quer zur Stromrichtung und teilt sie durch die Stromstärke. Das Ergebnis ist der Hall-Widerstand.
+  image: thumbnails/images/glossary/hallResistance.webp
+  alt: Der Strom fließt nach rechts. Die Spannung wird zwischen Ober- und Unterkante gemessen.
+harmonicSum:
+  term: Harmonische Summe
+  aliases: [harmonischen Summe]
+  text: Die Summe 1 + ½ + ⅓ + … + 1/n. Obwohl die einzelnen Beiträge immer kleiner werden, wächst die Summe mit n über jede feste Grenze hinaus.
+heel:
+  term: Krängung
+  aliases: [Krängungswinkel]
+  text: Die seitliche Neigung eines Schiffs um seine Längsachse. Der Krängungswinkel gibt an, wie weit das Schiff von der aufrechten Lage abweicht.
+  image: thumbnails/images/glossary/heel.webp
+  alt: Der markierte Winkel liegt zwischen dem geneigten Mast und der Senkrechten.
+holomorphicMap:
+  term: Holomorphe Abbildung
+  aliases: [holomorphe Abbildungen, holomorphe Transformation, holomorphen Abbildung]
+  text: Eine Funktion, die in einem offenen Gebiet überall komplex differenzierbar ist. Wo ihre Ableitung ungleich null ist, bleiben Schnittwinkel von Kurven erhalten.
+huffmanCode:
+  term: Huffman-Code
+  aliases: [Huffman-Codes]
+  text: Ein Präfixcode, bei dem häufige Zeichen meist kurze Codewörter bekommen. Für gegebene Häufigkeiten minimiert er die mittlere Bitzahl pro Zeichen unter binären Präfixcodes.
+  image: thumbnails/images/glossary/huffmanCode.webp
+  alt: Der kurze Weg zu A hat den Code 0. Zu B führt 10, zu C führt 11.
+imo:
+  term: Internationale Mathematik-Olympiade
+  aliases: [IMO]
+  text: Bei diesem Wettbewerb lösen Schülerinnen und Schüler aus vielen Ländern sechs Beweisaufgaben an zwei Tagen. A1 bis A3 gehören hier zum ersten Tag, B1 bis B3 zum zweiten.
+independentTrials:
+  term: Unabhängige Versuche
+  aliases: [unabhängigen Versuchen, unabhängige Wiederholungen]
+  text: Frühere Ergebnisse ändern die Chancen beim nächsten Versuch nicht. Auch nach fünfmal Kopf bleibt bei einer fairen Münze die Chance auf Zahl bei 50 %.
+induction:
+  term: Vollständige Induktion
+  aliases: [Induktion, Induktionsschritt]
+  text: Man beweist einen Startfall und zeigt dann, dass aus jedem gültigen Fall der nächste folgt. Wie bei Dominosteinen reicht das für die ganze Reihe.
+  image: thumbnails/images/glossary/induction.webp
+  alt: Ein fallender Dominostein stößt den nächsten an.
+invertedPendulum:
+  term: Inverses Pendel
+  aliases: [inversen Pendel, umgekehrtes Pendel]
+  text: Der Schwerpunkt liegt oberhalb des Drehpunkts. Wie bei einem Stift auf der Fingerspitze wächst eine kleine Neigung von selbst, wenn man nicht gegensteuert.
+  image: thumbnails/images/glossary/invertedPendulum.webp
+  alt: Eine Masse sitzt am oberen Ende eines geneigten Stabs. Der Drehpunkt liegt unten auf einem Wagen.
+jeepProblem:
+  term: Jeep-Problem
+  aliases: [Jeep-Modell, Depotproblem]
+  text: Wie weit kommt man mit begrenzter Tragkraft und Vorräten, die man unterwegs lagern darf? Auch die Wege zum Anlegen der Depots verbrauchen Vorräte.
+kicker:
+  term: Kicker
+  text: Bei zwei Paaren ist das die fünfte Karte. Haben zwei Spieler dieselben Paare, entscheidet der höhere Kicker.
+  image: thumbnails/images/glossary/kicker.webp
+  alt: Beide Hände haben zwei Siebener und zwei Vierer. Die 9 schlägt die 6 als fünfte Karte.
+klausVonKlitzing:
+  term: Klaus von Klitzing
+  text: Der Physiker erhielt 1985 den Physiknobelpreis für die Entdeckung des quantisierten Hall-Effekts. Nach ihm ist die Widerstandskonstante h/e² benannt.
+laplaceTransform:
+  term: Laplace-Transformation
+  aliases: [Laplace-Transformationen, Laplace-Methode]
+  text: Sie übersetzt eine Zeitfunktion in eine Funktion der Variablen s. Ableitungen lassen sich dann durch Multiplikation mit s und passende Anfangswerte ausdrücken.
+lawOfLargeNumbers:
+  term: Gesetz der großen Zahlen
+  aliases: [Gesetz der grossen Zahlen]
+  text: Wiederholt man denselben Zufallsversuch unabhängig immer wieder, nähert sich die relative Häufigkeit eines Ereignisses seiner Wahrscheinlichkeit an.
+  image: thumbnails/images/glossary/lawOfLargeNumbers.webp
+  alt: Die relative Häufigkeit schwankt anfangs stark und nähert sich der 50-Prozent-Linie.
+likelihood:
+  term: Likelihood
+  text: Wie gut erklärt eine Vermutung die beobachteten Daten? Beim Peilen vergleicht Eddie, wie plausibel dieselbe Messung an verschiedenen Standorten wäre.
+linearization:
+  term: Linearisierung
+  aliases: [Linearisieren]
+  text: In der Nähe eines gewählten Punkts ersetzt man eine gekrümmte Funktion näherungsweise durch ihre Tangente. Bei kleinen Winkeln im Bogenmaß gilt so sin(x) ≈ x.
+  image: thumbnails/images/glossary/linearization.webp
+  alt: Sinuskurve und Tangente liegen am Ursprung dicht beieinander und trennen sich weiter rechts.
+magneticDeclination:
+  term: Magnetische Deklination
+  aliases: [Deklination, Ostdeklination]
+  text: Der Winkel zwischen der geografischen Nordrichtung und der Nordrichtung des Magnetkompasses. Er hängt von Ort und Zeitpunkt ab.
+  image: thumbnails/images/glossary/magneticDeclination.webp
+  alt: Die Kompassnadel zeigt östlich der gestrichelten geografischen Nordrichtung.
+matrixDisplay:
+  term: Matrixdisplay
+  aliases: [Matrix-Display]
+  text: Viele einzeln ansteuerbare Bildpunkte bilden ein Raster. Auf demselben Raster kann der Taschenrechner Ziffern, Buchstaben und Kurven zeichnen.
+  image: thumbnails/images/glossary/matrixDisplay.webp
+  alt: Einzelne dunkle Bildpunkte bilden eine Parabel im Raster.
+metacenter:
+  term: Metazentrum
+  text: Neigt sich ein Schiff ein wenig, verschiebt sich der Angriffspunkt des Auftriebs. Die neue Wirkungslinie des Auftriebs schneidet die ursprüngliche näherungsweise im Metazentrum.
+  image: thumbnails/images/glossary/metacenter.webp
+  alt: Die senkrechte Auftriebslinie schneidet die geneigte Mittellinie des Rumpfs in M.
+metrology:
+  term: Metrologie
+  text: Die Wissenschaft vom Messen. Sie untersucht zum Beispiel, wie zwei Labore sicherstellen können, dass sie unter einem Ohm dasselbe verstehen.
+minimalCounterexample:
+  term: Minimales Gegenbeispiel
+  aliases: [minimalen Gegenbeispiels, minimalen Gegenbeispiel, kleinsten Gegenbeispiel, kleinstes Gegenbeispiel]
+  text: Der kleinste Fall, der eine Behauptung widerlegen würde. Hier wäre das eine Karte mit möglichst wenigen Gebieten, für die vier Farben nicht reichen.
+modulo:
+  term: Modulo
+  text: Beim Rechnen modulo 12 zählen nur die Reste bei Division durch 12. Darum landet man auf der Uhr nach 15 Stunden am selben Punkt wie nach 3.
+  image: thumbnails/images/glossary/modulo.webp
+  alt: Nach einem vollen Umlauf und einer weiteren Vierteldrehung steht der Zeiger auf 3.
+monotonicity:
+  term: Monotonie
+  text: Bei steigenden Eingaben gehen die Funktionswerte entweder nie nach unten oder nie nach oben. Bei strenger Monotonie dürfen sie auch nicht gleich bleiben.
+  image: thumbnails/images/glossary/monotonicity.webp
+  alt: Die Kurve steigt, verläuft ein Stück waagerecht und steigt weiter.
+nestedIntervals:
+  term: Intervallschachtelung
+  aliases: [Intervallschachtelungsprinzip]
+  text: Jedes abgeschlossene Intervall liegt im vorigen. Sind alle nichtleer und gehen ihre Längen gegen null, bleibt genau eine gemeinsame Zahl.
+  image: thumbnails/images/glossary/nestedIntervals.webp
+  alt: Vier immer kürzere Intervalle umschließen denselben markierten Punkt.
+opcode:
+  term: Opcode
+  aliases: [Opcodes]
+  text: Der Teil eines Maschinenbefehls, der die Operation festlegt. Bei einem Additionsbefehl sagt der Opcode dem Prozessor, dass er addieren soll.
+openEndedDraw:
+  term: Open-Ended Draw
+  aliases: [Open-Ended]
+  text: Vier aufeinanderfolgende Karten, die sich an beiden Enden zur Straße ergänzen lassen. Bei 6, 7, 8 und 9 passt eine 5 oder eine 10.
+  image: thumbnails/images/glossary/openEndedDraw.webp
+  alt: Eine 5 links oder eine 10 rechts vervollständigt die Reihe 6, 7, 8, 9.
+optimum:
+  term: Optimum
+  text: Der beste erreichbare Wert unter den gegebenen Bedingungen. Bei Eddies Querung ist es der kleinste mögliche Risikowert.
+parallelAxisTheorem:
+  term: Satz von Steiner
+  aliases: [Parallelachsen-Satz, Steinerscher Satz]
+  text: Verschiebt man eine Schwerpunktachse parallel um d, wächst das Flächenträgheitsmoment um A · d². A ist die Fläche des betrachteten Querschnitts.
+  image: thumbnails/images/glossary/parallelAxisTheorem.webp
+  alt: Eine Achse geht durch den Flächenschwerpunkt. Die parallele Achse darüber hat den Abstand d.
+parityVector:
+  term: Paritätsvektor
+  aliases: [Paritätsvektoren]
+  text: Eine Liste aus Nullen und Einsen hält fest, welche Exponenten gerade oder ungerade sind. Für 12 = 2² · 3¹ ergibt sich in der Reihenfolge 2, 3 der Vektor (0, 1).
+partialFractions:
+  term: Partialbruchzerlegung
+  text: Man zerlegt einen Bruch aus Polynomen in eine Summe einfacherer Brüche. Für diese findet man oft leichter die passende Rücktransformation.
+pascalsTriangle:
+  term: Pascalsches Dreieck
+  aliases: [Pascalsche Dreieck, Pascalschen Dreieck]
+  text: Ein Zahlendreieck mit Einsen am Rand. Jede innere Zahl ist die Summe ihrer beiden Nachbarn direkt darüber. So entsteht etwa die Zeile 1, 3, 3, 1.
+  image: thumbnails/images/glossary/pascalsTriangle.webp
+  alt: Die markierten Zahlen 1 und 2 ergeben die 3 in der Zeile darunter.
+permutation:
+  term: Permutation
+  aliases: [Permutationen]
+  text: Eine Umordnung, bei der jedes Element genau einmal vorkommt. Am Würfel beschreibt sie, welcher Stein auf welchem Platz landet.
+  image: thumbnails/images/glossary/permutation.webp
+  alt: Drei Pfeile zeigen, wie aus der Reihenfolge A, B, C die Reihenfolge C, A, B wird.
+permutationParity:
+  term: Parität einer Permutation
+  aliases: [Parität der Permutationen]
+  text: Eine Umordnung lässt sich in Vertauschungen von je zwei Elementen zerlegen. Ob man dafür eine gerade oder ungerade Anzahl braucht, bleibt bei jeder Zerlegung gleich.
+pigeonholePrinciple:
+  term: Schubfachprinzip
+  text: Verteilst du fünf Socken auf vier Schubladen, liegen in mindestens einer Schublade zwei oder mehr. Genauso kann man beweisen, dass sich ein Merkmal wiederholen muss.
+  image: thumbnails/images/glossary/pigeonholePrinciple.webp
+  alt: Fünf Punkte in vier Fächern. Im Fach rechts unten liegen zwei.
+plaintext:
+  term: Klartext
+  text: Die ursprüngliche Nachricht vor dem Verschlüsseln. Die verschlüsselte Fassung heißt Geheimtext.
+planarGraph:
+  term: Planarer Graph
+  aliases: [planare Graphen, planaren Graphen, planarer Graphen]
+  text: Ein Netz, das sich in der Ebene ohne Kantenkreuzungen zeichnen lässt. Die Kanten dürfen sich nur an gemeinsamen Endpunkten treffen.
+  image: thumbnails/images/glossary/planarGraph.webp
+  alt: Drei Knoten bilden ein Dreieck. Ein vierter ist innen kreuzungsfrei mit allen drei verbunden.
+pointLoad:
+  term: Punktlast
+  aliases: [Einzellast, Punktlasten]
+  text: Im Rechenmodell greift die gesamte Kraft an einer Stelle an. Ein Rad auf einer langen Brücke lässt sich oft so darstellen.
+  image: thumbnails/images/glossary/pointLoad.webp
+  alt: Ein einzelner Kraftpfeil greift in der Mitte des Balkens an.
+polynomial:
+  term: Polynom
+  aliases: [Polynome, Polynoms]
+  text: Ein Ausdruck wie 3x² − 2x + 5. Die Exponenten der Variablen dürfen nur ganze Zahlen ab null sein.
+positiveEquilibrium:
+  term: Positives Gleichgewicht
+  aliases: [positiven Gleichgewicht]
+  text: Ein Bestand größer als null, der nach einem Rechenschritt wieder genau gleich groß ist. Hier ersetzen die überlebenden Jungfische genau die vorige Generation.
+posterior:
+  term: Posterior
+  aliases: [Posteriorverteilung]
+  text: Die aktualisierte Wahrscheinlichkeitsverteilung nach einer Beobachtung. Sie zeigt hier, wie wahrscheinlich jeder mögliche Standort nach der Messung ist.
+powerOfPoint:
+  term: Potenz eines Punktes
+  aliases: [Potenz eines Punktes zu einem Kreis]
+  text: Das Quadrat des Abstands zum Kreismittelpunkt minus das Quadrat des Radius. Auf dem Kreis ist die Potenz null, innen negativ und außen positiv.
+  image: thumbnails/images/glossary/powerOfPoint.webp
+  alt: Die Potenz ist im Kreis negativ, auf der Kreislinie null und außerhalb positiv.
+prefixCode:
+  term: Präfixcode
+  aliases: [Präfixcodes]
+  text: Kein Codewort ist der Anfang eines anderen. Deshalb erkennt man beim Lesen sofort, wo ein Wort endet, auch ohne Trennzeichen.
+  image: thumbnails/images/glossary/prefixCode.webp
+  alt: Die Bitfolge 010110 zerfällt eindeutig in die Codewörter 0, 10, 11 und 0.
+primeFactor:
+  term: Primfaktor
+  aliases: [Primfaktoren, Primteiler]
+  text: Eine Primzahl, die eine Zahl ohne Rest teilt. In 12 = 2 · 2 · 3 kommt der Primfaktor 2 zweimal vor.
+  image: thumbnails/images/glossary/primeFactor.webp
+  alt: Der Faktorbaum zerlegt 12 in 2 und 6, dann 6 in 2 und 3.
+primeNumber:
+  term: Primzahl
+  aliases: [Primzahlen]
+  text: Eine ganze Zahl größer als 1 mit genau zwei positiven Teilern, nämlich 1 und der Zahl selbst. Die kleinsten sind 2, 3, 5 und 7.
+programLoop:
+  term: Programmschleife
+  aliases: [Programmschleifen]
+  text: Eine Folge von Anweisungen, die der Rechner wiederholt. So kann er dieselbe Formel nacheinander für hundert verschiedene Werte auswerten.
+  image: thumbnails/images/glossary/programLoop.webp
+  alt: Vom Anweisungsblock führt ein Pfeil zurück zur Bedingung. Der andere Zweig verlässt die Schleife.
+punchedCard:
+  term: Lochkarte
+  aliases: [Lochkarten]
+  text: Eine Karte, auf der die Position der Löcher Daten oder Befehle festhält. Babbages Maschine sollte so zum Beispiel erfahren, welche Rechnung als Nächstes ansteht.
+  image: thumbnails/images/glossary/punchedCard.webp
+  alt: Auf einer schematischen Lochkarte liegen die ausgestanzten Rechtecke in jeder Spalte auf unterschiedlichen Höhen.
+quantumHallEffect:
+  term: Quanten-Hall-Effekt
+  aliases: [Quanten-Hall-Effekts]
+  text: Bei tiefer Temperatur und starkem Magnetfeld kann der Hall-Widerstand einer dünnen Elektronenschicht feste Stufen bilden. Diese Stufen lassen sich sehr genau reproduzieren.
+  image: thumbnails/images/glossary/quantumHallEffect.webp
+  alt: Bei wachsendem Magnetfeld B steigt der Hall-Widerstand stufenweise mit flachen Plateaus.
+radicalAxis:
+  term: Radikalachse
+  aliases: [Radikalachsen]
+  text: Bei zwei Kreisen mit verschiedenen Mittelpunkten ist das die Gerade aller Punkte, die zu beiden Kreisen dieselbe Potenz haben.
+  image: thumbnails/images/glossary/radicalAxis.webp
+  alt: Die Radikalachse verläuft durch beide Schnittpunkte der Kreise und senkrecht zur Verbindung der Mittelpunkte.
+radicalCenter:
+  term: Radikalzentrum
+  aliases: [Radikalzentrums]
+  text: Schneiden sich die Radikalachsen dreier Kreise in einem Punkt, hat dieser Punkt zu allen drei Kreisen dieselbe Potenz.
+  image: thumbnails/images/glossary/radicalCenter.webp
+  alt: Die drei gestrichelten Radikalachsen schneiden sich im markierten Punkt.
+readingFrame:
+  term: Leseraster
+  aliases: [Leserahmen]
+  text: Das Leseraster legt fest, wo die Dreiergruppen beginnen. Bei ABCDEFG liest man ab der ersten Stelle ABC und DEF, ab der zweiten BCD und EFG.
+  image: thumbnails/images/glossary/readingFrame.webp
+  alt: Dieselben Buchstaben ergeben ab A die Gruppen ABC und DEF, ab B dagegen BCD und EFG.
+recurrenceRelation:
+  term: Rekursionsgleichung
+  aliases: [Rekursionsgleichungen, Rekursion]
+  text: Eine Regel, die neue Folgenglieder aus früheren berechnet. Beim Fischbestand liefert die Zahl der Fische in diesem Jahr den Ausgangswert für das nächste.
+rightingMoment:
+  term: Rückstellmoment
+  aliases: [aufrichtendes Moment]
+  text: Bei einem geneigten Schiff können Gewicht und Auftrieb auf verschiedenen senkrechten Linien wirken. Dreht das entstehende Drehmoment den Rumpf zurück, heißt es Rückstellmoment.
+  image: thumbnails/images/glossary/rightingMoment.webp
+  alt: Gewicht links nach unten und Auftrieb rechts nach oben drehen den geneigten Rumpf zurück.
+secondMomentOfArea:
+  term: Flächenträgheitsmoment
+  aliases: [zweite Flächenträgheitsmoment, zweites Flächenträgheitsmoment]
+  text: Es beschreibt, wie die Fläche eines Querschnitts um eine Achse verteilt ist. Jedes kleine Flächenstück zählt mit dem Quadrat seines Abstands zur Achse.
+  image: thumbnails/images/glossary/secondMomentOfArea.webp
+  alt: Zwei gleich große Flächenstücke liegen unterschiedlich weit von der gestrichelten Achse entfernt.
+sectionModulus:
+  term: Widerstandsmoment
+  aliases: [Widerstandsmoments]
+  text: Für die elastische Biegung teilt man das Flächenträgheitsmoment durch den Abstand der äußersten Faser zur neutralen Achse. Dieser Quotient ist das Widerstandsmoment.
+  image: thumbnails/images/glossary/sectionModulus.webp
+  alt: Der Doppelpfeil reicht von der neutralen Achse bis zum oberen Rand des I-Profils.
+squarefreePart:
+  term: Quadratfreier Kern
+  aliases: [quadratfreien Kern]
+  text: Was übrig bleibt, wenn man eine positive ganze Zahl durch ihren größten quadratischen Teiler teilt. Bei 72 = 6² · 2 bleibt 2.
+  image: thumbnails/images/glossary/squarefreePart.webp
+  alt: 72 Kästchen bilden zwei Quadrate mit jeweils 6 mal 6 Kästchen.
+stateFeedback:
+  term: Zustandsregler
+  text: Er berechnet aus dem aktuellen Zustand des Systems eine Korrektur. Beim Pendel zählt zum Beispiel, wie weit und wie schnell es kippt.
+stationaryPoint:
+  term: Ableiten und Nullsetzen
+  text: Die Ableitung misst die Steigung. Wo sie null ist, verläuft die Tangente waagerecht. Ob dort ein Minimum liegt, muss man noch prüfen.
+  image: thumbnails/images/glossary/stationaryPoint.webp
+  alt: Am tiefsten Punkt der Parabel verläuft die Tangente waagerecht.
+systemOfEquations:
+  term: Gleichungssystem
+  aliases: [Gleichungssysteme]
+  text: Mehrere Gleichungen, die gleichzeitig gelten sollen. Für x + y = 5 und x − y = 1 passt das Zahlenpaar x = 3 und y = 2.
+  image: thumbnails/images/glossary/systemOfEquations.webp
+  alt: Die beiden Geraden schneiden sich im Punkt (3, 2).
+thickening:
+  term: Aufdickung
+  aliases: [Ufer-Aufdickung]
+  text: Um jeden Punkt der Ausgangsfläche legt man eine Kreisscheibe mit demselben Radius. Die Vereinigung aller Scheiben ergibt die vergrößerte Fläche. Überlappungen zählen nur einmal.
+  image: thumbnails/images/glossary/thickening.webp
+  alt: Ein gleich breiter Saum mit abgerundeten Außenecken umgibt die ursprüngliche Fläche.
+transferFunction:
+  term: Übertragungsfunktion
+  aliases: [Übertragungsfunktionen]
+  text: Sie beschreibt, wie ein lineares zeitinvariantes System auf ein Eingangssignal reagiert. Bei Anfangswerten null ist sie im Laplace-Bereich der Quotient aus Ausgang und Eingang.
+vonKlitzingConstant:
+  term: Von-Klitzing-Konstante
+  text: Der Quotient h/e² aus der Planck-Konstante und dem Quadrat der Elementarladung. Er hat die Einheit Ohm und liefert einen Vergleichswert für elektrische Widerstände.

@@ -158,15 +158,15 @@ bernoulli:
     resultPrefix: "Aktuelle Ausführung liefert für"
     resultMiddle: "(also"
     resultSuffix: ")."
-    empty: "Führe den Emulator aus, um das Ergebnis für <code>n</code> zu sehen."
+    empty: "Führe den Emulator aus, um das Ergebnis für <katex tex=\"n\" /> zu sehen."
   inputs:
     n: "n (für B(2n-1); Note-G-Demo: n=4 → B7)"
     startValuesTitle: "Bernoulli-Startwerte (für Note-G-Demo)"
     b1: "B1 (als Bruch)"
     b3: "B3 (als Bruch)"
     b5: "B5 (als Bruch)"
-    warning: "Für echte <code>B_{2n-1}</code> braucht man alle vorherigen ungeraden Bernoulli-Zahlen. Diese GUI ist absichtlich „Note-G-nah“: sie rechnet exemplarisch mit <code>B_1,B_3,B_5</code>."
-  formulaNote: "Dabei sind <code>A_0, A_1, A_3, A_5</code> die „mechanischen“ Koeffizienten aus Produkten/Divisionen, so wie es die Karten sauber abspulen können."
+    warning: "Für echte <katex tex=\"B_{2n-1}\" /> braucht man alle vorherigen ungeraden Bernoulli-Zahlen. Diese GUI ist absichtlich „Note-G-nah“: sie rechnet exemplarisch mit <katex tex=\"B_1,B_3,B_5\" />."
+  formulaNote: "Dabei sind <katex tex=\"A_0, A_1, A_3, A_5\" /> die „mechanischen“ Koeffizienten aus Produkten/Divisionen, so wie es die Karten sauber abspulen können."
   result:
     fraction: "Ausgabe (Bruch)"
     decimal: "Dezimal (nur Anzeige)"
@@ -176,15 +176,15 @@ bernoulli:
   store:
     const1: "Konstante 1"
     const2: "Konstante 2"
-    factorA: "Faktor A"
-    factorB: "Faktor B"
-    currentA: "A_k (aktuell)"
-    term: "Term (A_k·B_k)"
+    factorA: "Faktor <katex tex=\"A\" />"
+    factorB: "Faktor <katex tex=\"B\" />"
+    currentA: "<katex tex=\"A_k\" /> (aktuell)"
+    term: "Term (<katex tex=\"A_k\\cdot B_k\" />)"
     denominator1: "Nennerteil 1"
     denominator2: "Nennerteil 2"
     denominatorProduct: "Nennerprodukt"
-    kCounter: "k-Zaehler"
-    sum: "S (Zwischensumme)"
+    kCounter: "<katex tex=\"k\" />-Zaehler"
+    sum: "<katex tex=\"S\" /> (Zwischensumme)"
     info: "Das Store-Layout folgt nun Data/Working/Result; die Sektion 13…23 wird als Schleife erzeugt."
   deck:
     l1: "2*n → V4,V5,V6"
@@ -223,8 +223,8 @@ reduceFractions:
   inputs:
     numerator: "Zähler z (ganzzahlig)"
     denominator: "Nenner n (ganzzahlig)"
-  warning: "Nenner <code>n</code> darf nicht <code>0</code> sein. Bei negativem Nenner wird das Vorzeichen nach oben gezogen, damit <code>n&gt;0</code> bleibt."
-  formulaNote: "Das Kartenprogramm berechnet erst <code>g=\\gcd(z,n)</code> und teilt dann <code>z'=\\frac{z}{g},\\;n'=\\frac{n}{g}</code>."
+  warning: "Nenner <katex tex=\"n\" /> darf nicht <katex tex=\"0\" /> sein. Bei negativem Nenner wird das Vorzeichen nach oben gezogen, damit <katex tex=\"n>0\" /> bleibt."
+  formulaNote: "Das Kartenprogramm berechnet erst <katex tex=\"g=\\gcd(z,n)\" /> und teilt dann <katex tex=\"z'=\\frac{z}{g},\\;n'=\\frac{n}{g}\" />."
   result:
     fraction: "Gekürzter Bruch"
     gcdDecimal: "ggT und Dezimalwert"
@@ -232,12 +232,12 @@ reduceFractions:
     loops: "Loops: {count}"
     cards: "Karten: {count}"
   store:
-    normalizedNumerator: "z (normalisiert)"
-    positiveDenominator: "n (>0)"
-    absNumerator: "|z|"
-    absDenominator: "|n|"
+    normalizedNumerator: "<katex tex=\"z\" /> (normalisiert)"
+    positiveDenominator: "<katex tex=\"n>0\" />"
+    absNumerator: "<katex tex=\"|z|\" />"
+    absDenominator: "<katex tex=\"|n|\" />"
     loopCounter: "Loopzähler"
-    gcd: "ggT g"
+    gcd: "ggT <katex tex=\"g\" />"
     info: "Das Programm nutzt den Euklid-Loop (L4…L9), danach werden Zähler und Nenner durch den ggT geteilt."
   errors:
     denominatorZero: "Nenner darf nicht 0 sein."
@@ -260,11 +260,11 @@ horner:
   subtitle: "Kartenfolge für <b>MUL/ADD</b> in einer Horner-Schleife."
   formulaTitle: "Formel (Horner)"
   intro:
-    empty: "Gib Koeffizienten und einen Wert für <code>x</code> ein."
+    empty: "Gib Koeffizienten und einen Wert für <katex tex=\"x\" /> ein."
   inputs:
     coefficients: "Koeffizienten (höchster Grad → konstant)"
     x: "x (ganzzahlig)"
-  warning: "Beispiel: <code>2,-3,0,5</code> bedeutet <code>p(x)=2x^3-3x^2+0x+5</code>."
+  warning: "Beispiel: <code>2,-3,0,5</code> bedeutet <katex tex=\"p(x)=2x^3-3x^2+0x+5\" />."
   formulaNote: "Statt Potenzen direkt zu bilden, verwendet das Kartenprogramm nur Multiplikation und Addition."
   result:
     value: "Polynomwert"
@@ -276,8 +276,8 @@ horner:
     cards: "Karten: {count}"
   store:
     const0: "Konstante 0"
-    accumulator: "Horner-Akkumulator y"
-    px: "p(x)"
+    accumulator: "Horner-Akkumulator <katex tex=\"y\" />"
+    px: "<katex tex=\"p(x)\" />"
     info: "Jede Koeffizientenkarte erzeugt genau zwei Mill-Operationen: <code>MUL</code>, dann <code>ADD</code>."
   errors:
     coefficientsEmpty: "Koeffizienten: Bitte mindestens einen Wert eingeben."
@@ -292,13 +292,13 @@ primeTest:
   subtitle: "Trial Division über Restbildung mit <b>DIV/MUL/SUB</b>."
   formulaTitle: "Formel (Resttest)"
   intro:
-    prime: "<code>{n}</code> ist <b>prim</b>."
-    composite: "<code>{n}</code> ist <b>nicht prim</b>; kleinster Teiler: <b>{divisor}</b>."
-    empty: "Gib eine ganze Zahl <code>n≥2</code> ein."
+    prime: "<katex tex=\"{n}\" /> ist <b>prim</b>."
+    composite: "<katex tex=\"{n}\" /> ist <b>nicht prim</b>; kleinster Teiler: <b>{divisor}</b>."
+    empty: "Gib eine ganze Zahl <katex tex=\"n\\ge 2\" /> ein."
   inputs:
     n: "n (ganzzahlig)"
-  warning: "Geprüft werden Teiler <code>d=2,3,...,⌊√n⌋</code>."
-  formulaNote: "Ein Teiler liegt vor, wenn der Rest <code>r</code> gleich 0 ist."
+  warning: "Geprüft werden Teiler <katex tex=\"d=2,3,\\dots,\\lfloor\\sqrt{n}\\rfloor\" />."
+  formulaNote: "Ein Teiler liegt vor, wenn der Rest <katex tex=\"r\" /> gleich 0 ist."
   result:
     classification: "Klassifikation"
     prime: "Prim"
@@ -315,7 +315,7 @@ primeTest:
     primeFlag: "Primflag (1/0)"
     divisor: "Teiler"
     checks: "Checks"
-    info: "Rest wird wie bei Euklid berechnet: <code>r = n - floor(n/d)*d</code>."
+    info: "Rest wird wie bei Euklid berechnet: <katex tex=\"r=n-\\left\\lfloor\\frac{n}{d}\\right\\rfloor\\cdot d\" />."
   errors:
     minN: "n muss mindestens 2 sein."
   deck:
@@ -337,13 +337,13 @@ sqrt:
   formulaTitle: "Formel (Heron/Newton)"
   intro:
     result: "Nach {iterations} Iterationen:"
-    empty: "Wähle <code>N</code>, Startwert <code>x_0</code> und Iterationszahl."
+    empty: "Wähle <katex tex=\"N\" />, Startwert <katex tex=\"x_0\" /> und Iterationszahl."
   inputs:
     n: "N (ganzzahlig, >0)"
     iterations: "Iterationen"
     x0: "Startwert x0 (Bruch erlaubt, z.B. 1 oder 3/2)"
-  warning: "Iterationsformel: <code>x_{k+1}=\\frac{1}{2}\\left(x_k+\\frac{N}{x_k}\\right)</code>."
-  formulaNote: "Mit jedem Durchlauf nähert sich <code>x_k</code> der Wurzel <code>\\sqrt{N}</code> an."
+  warning: "Iterationsformel: <katex tex=\"x_{k+1}=\\frac{1}{2}\\left(x_k+\\frac{N}{x_k}\\right)\" />."
+  formulaNote: "Mit jedem Durchlauf nähert sich <katex tex=\"x_k\" /> der Wurzel <katex tex=\"\\sqrt{N}\" /> an."
   result:
     approximation: "Näherung"
     decimalError: "Dezimal & Fehler"

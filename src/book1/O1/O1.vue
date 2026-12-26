@@ -242,6 +242,7 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useI18n } from "@/utils/i18n.mjs";
+import { renderRichMessage } from "@/utils/i18n-katex.mjs";
 
 import O1Graph from "./O1_Graph.vue";
 import titleImg from "./O1.webp";
@@ -251,7 +252,7 @@ const { t, tm } = useI18n( "book1.O1" );
 const graphRef = ref( null );
 const graphState = computed( () => graphRef.value?.state ?? null );
 const subChapter = computed( () => tm( "subChapter" ) ?? {} );
-const commentItems = computed( () => tm( "sections.part7.commentItems" ) ?? [] );
+const commentItems = computed( () => ( tm( "sections.part7.commentItems" ) ?? [] ).map( renderRichMessage ) );
 
 function regenerateGraph() {
 	graphRef.value?.regenerate?.();

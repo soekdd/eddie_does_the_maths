@@ -1,0 +1,528 @@
+adaLovelace:
+  term: Ada Lovelace
+  text: Matemaatikko Ada Lovelace kuvasi huomautuksessaan G, miten Babbagen kone voisi laskea Bernoullin lukuja vaihe vaiheelta.
+  image: thumbnails/images/glossary/adaLovelace.webp
+  alt: Alfred Edward Chalonin muotokuva Ada Lovelacesta, jolla on kukkia hiuksissaan.
+analyticalEngine:
+  term: Analyyttinen kone
+  aliases: [Analytical Engine]
+  text: Charles Babbagen suunnittelema mekaaninen laskukone. Reikäkortit määräävät, mitä laskutoimituksia kone tekee.
+  image: thumbnails/images/glossary/analyticalEngine.webp
+  alt: Analyyttisen koneen koemallissa näkyy pystysuoria akseleita ja hammasratasrivejä.
+angleBisector:
+  term: Kulmanpuolittaja
+  text: Puolisuora, joka jakaa kulman kahteen yhtä suureen kulmaan. Sen jokainen piste on yhtä kaukana kulman kummastakin kyljestä.
+  image: thumbnails/images/glossary/angleBisector.webp
+  alt: Puolisuora jakaa kulman kahdeksi samalla tavalla merkityksi kulmaksi.
+azimuth:
+  term: Atsimuutti
+  aliases: [atsimuutin]
+  text: Vaakatasossa mitattu suuntakulma. Kartalla se mitataan pohjoisesta myötäpäivään. Itä on 90° ja etelä 180°.
+  image: thumbnails/images/glossary/azimuth.webp
+  alt: Nuoli kääntyy pohjoisesta 90° myötäpäivään itään.
+basicInterpreter:
+  term: BASIC-tulkki
+  text: Ohjelma, joka lukee ja suorittaa BASIC-käskyjä. Käskyllä PRINT 2+3 se laskee summan ja näyttää luvun 5.
+bayesRule:
+  term: Bayesin kaava
+  aliases: [Bayes, Bayesin lause]
+  text: Sääntö, jolla hypoteesin todennäköisyyttä päivitetään uuden havainnon perusteella. Ratkaisevaa on, miten hyvin havainto sopii hypoteesiin ja sen vaihtoehtoihin.
+bernoulliNumbers:
+  term: Bernoullin luvut
+  text: Tämän lukujonon avulla summat kuten 1² + 2² + … + n² voidaan esittää n:n polynomeina.
+binaryTree:
+  term: Binääripuu
+  aliases: [binääripuun]
+  text: Jokaisella solmulla on enintään kaksi lasta. Morseaakkosten puussa yksi haara vastaa pistettä ja toinen viivaa.
+  image: thumbnails/images/glossary/binaryTree.webp
+  alt: Morsepuu haarautuu kirjaimista E ja T kirjaimiin I, A, N ja M.
+binomialCoefficient:
+  term: Binomikerroin
+  aliases: [binomikertoimet]
+  text: Kertoo, kuinka monella tavalla tietyn kokoinen ryhmä voidaan valita, kun järjestyksellä ei ole väliä. Viidestä henkilöstä saa kymmenen eri paria.
+caseDistinction:
+  term: Tapausjako
+  text: Ongelma jaetaan tapauksiin, jotka kattavat kaikki vaihtoehdot. Ohjelma voi käsitellä erikseen negatiiviset luvut, nollan ja positiiviset luvut.
+casioFx7000G:
+  term: Casio fx-7000G
+  text: Eddien ohjelmoitava graafinen laskin vuodelta 1985. Sen 96 × 64 kuvapisteen näytölle voi piirtää funktioiden kuvaajia.
+  image: thumbnails/images/glossary/casioFx7000G.webp
+  alt: Casio fx-7000G:n graafinen näyttö ja sen alla eriväriset näppäimet.
+charlesBabbage:
+  term: Charles Babbage
+  aliases: [Charles Babbagen]
+  text: Hän suunnitteli analyyttisen koneen. Tässä mekaanisessa laskukoneessa luvut oli tarkoitus tallentaa ja laskut suorittaa eri yksiköissä.
+  image: thumbnails/images/glossary/charlesBabbage.webp
+  alt: Charles Babbagen muotokuva, Thomas Dewell Scottin kaiverrus vuodelta 1871.
+circularSector:
+  term: Ympyräsektori
+  aliases: [ympyräsektorit]
+  text: Kahden säteen ja ympyränkaaren rajaama pala. Kun keskuskulma on 90°, pala on neljännes koko kiekosta.
+  image: thumbnails/images/glossary/circularSector.webp
+  alt: Kaksi toisiaan vastaan kohtisuoraa sädettä rajaa väritetyn neljännesympyrän.
+circumcircle:
+  term: Ympäri piirretty ympyrä
+  aliases: [ympärysympyrä]
+  text: Ympyrä, joka kulkee monikulmion kaikkien kärkien kautta. Jokaisella kolmiolla on tällainen ympyrä, mutta kaikilla nelikulmioilla ei ole.
+  image: thumbnails/images/glossary/circumcircle.webp
+  alt: Kolmion kaikki kolme kärkeä ovat ympyrän kehällä.
+codon:
+  term: Kodoni
+  aliases: [kodonit]
+  text: Kolmen peräkkäisen emäksen ryhmä lähetti-RNA:ssa. Se määrää aminohapon tai ilmaisee proteiinin valmistuksen päättymisen.
+commonDenominator:
+  term: Yhteinen nimittäjä
+  text: Kun murtoluvuilla on sama nimittäjä, osat ovat yhtä suuria. Silloin ⅓ + ¼ = 4/12 + 3/12 = 7/12.
+  image: thumbnails/images/glossary/commonDenominator.webp
+  alt: Neljä ja kolme väritettyä kahdestoistaosaa on yhteensä seitsemän kahdestoistaosaa.
+commutator:
+  term: Kommutaattori
+  aliases: [kommutaattorit]
+  text: Tee ensin A ja sitten B. Peru ensin A ja sitten B. Jos kuutio on muuttunut, siirtojen järjestyksellä on merkitystä.
+complementaryEvent:
+  term: Vastatapahtuma
+  aliases: [komplementtitapahtuma]
+  text: Tapahtuman ”ainakin yksi bussi saapuu” vastatapahtuma on ”yhtään bussia ei saavu”. Todennäköisyyksien summa on 100 %.
+complexPlane:
+  term: Kompleksitaso
+  aliases: [kompleksitasossa]
+  text: Kompleksiluku voidaan piirtää pisteenä. Luvun 3 + 2i kohdalle pääsee siirtymällä origosta kolme yksikköä oikealle ja kaksi ylöspäin.
+  image: thumbnails/images/glossary/complexPlane.webp
+  alt: Pisteeseen 3 + 2i pääsee siirtymällä kolme ruutua oikealle ja kaksi ylöspäin.
+conformality:
+  term: Konformisuus
+  aliases: [kulmat säilyttävä]
+  text: Käyrät leikkaavat toisensa kuvauksen jälkeen samassa kulmassa kuin ennen, vaikka niiden pituudet muuttuisivat.
+  image: thumbnails/images/glossary/conformality.webp
+  alt: Ruudukon viivat leikkaavat toisensa suorassa kulmassa myös kuvauksen jälkeen.
+conjugation:
+  term: Konjugointi
+  aliases: [konjugaatio]
+  text: Siirrä halutut kuution palat paikoilleen siirtosarjalla X. Tee tuttu siirtosarja ja peru sitten X. Näin tuttu sarja vaikuttaa kuution eri kohtaan.
+convex:
+  term: Kupera
+  aliases: [konveksi]
+  text: Kun alueen mitkä tahansa kaksi pistettä yhdistetään janalla, koko jana pysyy alueessa. Sisennys voi rikkoa tämän ominaisuuden.
+  image: thumbnails/images/glossary/convex.webp
+  alt: Ylempi jana pysyy kuvion sisällä. Alempi kulkee osittain kuvion ulkopuolella.
+coprime:
+  term: Keskenään jaottomat
+  aliases: [keskenään jaottomia]
+  text: Kahden kokonaisluvun ainoa yhteinen positiivinen tekijä on 1. Esimerkiksi 8 ja 15 ovat keskenään jaottomia.
+cyclicQuadrilateral:
+  term: Jännenelikulmio
+  text: Kaikki neljä kärkeä ovat samalla ympyrällä. Kuperan jännenelikulmion vastakkaisten kulmien summa on 180°.
+  image: thumbnails/images/glossary/cyclicQuadrilateral.webp
+  alt: Ympyrän sisään piirretyn nelikulmion kaksi vastakkaista kulmaa on merkitty.
+damping:
+  term: Vaimennus
+  text: Värähtely menettää energiaa esimerkiksi kitkan vuoksi. Ilman uutta sysäystä heilahdukset pienenevät.
+  image: thumbnails/images/glossary/damping.webp
+  alt: Värähtelyn amplitudi pienenee ajan myötä.
+decisionTree:
+  term: Päätöspuu
+  aliases: [päätöspuut]
+  text: Jokainen haarautumiskohta kuvaa valintaa tai satunnaista tapahtumaa. Reitti juuresta lehteen esittää yhden mahdollisen tapahtumaketjun.
+  image: thumbnails/images/glossary/decisionTree.webp
+  alt: Merkitty reitti kulkee ensin vasemmalle ja sitten oikealle lehtisolmuun.
+designLoad:
+  term: Mitoituskuorma
+  aliases: [mitoituskuormat]
+  text: Kuorman arvo, jota käytetään rakenneosan laskennallisessa tarkastelussa. Eddien yksinkertaistetussa mallissa peruskuorma kerrotaan iskun huomioivalla kertoimella.
+differentialEquation:
+  term: Differentiaaliyhtälö
+  aliases: [differentiaaliyhtälöt]
+  text: Yhtälö, jossa esiintyy tuntematon funktio ja sen derivaattoja. Se voi kuvata esimerkiksi sitä, kuinka nopeasti jännite kasvaa.
+dijkstra:
+  term: Dijkstran algoritmi
+  aliases: [Dijkstra]
+  text: Etsii lyhimmät reitit verkossa, jonka kaarien kustannukset eivät ole negatiivisia. Jos kustannus mitataan minuutteina, löytyy nopein reitti.
+  image: thumbnails/images/glossary/dijkstra.webp
+  alt: A:sta B:hen yläreitin hinta on 2 + 3, suoran reitin 7 ja alareitin 4 + 4.
+diophantineEquation:
+  term: Diofantoksen yhtälö
+  aliases: [Diofantoksen yhtälöt]
+  text: Kokonaislukukertoiminen polynomiyhtälö, jolle etsitään kokonaislukuratkaisuja. Karjakaupassa puolikas lehmä ei käy.
+diophantus:
+  term: Diofantos Aleksandrialainen
+  aliases: [Diofantos]
+  text: Antiikin matemaatikko, jonka mukaan Diofantoksen yhtälöt on nimetty. Tunnettu arvoitus kuvaa hänen elämänsä vaiheita murtolukuina ja kysyy hänen ikäänsä.
+distributedLoad:
+  term: Viivakuorma
+  aliases: [jakautunut kuorma]
+  text: Voima jakautuu tietylle pituudelle. Tasalaatuisen ja tasapaksun palkin jokainen metri painaa yhtä paljon.
+  image: thumbnails/images/glossary/distributedLoad.webp
+  alt: Yhtä pitkät voimanuolet jakautuvat tasaisesti koko palkin pituudelle.
+downflooding:
+  term: Veden virtaaminen alukseen
+  aliases: [downflooding]
+  text: Aluksen kallistuessa avoimia aukkoja painuu vesirajan alle ja vettä virtaa sisään. Vasaan vesi pääsi avoimista tykkiporteista.
+  image: thumbnails/images/glossary/downflooding.webp
+  alt: Vettä virtaa sisään kallistuneen aluksen alemman kyljen aukosta.
+dynamicLoad:
+  term: Dynaaminen kuorma
+  aliases: [dynaamiset kuormat]
+  text: Kuorma muuttuu niin nopeasti, että kuormitetun kappaleen liikkeellä on merkitystä. Esimerkki on hypyn jälkeinen isku alustaan.
+eigenvalue:
+  term: Ominaisarvo
+  aliases: [ominaisarvot]
+  text: Matriisi voi kuvata nollasta poikkeavan vektorin sen itsensä monikerraksi. Kerroin on ominaisarvo ja vektori sitä vastaava ominaisvektori.
+  image: thumbnails/images/glossary/eigenvalue.webp
+  alt: Nuolet v ja 2v osoittavat samaan suuntaan. Toinen on kaksi kertaa niin pitkä.
+elementaryCharge:
+  term: Alkeisvaraus
+  aliases: [alkeisvarauksen]
+  text: Positiivinen suure e on elektronin sähkövarauksen itseisarvo. Elektronin varaus on −e ja protonin +e.
+epitaph:
+  term: Hautakirjoitus
+  aliases: [epitafi]
+  text: Lyhyt teksti vainajan muistoksi. Diofantoksen arvoituksessa teksti antaa vihjeitä hänen iästään.
+expectedValue:
+  term: Odotusarvo
+  aliases: [odotusarvot]
+  text: Mahdollisten tulosten keskiarvo, jossa kutakin tulosta painotetaan sen todennäköisyydellä. Tasapuolisella nopalla odotusarvo on 3,5, vaikka silmäluku ei koskaan ole 3,5.
+  image: thumbnails/images/glossary/expectedValue.webp
+  alt: Kuuden yhtä korkean pylvään tasapainopiste on lukujen 3 ja 4 puolivälissä.
+extendedEuclid:
+  term: Laajennettu Eukleideen algoritmi
+  text: Algoritmi laskee suurimman yhteisen tekijän ja esittää sen lukujen kokonaislukukerrannaisten summana. Esimerkiksi 6 = 3 · 18 − 48.
+fibonacciNumbers:
+  term: Fibonaccin luvut
+  aliases: [Fibonaccin lukujono]
+  text: Kolmannesta luvusta alkaen jokainen luku on kahden edellisen summa. Lukujen 1, 1, 2, 3, 5 ja 8 jälkeen tulee 13.
+  image: thumbnails/images/glossary/fibonacciNumbers.webp
+  alt: Neliöt, joiden sivut ovat 1, 1, 2, 3 ja 5, täyttävät suorakulmion, jonka mitat ovat 5 ja 8.
+flange:
+  term: Laippa
+  aliases: [laipat]
+  text: I-palkin leveitä ylä- ja alaosia kutsutaan laipoiksi. Kapea uuma yhdistää ne.
+  image: thumbnails/images/glossary/flange.webp
+  alt: I-profiilin ylä- ja alalaippa on korostettu.
+fourColorTheorem:
+  term: Neljän värin lause
+  aliases: [nelivärilause]
+  text: Neljä väriä riittää tasokarttaan, jonka alueet ovat yhtenäisiä. Yhteinen rajaosuus vaatii eri värit. Pelkkä yhteinen piste ei riitä.
+  image: thumbnails/images/glossary/fourColorTheorem.webp
+  alt: Kukin alue rajoittuu kaikkiin kolmeen muuhun alueeseen, joten tarvitaan neljä väriä.
+gameTheory:
+  term: Peliteoria
+  text: Tutkii päätöksiä, joiden tulos riippuu myös muiden toiminnasta. Esimerkiksi bluffin kannattavuus riippuu vastustajan reaktiosta.
+grayCode:
+  term: Gray-koodi
+  text: Peräkkäiset arvot eroavat toisistaan vain yhden bitin verran. Esimerkki kahdella bitillä on 00 → 01 → 11 → 10.
+  image: thumbnails/images/glossary/grayCode.webp
+  alt: Kierroksella 00, 01, 11, 10 ja takaisin 00 joka askeleella vaihtuu yksi bitti.
+greatestCommonDivisor:
+  term: Suurin yhteinen tekijä
+  aliases: [syt]
+  text: Suurin positiivinen kokonaisluku, jolla molemmat luvut ovat jaollisia. Luvuilla 48 ja 18 se on 6.
+  image: thumbnails/images/glossary/greatestCommonDivisor.webp
+  alt: Kuuden yksikön jakso mahtuu lukuun 48 kahdeksan kertaa ja lukuun 18 kolme kertaa.
+gutshot:
+  term: Väliinveto
+  aliases: [gutshot, gutshot draw]
+  text: Suoran keskeltä puuttuu yksi kortti. Korttien 6, 7, 9 ja 10 väliin sopii vain kahdeksikko.
+  image: thumbnails/images/glossary/gutshot.webp
+  alt: Katkoviiva osoittaa puuttuvan kahdeksikon seiskan ja yhdeksikön välissä.
+hallResistance:
+  term: Hallin resistanssi
+  aliases: [Hall-resistanssi]
+  text: Virran suuntaa vastaan kohtisuoraan mitattu jännite jaetaan näytteen läpi kulkevan virran voimakkuudella.
+  image: thumbnails/images/glossary/hallResistance.webp
+  alt: Virta kulkee oikealle. Jännite mitataan ylä- ja alareunan väliltä.
+harmonicSum:
+  term: Harmoninen summa
+  text: Summa 1 + ½ + ⅓ + … + 1/n. Vaikka jokainen uusi termi on edellistä pienempi, summa kasvaa rajatta n:n kasvaessa.
+heel:
+  term: Kallistuskulma
+  aliases: [sivukallistuma]
+  text: Laivan sivuttaiskallistuma sen pituusakselin ympäri. Kallistuskulma mitataan pystyasennosta.
+  image: thumbnails/images/glossary/heel.webp
+  alt: Kallistuneen maston ja pystysuoran välinen kulma on merkitty.
+holomorphicMap:
+  term: Holomorfinen kuvaus
+  aliases: [holomorfinen funktio]
+  text: Funktio, jolla on kompleksinen derivaatta avoimen alueen jokaisessa pisteessä. Leikkauskulmat säilyvät kohdissa, joissa derivaatta ei ole nolla.
+huffmanCode:
+  term: Huffman-koodi
+  aliases: [Huffman-koodit]
+  text: Usein esiintyvät merkit saavat yleensä lyhyet koodisanat. Annetuilla esiintymistiheyksillä mikään muu binäärinen etuliitekoodi ei käytä keskimäärin vähemmän bittejä merkkiä kohti.
+  image: thumbnails/images/glossary/huffmanCode.webp
+  alt: Lyhyt reitti kirjaimeen A on 0. Kirjaimeen B vie 10 ja kirjaimeen C vie 11.
+imo:
+  term: Kansainväliset matematiikkaolympialaiset
+  aliases: [IMO]
+  text: Koululaiset eri maista ratkaisevat kuusi todistustehtävää kahden päivän aikana. Tässä A1–A3 ovat ensimmäisen ja B1–B3 toisen päivän tehtäviä.
+independentTrials:
+  term: Riippumattomat kokeet
+  aliases: [riippumattomia kokeita]
+  text: Aiemmat tulokset eivät muuta seuraavan kokeen todennäköisyyksiä. Reilulla kolikolla klaavan todennäköisyys on viiden kruunan jälkeenkin 50 %.
+induction:
+  term: Matemaattinen induktio
+  aliases: [induktiotodistus, induktioaskel]
+  text: Ensin todistetaan alkutapaus. Sitten osoitetaan, että jokaisesta pätevästä tapauksesta seuraa seuraava. Näin todistus etenee kuin dominopalikoiden rivi.
+  image: thumbnails/images/glossary/induction.webp
+  alt: Jokainen kaatuva dominopalikka kaataa seuraavan.
+invertedPendulum:
+  term: Käänteinen heiluri
+  aliases: [käänteisen heilurin]
+  text: Painopiste on nivelpisteen yläpuolella. Kuten sormenpäällä tasapainotteleva kynä, heiluri kallistuu yhä enemmän, ellei liikettä korjata.
+  image: thumbnails/images/glossary/invertedPendulum.webp
+  alt: Massa on kallistuneen tangon yläpäässä. Nivel on alhaalla vaunun päällä.
+jeepProblem:
+  term: Jeeppiongelma
+  aliases: [jeeppimalli]
+  text: Kuinka pitkälle pääsee rajallisella kantokyvyllä, jos matkan varrelle saa jättää varastoja? Myös varastojen täyttämiseen tehdyt matkat kuluttavat eväitä.
+kicker:
+  term: Kicker
+  aliases: [haikortti]
+  text: Kahden parin kädessä viides kortti on haikortti. Jos pelaajilla on samat kaksi paria, suurempi viides kortti ratkaisee.
+  image: thumbnails/images/glossary/kicker.webp
+  alt: Molemmissa käsissä on kaksi seiskaa ja kaksi nelosta. Viidentenä korttina yhdeksikkö voittaa kuutosen.
+klausVonKlitzing:
+  term: Klaus von Klitzing
+  text: Fyysikko sai vuoden 1985 fysiikan Nobelin palkinnon kvantittuneen Hallin ilmiön löytämisestä. Resistanssivakio h/e² on nimetty hänen mukaansa.
+laplaceTransform:
+  term: Laplace-muunnos
+  aliases: [Laplace-muunnoksen]
+  text: Muuntaa ajan funktion muuttujan s funktioksi. Derivaatat voidaan silloin ilmaista s:llä kertomisen ja alkuarvojen avulla.
+lawOfLargeNumbers:
+  term: Suurten lukujen laki
+  text: Kun sama satunnaiskoe toistetaan riippumattomasti yhä useammin, tapahtuman suhteellinen osuus lähestyy sen todennäköisyyttä.
+  image: thumbnails/images/glossary/lawOfLargeNumbers.webp
+  alt: Suhteellinen osuus vaihtelee aluksi paljon ja lähestyy sitten 50 prosentin viivaa.
+likelihood:
+  term: Uskottavuusfunktio
+  aliases: [likelihood]
+  text: Kuinka hyvin oletus selittää havainnot? Eddie vertailee, kuinka uskottava sama kompassilukema olisi eri paikoissa.
+linearization:
+  term: Linearisointi
+  aliases: [linearisoinnin]
+  text: Käyrää arvioidaan valitun pisteen lähellä sen tangentilla. Pienillä radiaaneina mitatuilla kulmilla saadaan näin sin(x) ≈ x.
+  image: thumbnails/images/glossary/linearization.webp
+  alt: Sinikäyrä ja tangentti ovat lähes päällekkäin origon lähellä ja erkanevat oikealle mentäessä.
+magneticDeclination:
+  term: Eranto
+  aliases: [magneettinen deklinaatio]
+  text: Maantieteellisen pohjoisen ja magneettikompassin näyttämän pohjoisen välinen kulma. Se vaihtelee paikan ja ajan mukaan.
+  image: thumbnails/images/glossary/magneticDeclination.webp
+  alt: Kompassineula osoittaa itään katkoviivalla merkitystä maantieteellisestä pohjoissuunnasta.
+matrixDisplay:
+  term: Pistematriisinäyttö
+  aliases: [matriisinäyttö]
+  text: Näytön pisteitä voi ohjata yksitellen. Samalla pisteverkolla laskin piirtää numeroita, kirjaimia ja käyriä.
+  image: thumbnails/images/glossary/matrixDisplay.webp
+  alt: Yksittäiset tummat kuvapisteet muodostavat ruudukkoon paraabelin.
+metacenter:
+  term: Vaihtokeskus
+  aliases: [metasentri]
+  text: Kun alus kallistuu hieman, nosteen vaikutuspiste siirtyy. Nosteen uusi vaikutussuora leikkaa alkuperäisen suunnilleen vaihtokeskuksessa.
+  image: thumbnails/images/glossary/metacenter.webp
+  alt: Nosteen pystysuora vaikutussuora leikkaa rungon kallistuneen keskilinjan pisteessä M.
+metrology:
+  term: Metrologia
+  text: Mittaamisen tiede. Se tutkii esimerkiksi, miten kaksi laboratoriota voi varmistaa, että yksi ohmi tarkoittaa molemmissa samaa asiaa.
+minimalCounterexample:
+  term: Pienin vastaesimerkki
+  aliases: [minimaalinen vastaesimerkki]
+  text: Pienin tapaus, joka kumoaisi väitteen. Tässä se olisi kartta, jossa on mahdollisimman vähän alueita mutta jolle neljä väriä ei riitä.
+modulo:
+  term: Modulo
+  text: Kun lasketaan modulo 12, vain jakojäännös luvulla 12 jaettaessa merkitsee. Kellon tuntiviisari päätyy 15 tunnissa samaan kohtaan kuin 3 tunnissa.
+  image: thumbnails/images/glossary/modulo.webp
+  alt: Kokonaisen kierroksen ja vielä neljänneskierroksen jälkeen viisari osoittaa kolmosta.
+monotonicity:
+  term: Monotonisuus
+  text: Kun muuttuja kasvaa, monotonisen funktion arvot joko eivät koskaan pienene tai eivät koskaan suurene. Aidosti monotoninen funktio saa eri kohdissa eri arvot.
+  image: thumbnails/images/glossary/monotonicity.webp
+  alt: Käyrä nousee, jatkuu hetken vaakasuorana ja nousee taas.
+nestedIntervals:
+  term: Sisäkkäiset välit
+  aliases: [sisäkkäisten välien periaate]
+  text: Jokainen suljettu väli sisältyy edelliseen. Jos yksikään väli ei ole tyhjä ja pituudet lähestyvät nollaa, väleillä on täsmälleen yksi yhteinen piste.
+  image: thumbnails/images/glossary/nestedIntervals.webp
+  alt: Neljä yhä lyhyempää väliä sisältää saman merkityn pisteen.
+opcode:
+  term: Operaatiokoodi
+  aliases: [opcode, operaatiokoodit]
+  text: Konekielisen käskyn osa, joka kertoo suorittimelle tehtävän toiminnon, esimerkiksi kahden luvun yhteenlaskun.
+openEndedDraw:
+  term: Avoin suoran veto
+  aliases: [open-ended draw, open-ended]
+  text: Neljä peräkkäistä korttia, joista saa suoran kummasta päästä tahansa. Korttien 6, 7, 8 ja 9 jatkoksi käy viitonen tai kymppi.
+  image: thumbnails/images/glossary/openEndedDraw.webp
+  alt: Vitosella vasemmalla tai kympillä oikealla saa jonosta 6, 7, 8, 9 suoran.
+optimum:
+  term: Optimi
+  text: Paras mahdollinen arvo annetuilla ehdoilla. Eddien ylittäessä pihaa se on pienin mahdollinen riskipistemäärä.
+parallelAxisTheorem:
+  term: Steinerin lause
+  aliases: [yhdensuuntaisten akselien lause]
+  text: Kun painopisteen kautta kulkevaa akselia siirretään suuntaa muuttamatta matka d, jäyhyysmomentti kasvaa määrällä A · d². A on poikkipinta-ala.
+  image: thumbnails/images/glossary/parallelAxisTheorem.webp
+  alt: Toinen akseli kulkee pinta-alan painopisteen kautta. Toinen on sen suuntainen ja etäisyydellä d sen yläpuolella.
+parityVector:
+  term: Pariteettivektori
+  aliases: [pariteettivektorit]
+  text: Nollat ja ykköset kertovat, mitkä eksponentit ovat parillisia ja mitkä parittomia. Luvulle 12 = 2² · 3¹ saadaan alkulukujen järjestyksessä 2, 3 vektori (0, 1).
+partialFractions:
+  term: Osamurtokehitelmä
+  aliases: [osamurtoihin jako]
+  text: Polynomien osamäärä hajotetaan yksinkertaisempien murtolausekkeiden summaksi. Käänteismuunnos on usein helpompi löytää kullekin osalle erikseen.
+pascalsTriangle:
+  term: Pascalin kolmio
+  text: Lukukolmio, jonka reunoilla on ykkösiä. Jokainen sisempi luku on sen yläpuolella olevien kahden luvun summa. Yksi riveistä on 1, 3, 3, 1.
+  image: thumbnails/images/glossary/pascalsTriangle.webp
+  alt: Merkityt luvut 1 ja 2 antavat summaksi alemman rivin luvun 3.
+permutation:
+  term: Permutaatio
+  aliases: [permutaatiot]
+  text: Uudelleenjärjestely, jossa jokainen alkio esiintyy täsmälleen kerran. Kuutiossa se kertoo, mikä pala päätyy millekin paikalle.
+  image: thumbnails/images/glossary/permutation.webp
+  alt: Kolme nuolta näyttää, miten järjestys A, B, C muuttuu järjestykseksi C, A, B.
+permutationParity:
+  term: Permutaation pariteetti
+  text: Permutaation voi muodostaa vaihtamalla kahden alkion paikkaa kerrallaan. Vaihtojen lukumäärän parillisuus on sama kaikilla toteutustavoilla.
+pigeonholePrinciple:
+  term: Laatikkoperiaate
+  aliases: [kyyhkyslakkaperiaate]
+  text: Jos viisi sukkaa jaetaan neljään laatikkoon, ainakin yhteen tulee vähintään kaksi sukkaa. Samalla ajatuksella voi osoittaa, että jokin ominaisuus toistuu.
+  image: thumbnails/images/glossary/pigeonholePrinciple.webp
+  alt: Neljässä lokerossa on viisi pistettä. Oikeassa alakulmassa on kaksi pistettä.
+plaintext:
+  term: Selväteksti
+  text: Alkuperäinen viesti ennen salausta. Salattua versiota kutsutaan salatekstiksi.
+planarGraph:
+  term: Tasograafi
+  aliases: [tasomainen verkko, tasograafit]
+  text: Verkko, jonka voi piirtää tasoon niin, että särmät kohtaavat vain yhteisissä päätepisteissä.
+  image: thumbnails/images/glossary/planarGraph.webp
+  alt: Kolme solmua muodostaa kolmion. Sisällä oleva neljäs solmu yhdistyy kaikkiin kolmeen ilman risteyksiä.
+pointLoad:
+  term: Pistekuorma
+  aliases: [pistekuormat]
+  text: Mallissa koko voima kohdistuu yhteen pisteeseen. Esimerkiksi pitkällä sillalla olevaa pyörää voi usein kuvata näin.
+  image: thumbnails/images/glossary/pointLoad.webp
+  alt: Yksi voimanuoli osoittaa alaspäin palkin keskellä.
+polynomial:
+  term: Polynomi
+  aliases: [polynomit]
+  text: Lauseke kuten 3x² − 2x + 5. Muuttujan eksponentit ovat nollia tai positiivisia kokonaislukuja.
+positiveEquilibrium:
+  term: Positiivinen tasapaino
+  text: Nollaa suurempi kanta, jonka koko pysyy samana mallin yhden aika-askeleen jälkeen. Tässä eloon jääneet poikaset korvaavat täsmälleen edellisen sukupolven.
+posterior:
+  term: Posteriorijakauma
+  aliases: [posteriori]
+  text: Uuden havainnon perusteella päivitetty todennäköisyysjakauma. Tässä se kertoo, kuinka todennäköinen kukin sijainti on mittauksen jälkeen.
+powerOfPoint:
+  term: Pisteen potenssi
+  text: Pisteen ja ympyrän keskipisteen etäisyyden neliöstä vähennetään säteen neliö. Tulos on kehällä nolla, sisäpuolella negatiivinen ja ulkopuolella positiivinen.
+  image: thumbnails/images/glossary/powerOfPoint.webp
+  alt: Pisteen potenssi on ympyrän sisällä negatiivinen, kehällä nolla ja ulkopuolella positiivinen.
+prefixCode:
+  term: Etuliitekoodi
+  aliases: [prefiksikoodi]
+  text: Mikään koodisana ei ole toisen koodisanan alku. Siksi kunkin sanan lopun tunnistaa ilman erottimia.
+  image: thumbnails/images/glossary/prefixCode.webp
+  alt: Bittijono 010110 jakautuu yksikäsitteisesti koodisanoihin 0, 10, 11 ja 0.
+primeFactor:
+  term: Alkutekijä
+  aliases: [alkutekijät]
+  text: Alkuluku, jolla annettu luku on jaollinen. Hajotelmassa 12 = 2 · 2 · 3 alkutekijä 2 esiintyy kahdesti.
+  image: thumbnails/images/glossary/primeFactor.webp
+  alt: Tekijäpuu jakaa luvun 12 tekijöihin 2 ja 6 sekä luvun 6 tekijöihin 2 ja 3.
+primeNumber:
+  term: Alkuluku
+  aliases: [alkuluvut]
+  text: Ykköstä suurempi kokonaisluku, jonka ainoat positiiviset tekijät ovat 1 ja luku itse. Ensimmäiset alkuluvut ovat 2, 3, 5 ja 7.
+programLoop:
+  term: Ohjelmasilmukka
+  aliases: [ohjelmasilmukat]
+  text: Käskysarja, jonka tietokone toistaa. Silmukassa samalla kaavalla voi laskea tuloksen sadalle eri lähtöarvolle.
+  image: thumbnails/images/glossary/programLoop.webp
+  alt: Nuoli vie käskyistä takaisin ehdon tarkistukseen. Toinen haara poistuu silmukasta.
+punchedCard:
+  term: Reikäkortti
+  aliases: [reikäkortit, reikäkorteilla]
+  text: Kortti, jossa reikien sijainti ilmaisee tietoja tai käskyjä. Babbagen koneen oli tarkoitus lukea kortilta, mikä laskutoimitus tehdään seuraavaksi.
+  image: thumbnails/images/glossary/punchedCard.webp
+  alt: Reikäkortin kaaviossa on suorakulmaisia reikiä eri korkeuksilla eri sarakkeissa.
+quantumHallEffect:
+  term: Kvantti-Hall-ilmiö
+  aliases: [kvantittunut Hallin ilmiö]
+  text: Alhaisessa lämpötilassa ja voimakkaassa magneettikentässä ohuen elektronikerroksen Hallin resistanssi voi muuttua portaittain. Portaiden arvot toistuvat hyvin tarkasti.
+  image: thumbnails/images/glossary/quantumHallEffect.webp
+  alt: Magneettikentän B kasvaessa Hall-vastus nousee portaittain tasanteelta toiselle.
+radicalAxis:
+  term: Potenssiakseli
+  aliases: [radikaaliakseli]
+  text: Jos kahdella ympyrällä on eri keskipisteet, niiden potenssiakseli on suora, jonka pisteillä on sama potenssi kummankin ympyrän suhteen.
+  image: thumbnails/images/glossary/radicalAxis.webp
+  alt: Potenssiakseli kulkee ympyröiden kummankin leikkauspisteen kautta kohtisuorassa keskipisteiden yhdysjanaa vastaan.
+radicalCenter:
+  term: Potenssikeskus
+  aliases: [radikaalikeskus]
+  text: Kun kolmen ympyrän potenssiakselit kohtaavat samassa pisteessä, pisteen potenssi on sama kaikkien kolmen ympyrän suhteen.
+  image: thumbnails/images/glossary/radicalCenter.webp
+  alt: Kolme katkoviivalla merkittyä potenssiakselia leikkaa toisensa merkityssä pisteessä.
+readingFrame:
+  term: Lukukehys
+  aliases: [lukukehyksen]
+  text: Aloituskohta määrää jaon kolmen merkin ryhmiin. Jonosta ABCDEFG saa ensimmäisestä merkistä alkaen ABC ja DEF, toisesta alkaen BCD ja EFG.
+  image: thumbnails/images/glossary/readingFrame.webp
+  alt: Samoista kirjaimista saadaan A:sta alkaen ABC ja DEF tai B:stä alkaen BCD ja EFG.
+recurrenceRelation:
+  term: Rekursioyhtälö
+  aliases: [rekursio]
+  text: Sääntö, jolla jonon uusia jäseniä lasketaan aiemmista jäsenistä. Kalamallissa tämän vuoden kalamäärästä lasketaan ensi vuoden kalamäärä.
+rightingMoment:
+  term: Oikaiseva momentti
+  text: Kun alus kallistuu, paino ja noste voivat vaikuttaa eri pystysuorilla. Jos syntyvä vääntömomentti pyrkii palauttamaan aluksen pystyyn, se on oikaiseva momentti.
+  image: thumbnails/images/glossary/rightingMoment.webp
+  alt: Vasemmalla alaspäin vaikuttava paino ja oikealla ylöspäin vaikuttava noste oikaisevat runkoa.
+secondMomentOfArea:
+  term: Pinnan neliömomentti
+  aliases: [jäyhyysmomentti]
+  text: Kuvaa poikkileikkauksen pinta-alan jakautumista akselin suhteen. Jokainen pieni alue painotetaan akselista mitatun etäisyyden neliöllä.
+  image: thumbnails/images/glossary/secondMomentOfArea.webp
+  alt: Kaksi yhtä suurta pinta-alaa on eri etäisyyksillä katkoviivalla merkitystä akselista.
+sectionModulus:
+  term: Taivutusvastus
+  aliases: [taivutusvastuksen]
+  text: Kimmoinen taivutusvastus saadaan jakamalla jäyhyysmomentti neutraaliakselin ja poikkileikkauksen uloimman kuidun välisellä etäisyydellä.
+  image: thumbnails/images/glossary/sectionModulus.webp
+  alt: Kaksipäinen nuoli ulottuu neutraaliakselilta I-profiilin yläreunaan.
+squarefreePart:
+  term: Neliövapaa osa
+  text: Se osa, joka jää jäljelle, kun positiivinen kokonaisluku jaetaan sen suurimmalla neliötekijällä. Luvusta 72 = 6² · 2 jää jäljelle 2.
+  image: thumbnails/images/glossary/squarefreePart.webp
+  alt: 72 ruutua muodostaa kaksi neliötä, joissa kummassakin on 6 kertaa 6 ruutua.
+stateFeedback:
+  term: Tilatakaisinkytkentä
+  aliases: [tilasäädin]
+  text: Säädin laskee korjauksen järjestelmän nykytilasta. Heilurin tapauksessa se ottaa huomioon muun muassa kallistuskulman ja sen muutosnopeuden.
+stationaryPoint:
+  term: Derivaatan nollakohta
+  text: Derivaatta kertoo kulmakertoimen. Kun se on nolla, tangentti on vaakasuora. Vielä täytyy tarkistaa, onko kyseessä minimi.
+  image: thumbnails/images/glossary/stationaryPoint.webp
+  alt: Paraabelin alimmassa pisteessä tangentti on vaakasuora.
+systemOfEquations:
+  term: Yhtälöryhmä
+  aliases: [yhtälöryhmät]
+  text: Joukko yhtälöitä, joiden pitää toteutua samanaikaisesti. Arvot x = 3 ja y = 2 toteuttavat sekä yhtälön x + y = 5 että yhtälön x − y = 1.
+  image: thumbnails/images/glossary/systemOfEquations.webp
+  alt: Suorat leikkaavat toisensa pisteessä (3, 2).
+thickening:
+  term: Alueen laajennus
+  aliases: [puskurivyöhyke]
+  text: Aseta alkuperäisen alueen jokaiseen pisteeseen samansäteinen kiekko. Kiekkojen yhdiste muodostaa laajennetun alueen. Päällekkäiset osat lasketaan vain kerran.
+  image: thumbnails/images/glossary/thickening.webp
+  alt: Alkuperäistä kuviota ympäröi tasaleveä reunus, jonka ulkokulmat on pyöristetty.
+transferFunction:
+  term: Siirtofunktio
+  aliases: [siirtofunktiot]
+  text: Kuvaa lineaarisen aikainvariantin järjestelmän vastetta syötteeseen. Kun alkuarvot ovat nollia, se on lähdön ja tulon Laplace-muunnosten osamäärä.
+vonKlitzingConstant:
+  term: Von Klitzingin vakio
+  text: Planckin vakio h jaettuna alkeisvarauksen e neliöllä. Osamäärän h/e² yksikkö on ohmi, ja sitä käytetään resistanssin vertailuarvona.

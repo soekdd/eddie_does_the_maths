@@ -28,7 +28,7 @@ sections:
   step3Figure: "Step 3: Holomorphically distorted map"
   step13: "Step 3 - Holomorphic transformation"
   p14: "Now comes the actual geometric key: we transform all nodes in the complex plane by a holomorphic mapping. The big advantage is that angles remain preserved locally (conformality), so directional relationships remain interpretable even though the overall image is visually altered quite strongly."
-  p15: "In practice, this runs in four clear steps: (1) normalize geocoordinates into a complex plane, (2) choose a mapping <code>f(z)</code>, for example <code>expScaled</code> or <code>weierstrass</code>, (3) send all nodes through <code>f(z)</code>, (4) project the transformed points back into SVG and redraw the edges as straight lines."
+  p15: "In practice, this runs in four clear steps: (1) normalize geocoordinates into a complex plane, (2) choose a mapping <katex tex=\"f(z)\" />, for example <code>expScaled</code> or <code>weierstrass</code>, (3) send all nodes through <katex tex=\"f(z)\" />, (4) project the transformed points back into SVG and redraw the edges as straight lines."
   p16: "The result is a map that appears alien to uninvolved observers but internally remains computationally consistent. With the coordinate system shown, the transformation can also be followed analytically."
   exampleBox: '\text{Example:}\quad f(z)=\exp(0.85\,z)'
   step4Figure: "Step 4: Holomorphically distorted map with distraction"

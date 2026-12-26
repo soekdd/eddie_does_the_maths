@@ -1,0 +1,532 @@
+adaLovelace:
+  term: Ada Lovelace
+  text: I sin ”Not G” beskrev matematikern hur Babbages maskin skulle kunna beräkna Bernoullital steg för steg.
+  image: thumbnails/images/glossary/adaLovelace.webp
+  alt: Alfred Edward Chalons porträtt av Ada Lovelace med blommor i håret.
+analyticalEngine:
+  term: Den analytiska maskinen
+  aliases: [Analytical Engine]
+  text: En mekanisk räknemaskin som Charles Babbage ritade. Hålkort anger vilka beräkningar maskinen ska utföra.
+  image: thumbnails/images/glossary/analyticalEngine.webp
+  alt: Försöksmodell av den analytiska maskinen med lodräta axlar och rader av kugghjul.
+angleBisector:
+  term: Vinkelbisektris
+  aliases: [bisektris]
+  text: En stråle som delar en vinkel i två lika stora vinklar. Varje punkt på den har samma avstånd till vinkelns båda ben.
+  image: thumbnails/images/glossary/angleBisector.webp
+  alt: En stråle delar vinkeln i två vinklar med likadana markeringar.
+azimuth:
+  term: Azimut
+  aliases: [azimuten]
+  text: En horisontell riktningsvinkel. På kartan mäter man medurs från norr. Öster ligger vid 90° och söder vid 180°.
+  image: thumbnails/images/glossary/azimuth.webp
+  alt: En pil vrids 90° medurs från norr till öster.
+basicInterpreter:
+  term: BASIC-tolk
+  text: Ett program som läser och utför instruktioner i BASIC. Med PRINT 2+3 räknar det ut summan och visar 5.
+bayesRule:
+  term: Bayes sats
+  aliases: [Bayes]
+  text: En regel för att uppdatera en hypotes sannolikhet efter en observation. Det spelar roll hur väl observationen passar både hypotesen och alternativen.
+bernoulliNumbers:
+  term: Bernoullital
+  text: Med den här talföljden kan vi skriva summor som 1² + 2² + … + n² som ett polynom i n.
+binaryTree:
+  term: Binärt träd
+  aliases: [binära träd]
+  text: Varje nod har högst två barn. I morseträdet motsvarar den ena grenen en punkt och den andra ett streck.
+  image: thumbnails/images/glossary/binaryTree.webp
+  alt: Morseträdet förgrenar sig från E och T till I, A, N och M.
+binomialCoefficient:
+  term: Binomialkoefficient
+  aliases: [binomialkoefficienter]
+  text: Anger hur många grupper av en viss storlek man kan välja när ordningen saknar betydelse. Fem personer kan bilda tio olika par.
+caseDistinction:
+  term: Falluppdelning
+  aliases: [fallindelning]
+  text: Man delar upp ett problem i fall som tillsammans täcker alla möjligheter. Ett program kan behandla negativa tal, noll och positiva tal var för sig.
+casioFx7000G:
+  term: Casio fx-7000G
+  text: Eddies programmerbara grafräknare från 1985. På skärmen med 96 × 64 bildpunkter kan hon rita funktionsgrafer direkt på räknaren.
+  image: thumbnails/images/glossary/casioFx7000G.webp
+  alt: Casio fx-7000G med grafisk skärm ovanför de flerfärgade tangenterna.
+charlesBabbage:
+  term: Charles Babbage
+  aliases: [Charles Babbages]
+  text: Han ritade den analytiska maskinen, en mekanisk räknemaskin med skilda delar för att lagra tal och utföra beräkningar.
+  image: thumbnails/images/glossary/charlesBabbage.webp
+  alt: Porträtt av Charles Babbage, gravyr av Thomas Dewell Scott från 1871.
+circularSector:
+  term: Cirkelsektor
+  aliases: [cirkelsektorer]
+  text: En tårtbit som avgränsas av två radier och en cirkelbåge. En medelpunktsvinkel på 90° ger en fjärdedel av cirkelskivan.
+  image: thumbnails/images/glossary/circularSector.webp
+  alt: Två vinkelräta radier avgränsar den markerade fjärdedelen av cirkelskivan.
+circumcircle:
+  term: Omskriven cirkel
+  aliases: [omskrivna cirkeln]
+  text: En cirkel genom alla hörn i en månghörning. Alla trianglar har en omskriven cirkel. En fyrhörning har en sådan bara om alla fyra hörnen ligger på samma cirkel.
+  image: thumbnails/images/glossary/circumcircle.webp
+  alt: Triangelns alla tre hörn ligger på cirkelns rand.
+codon:
+  term: Kodon
+  aliases: [kodoner]
+  text: Tre baser i följd i budbärar-RNA. Ett kodon anger en aminosyra eller en stoppsignal när ett protein byggs.
+commonDenominator:
+  term: Gemensam nämnare
+  aliases: [gemensamma nämnaren]
+  text: Med samma nämnare räknar bråken lika stora delar. Då blir ⅓ + ¼ lika med 4/12 + 3/12 = 7/12.
+  image: thumbnails/images/glossary/commonDenominator.webp
+  alt: Fyra markerade tolftedelar och tre till blir sju tolftedelar.
+commutator:
+  term: Kommutator
+  aliases: [kommutatorer]
+  text: Gör A och sedan B. Ångra först A och sedan B. Om kuben har förändrats spelar ordningen mellan dragen roll.
+complementaryEvent:
+  term: Komplementhändelse
+  aliases: [komplementet]
+  text: Komplementet till ”minst en buss kommer” är ”ingen buss kommer”. Sannolikheterna för de två händelserna är tillsammans 100 %.
+complexPlane:
+  term: Komplexa talplanet
+  aliases: [komplexa planet]
+  text: Här kan man rita komplexa tal som punkter. För 3 + 2i går man tre steg åt höger och två uppåt från origo.
+  image: thumbnails/images/glossary/complexPlane.webp
+  alt: Vägen till 3 + 2i går tre rutor åt höger och två uppåt.
+conformality:
+  term: Konformitet
+  aliases: [vinkeltrogen]
+  text: Två kurvor möts i samma vinkel efter avbildningen som före den, även om deras längder ändras.
+  image: thumbnails/images/glossary/conformality.webp
+  alt: Rutnätets linjer korsar fortfarande varandra i räta vinklar efter avbildningen.
+conjugation:
+  term: Konjugation
+  text: På kuben flyttar du först de önskade bitarna på plats med en dragföljd X. Utför en känd dragföljd och ångra sedan X. Då får du samma effekt på ett annat ställe.
+convex:
+  term: Konvex
+  aliases: [konvexa]
+  text: Välj två valfria punkter i området. Hela den raka sträckan mellan dem ska ligga i området. En inbuktning kan bryta den egenskapen.
+  image: thumbnails/images/glossary/convex.webp
+  alt: Den övre sträckan ligger helt i figuren. Den undre går delvis utanför.
+coprime:
+  term: Relativt prima
+  aliases: [sinsemellan prima]
+  text: Två heltal är relativt prima om 1 är deras enda gemensamma positiva delare. Det gäller till exempel 8 och 15.
+cyclicQuadrilateral:
+  term: Cyklisk fyrhörning
+  aliases: [inskriven fyrhörning]
+  text: Alla fyra hörnen ligger på samma cirkel. I en konvex cyklisk fyrhörning är summan av två motstående vinklar 180°.
+  image: thumbnails/images/glossary/cyclicQuadrilateral.webp
+  alt: En fyrhörning inskriven i en cirkel med två motstående vinklar markerade.
+damping:
+  term: Dämpning
+  text: En svängning förlorar energi, exempelvis genom friktion. Utan nya knuffar blir utslagen allt mindre.
+  image: thumbnails/images/glossary/damping.webp
+  alt: Svängningens utslag blir mindre med tiden.
+decisionTree:
+  term: Beslutsträd
+  aliases: [beslutsträdet]
+  text: Varje förgrening står för ett val eller en slumpmässig händelse. En väg från roten till ett löv beskriver ett möjligt förlopp.
+  image: thumbnails/images/glossary/decisionTree.webp
+  alt: Den markerade vägen går först åt vänster och sedan åt höger till ett löv.
+designLoad:
+  term: Dimensionerande last
+  aliases: [dimensionerande lasten]
+  text: Den last som används när man kontrollerar en konstruktionsdel. I Eddies förenklade modell multipliceras grundlasten med en faktor för stöten.
+differentialEquation:
+  term: Differentialekvation
+  aliases: [differentialekvationer]
+  text: En ekvation där en okänd funktion och en eller flera av dess derivator ingår. Den kan till exempel beskriva hur snabbt en spänning stiger.
+dijkstra:
+  term: Dijkstras algoritm
+  aliases: [Dijkstra]
+  text: Hittar kortaste vägar i ett nät där ingen kant har negativ kostnad. Räknas kostnaden i minuter hittar algoritmen den snabbaste vägen.
+  image: thumbnails/images/glossary/dijkstra.webp
+  alt: Från A till B kostar den övre vägen 2 + 3, den direkta vägen 7 och den nedre 4 + 4.
+diophantineEquation:
+  term: Diofantisk ekvation
+  aliases: [diofantiska ekvationer]
+  text: En polynomekvation med heltalskoefficienter där man söker heltalslösningar. Vid ett boskapsköp duger det ju inte med en halv ko.
+diophantus:
+  term: Diofantos från Alexandria
+  aliases: [Diofantos]
+  text: En matematiker från antiken som gett namn åt diofantiska ekvationer. En känd gåta beskriver hans liv i bråkdelar och frågar hur gammal han blev.
+distributedLoad:
+  term: Utbredd last
+  aliases: [linjelast]
+  text: En kraft fördelad över en sträcka. Varje meter av en jämntjock, homogen balk bidrar med lika mycket tyngd.
+  image: thumbnails/images/glossary/distributedLoad.webp
+  alt: Lika långa kraftpilar är jämnt fördelade längs balken.
+downflooding:
+  term: Vatteninträngning
+  aliases: [downflooding]
+  text: När fartyget kränger hamnar oskyddade öppningar under vattenlinjen och vatten strömmar in. På Vasa kom vattnet in genom öppna kanonportar.
+  image: thumbnails/images/glossary/downflooding.webp
+  alt: Vatten strömmar in genom en öppning på fartygets lägre sida.
+dynamicLoad:
+  term: Dynamisk last
+  aliases: [dynamiska laster]
+  text: En last som ändras så snabbt att den belastade kroppens rörelse spelar roll. Ett exempel är stöten när man landar efter ett hopp.
+eigenvalue:
+  term: Egenvärde
+  aliases: [egenvärden]
+  text: En matris kan avbilda en vektor som inte är noll på en multipel av sig själv. Faktorn är ett egenvärde och vektorn en tillhörande egenvektor.
+  image: thumbnails/images/glossary/eigenvalue.webp
+  alt: Pilarna v och 2v pekar åt samma håll. Den andra är dubbelt så lång.
+elementaryCharge:
+  term: Elementarladdning
+  aliases: [elementarladdningen]
+  text: Den positiva storheten e är beloppet av elektronens laddning. En elektron har laddningen −e och en proton +e.
+epitaph:
+  term: Gravskrift
+  aliases: [epitaf]
+  text: En kort text till minne av en avliden. I gåtan om Diofantos ger den ledtrådar till hans ålder.
+expectedValue:
+  term: Väntevärde
+  aliases: [väntevärden, förväntningsvärde, förväntningsvärden]
+  text: Medelvärdet av möjliga utfall, viktade med sina sannolikheter. För en rättvis tärning är det 3,5 trots att ingen sida visar det talet.
+  image: thumbnails/images/glossary/expectedValue.webp
+  alt: Sex lika höga staplar balanserar mitt emellan 3 och 4.
+extendedEuclid:
+  term: Utökade Euklides algoritm
+  text: Algoritmen hittar den största gemensamma delaren och skriver den som en summa av heltalsmultiplar av de två talen. Till exempel är 6 = 3 · 18 − 48.
+fibonacciNumbers:
+  term: Fibonaccital
+  aliases: [Fibonacciföljden]
+  text: Från och med det tredje talet är varje tal summan av de två föregående. Efter 1, 1, 2, 3, 5 och 8 kommer 13.
+  image: thumbnails/images/glossary/fibonacciNumbers.webp
+  alt: Kvadrater med sidorna 1, 1, 2, 3 och 5 fyller en rektangel med måtten 5 gånger 8.
+flange:
+  term: Fläns
+  aliases: [flänsar, flänsarna]
+  text: De breda delarna upptill och nedtill på en I-balk kallas flänsar. Det smala livet binder ihop dem.
+  image: thumbnails/images/glossary/flange.webp
+  alt: Den övre och den undre flänsen i en I-profil är markerade.
+fourColorTheorem:
+  term: Fyrfärgssatsen
+  aliases: [fyrfärgsproblemet]
+  text: Fyra färger räcker för en plan karta med sammanhängande områden. Områden som delar en gränssträcka måste ha olika färger. En enda gemensam punkt räcker inte.
+  image: thumbnails/images/glossary/fourColorTheorem.webp
+  alt: Varje område gränsar till de tre andra, så fyra färger behövs.
+gameTheory:
+  term: Spelteori
+  text: Studerar beslut där utfallet också beror på hur andra agerar. Om en bluff lönar sig beror till exempel på hur motspelaren reagerar.
+grayCode:
+  term: Graykod
+  aliases: [Gray-kod]
+  text: Bara en bit ändras mellan två värden i följd. Ett exempel med två bitar är 00 → 01 → 11 → 10.
+  image: thumbnails/images/glossary/grayCode.webp
+  alt: På vägen från 00 via 01, 11 och 10 tillbaka till 00 ändras en bit i varje steg.
+greatestCommonDivisor:
+  term: Största gemensamma delare
+  aliases: [sgd, största gemensamma delaren]
+  text: Det största positiva heltal som delar båda talen utan rest. För 48 och 18 är det 6.
+  image: thumbnails/images/glossary/greatestCommonDivisor.webp
+  alt: Sträckan 6 ryms åtta gånger i 48 och tre gånger i 18.
+gutshot:
+  term: Hålstege
+  aliases: [gutshot, gutshot draw]
+  text: En ofullständig stege med en lucka i mitten. Med 6, 7, 9 och 10 är det bara en åtta som passar.
+  image: thumbnails/images/glossary/gutshot.webp
+  alt: Den åtta som saknas mellan 6, 7 och 9, 10 har en streckad ram.
+hallResistance:
+  term: Hallresistans
+  aliases: [Hallresistansen]
+  text: Man mäter spänningen tvärs mot strömriktningen och delar den med strömstyrkan. Resultatet är Hallresistansen.
+  image: thumbnails/images/glossary/hallResistance.webp
+  alt: Strömmen går åt höger. Spänningen mäts mellan överkanten och underkanten.
+harmonicSum:
+  term: Harmonisk summa
+  aliases: [harmoniska summan]
+  text: Summan 1 + ½ + ⅓ + … + 1/n. Varje ny term är mindre än den förra, men summan växer över alla gränser när n ökar.
+heel:
+  term: Krängning
+  aliases: [krängningsvinkel]
+  text: Ett fartyg lutar åt sidan kring sin längdaxel. Krängningsvinkeln mäter hur långt det lutar från upprätt läge.
+  image: thumbnails/images/glossary/heel.webp
+  alt: Vinkeln mellan den lutande masten och lodlinjen är markerad.
+holomorphicMap:
+  term: Holomorf avbildning
+  aliases: [holomorf funktion]
+  text: En funktion som är komplext deriverbar i varje punkt i ett öppet område. Där derivatan är skild från noll bevaras vinklarna mellan korsande kurvor.
+huffmanCode:
+  term: Huffmankod
+  aliases: [Huffman-kod, Huffman-koder]
+  text: En prefixkod där vanliga tecken oftast får korta kodord. För givna frekvenser ger den lägsta möjliga medelantal bitar per tecken bland binära prefixkoder.
+  image: thumbnails/images/glossary/huffmanCode.webp
+  alt: Den korta vägen till A är 0. Vägarna till B och C är 10 respektive 11.
+imo:
+  term: Internationella matematikolympiaden
+  aliases: [IMO]
+  text: Skolelever från många länder löser sex bevisuppgifter under två dagar. Här hör A1–A3 till första dagen och B1–B3 till andra dagen.
+independentTrials:
+  term: Oberoende försök
+  aliases: [oberoende upprepningar]
+  text: Tidigare resultat ändrar inte oddsen i nästa försök. Även efter fem kronor i rad är sannolikheten för klave 50 % med ett rättvist mynt.
+induction:
+  term: Matematisk induktion
+  aliases: [induktionsbevis, induktionssteg]
+  text: Först bevisar man ett startfall. Sedan visar man att varje sant fall medför nästa. Precis som med dominobrickor räcker det för hela raden.
+  image: thumbnails/images/glossary/induction.webp
+  alt: Varje fallande dominobricka välter nästa.
+invertedPendulum:
+  term: Inverterad pendel
+  aliases: [omvänd pendel]
+  text: Tyngdpunkten ligger ovanför vridpunkten. Som en penna på fingertoppen tippar pendeln alltmer om man inte parerar rörelsen.
+  image: thumbnails/images/glossary/invertedPendulum.webp
+  alt: En massa sitter högst upp på en lutande stång med vridpunkten på en vagn nedanför.
+jeepProblem:
+  term: Jeepproblemet
+  aliases: [jeepmodellen]
+  text: Hur långt kommer man med begränsad bärförmåga om man får lägga upp förråd längs vägen? Även turerna för att fylla förråden kostar proviant.
+kicker:
+  term: Sidokort
+  aliases: [kicker]
+  text: Vid tvåpar är sidokortet det femte kortet. Om två spelare har samma par vinner den som har högst sidokort.
+  image: thumbnails/images/glossary/kicker.webp
+  alt: Båda händerna har två sjuor och två fyror. Som femte kort slår nian sexan.
+klausVonKlitzing:
+  term: Klaus von Klitzing
+  text: Fysikern fick Nobelpriset i fysik 1985 för upptäckten av den kvantiserade Halleffekten. Resistanskonstanten h/e² bär hans namn.
+laplaceTransform:
+  term: Laplacetransform
+  aliases: [Laplacetransformen, Laplaces metod]
+  text: Omvandlar en funktion av tiden till en funktion av variabeln s. Derivator kan då uttryckas med multiplikation med s och lämpliga begynnelsevärden.
+lawOfLargeNumbers:
+  term: Stora talens lag
+  text: När samma slumpförsök upprepas oberoende många gånger närmar sig den relativa frekvensen för en händelse dess sannolikhet.
+  image: thumbnails/images/glossary/lawOfLargeNumbers.webp
+  alt: Den relativa frekvensen varierar kraftigt i början och närmar sig sedan linjen för 50 procent.
+likelihood:
+  term: Likelihood
+  aliases: [likelihoodfunktion]
+  text: Hur väl förklarar en hypotes det man har sett? Eddie jämför hur rimlig samma kompassavläsning vore på olika platser.
+linearization:
+  term: Linjärisering
+  aliases: [linjärisera]
+  text: Nära en vald punkt ersätter man en kurva med dess tangent som approximation. För små vinklar i radianer får man då sin(x) ≈ x.
+  image: thumbnails/images/glossary/linearization.webp
+  alt: Sinuskurvan och tangenten ligger nära varandra vid origo men glider isär åt höger.
+magneticDeclination:
+  term: Magnetisk deklination
+  aliases: [missvisning]
+  text: Vinkeln mellan geografiskt norr och den nordriktning som en magnetkompass visar. Den varierar med plats och tid.
+  image: thumbnails/images/glossary/magneticDeclination.webp
+  alt: Kompassnålen pekar öster om den streckade linjen mot geografiskt norr.
+matrixDisplay:
+  term: Matrisskärm
+  aliases: [matrisdisplay]
+  text: Ett rutnät av bildpunkter som kan styras var för sig. Räknaren kan visa både siffror, bokstäver och kurvor i samma rutnät.
+  image: thumbnails/images/glossary/matrixDisplay.webp
+  alt: Enskilda mörka bildpunkter bildar en parabel i rutnätet.
+metacenter:
+  term: Metacentrum
+  text: När ett fartyg lutar lite förskjuts flytkraftens angreppspunkt. Flytkraftens nya verkningslinje skär den ursprungliga ungefär i metacentrum.
+  image: thumbnails/images/glossary/metacenter.webp
+  alt: Lyftkraftens lodlinje skär skrovets lutande mittlinje i M.
+metrology:
+  term: Metrologi
+  text: Vetenskapen om mätning. Den undersöker till exempel hur två laboratorier kan försäkra sig om att de menar samma sak med en ohm.
+minimalCounterexample:
+  term: Minimalt motexempel
+  aliases: [minsta motexemplet]
+  text: Det minsta fall som skulle motbevisa ett påstående. Här vore det kartan med minst antal områden bland dem som kräver fler än fyra färger.
+modulo:
+  term: Modulo
+  text: När man räknar modulo 12 spelar bara resten vid division med 12 roll. På en klocka hamnar visaren på samma ställe efter 15 timmar som efter 3.
+  image: thumbnails/images/glossary/modulo.webp
+  alt: Efter ett helt varv och ytterligare ett kvarts varv pekar visaren på 3.
+monotonicity:
+  term: Monotonicitet
+  text: När indata ökar går en monoton funktion antingen aldrig nedåt eller aldrig uppåt. Vid strikt monotonicitet ger olika indata alltid olika värden.
+  image: thumbnails/images/glossary/monotonicity.webp
+  alt: Kurvan stiger, är vågrät en bit och stiger sedan igen.
+nestedIntervals:
+  term: Nästlade intervall
+  aliases: [intervallinkapsling]
+  text: Varje slutet intervall ligger i det föregående. Om inget är tomt och längderna går mot noll finns exakt ett tal i alla intervallen.
+  image: thumbnails/images/glossary/nestedIntervals.webp
+  alt: Fyra allt kortare intervall innehåller samma markerade punkt.
+opcode:
+  term: Operationskod
+  aliases: [opcode, operationskoder]
+  text: Den del av en maskininstruktion som anger vad processorn ska göra, till exempel addera två tal.
+openEndedDraw:
+  term: Öppet stegdrag
+  aliases: [open-ended draw, open-ended]
+  text: Fyra kort i följd som kan bilda en stege åt båda hållen. Till 6, 7, 8 och 9 passar både en femma och en tia.
+  image: thumbnails/images/glossary/openEndedDraw.webp
+  alt: En femma till vänster eller en tia till höger fullbordar följden 6, 7, 8, 9.
+optimum:
+  term: Optimum
+  text: Det bästa möjliga värdet under de givna villkoren. När Eddie ska ta sig över gården är det den lägsta möjliga riskpoängen.
+parallelAxisTheorem:
+  term: Steiners sats
+  aliases: [parallellaxelsatsen]
+  text: Flyttas en axel genom tyngdpunkten parallellt sträckan d ökar yttröghetsmomentet med A · d². A är tvärsnittsarean.
+  image: thumbnails/images/glossary/parallelAxisTheorem.webp
+  alt: En axel går genom ytans tyngdpunkt. En parallell axel ligger på avståndet d ovanför.
+parityVector:
+  term: Paritetsvektor
+  aliases: [paritetsvektorer]
+  text: En lista med nollor och ettor visar vilka exponenter som är jämna och udda. För 12 = 2² · 3¹ med primtalen i ordningen 2, 3 blir vektorn (0, 1).
+partialFractions:
+  term: Partialbråksuppdelning
+  aliases: [partialbråk]
+  text: Man delar upp en kvot av polynom i en summa av enklare bråk. Det är ofta lättare att transformera tillbaka varje del för sig.
+pascalsTriangle:
+  term: Pascals triangel
+  text: En taltriangel med ettor längs kanterna. Varje tal inuti är summan av de två talen snett ovanför. En rad lyder 1, 3, 3, 1.
+  image: thumbnails/images/glossary/pascalsTriangle.webp
+  alt: De markerade talen 1 och 2 ger tillsammans 3 på raden under.
+permutation:
+  term: Permutation
+  aliases: [permutationer]
+  text: En omordning där varje föremål förekommer exakt en gång. På kuben beskriver den vilken bit som hamnar på vilken plats.
+  image: thumbnails/images/glossary/permutation.webp
+  alt: Tre pilar visar hur ordningen A, B, C ändras till C, A, B.
+permutationParity:
+  term: Permutationens paritet
+  aliases: [en permutations paritet]
+  text: En permutation kan byggas upp genom att byta plats på två föremål i taget. Antalet byten är alltid jämnt eller alltid udda, oavsett hur man gör.
+pigeonholePrinciple:
+  term: Lådprincipen
+  aliases: [duvslagsprincipen]
+  text: Lägg fem strumpor i fyra lådor. Minst en låda måste innehålla två eller fler strumpor. På samma sätt kan man visa att en egenskap måste upprepas.
+  image: thumbnails/images/glossary/pigeonholePrinciple.webp
+  alt: Fem punkter i fyra fack. I facket längst ned till höger finns två.
+plaintext:
+  term: Klartext
+  text: Det ursprungliga meddelandet före kryptering. Den krypterade versionen kallas chiffertext.
+planarGraph:
+  term: Planär graf
+  aliases: [planära grafer]
+  text: Ett nätverk som går att rita i planet utan att kanterna korsar varandra. Kanterna får bara mötas i gemensamma ändpunkter.
+  image: thumbnails/images/glossary/planarGraph.webp
+  alt: Tre noder bildar en triangel. En fjärde inuti är förbunden med alla tre utan att kanterna korsas.
+pointLoad:
+  term: Punktlast
+  aliases: [punktlaster]
+  text: I modellen verkar hela kraften i en enda punkt. Ett hjul på en lång bro kan ofta beskrivas så.
+  image: thumbnails/images/glossary/pointLoad.webp
+  alt: En enda kraftpil pekar nedåt mitt på balken.
+polynomial:
+  term: Polynom
+  text: Ett uttryck som 3x² − 2x + 5. Variabelns exponenter får bara vara heltal från noll och uppåt.
+positiveEquilibrium:
+  term: Positiv jämvikt
+  text: Ett bestånd större än noll som är lika stort efter ett steg i modellen. Här ersätter de överlevande ynglen precis den förra generationen.
+posterior:
+  term: Posteriorfördelning
+  aliases: [posterior]
+  text: Sannolikhetsfördelningen efter en ny observation. Här visar den hur sannolik varje möjlig position är efter mätningen.
+powerOfPoint:
+  term: En punkts potens
+  aliases: [punktens potens]
+  text: Kvadraten på avståndet till cirkelns medelpunkt minus radien i kvadrat. Värdet är noll på cirkeln, negativt innanför och positivt utanför.
+  image: thumbnails/images/glossary/powerOfPoint.webp
+  alt: Potensen är negativ inuti cirkeln, noll på cirkeln och positiv utanför.
+prefixCode:
+  term: Prefixkod
+  aliases: [prefixkoder]
+  text: Inget kodord är början på ett annat. Därför ser man direkt var varje kodord slutar, även utan skiljetecken.
+  image: thumbnails/images/glossary/prefixCode.webp
+  alt: Bitföljden 010110 delas entydigt upp i kodorden 0, 10, 11 och 0.
+primeFactor:
+  term: Primfaktor
+  aliases: [primfaktorer, primtalsdelare]
+  text: Ett primtal som delar ett tal utan rest. I 12 = 2 · 2 · 3 förekommer primfaktorn 2 två gånger.
+  image: thumbnails/images/glossary/primeFactor.webp
+  alt: Faktorträdet delar upp 12 i 2 och 6, sedan 6 i 2 och 3.
+primeNumber:
+  term: Primtal
+  text: Ett heltal större än 1 med precis två positiva delare, 1 och talet självt. De första är 2, 3, 5 och 7.
+programLoop:
+  term: Programslinga
+  aliases: [programslingor]
+  text: En följd av instruktioner som datorn upprepar. I en slinga kan samma formel beräknas för hundra olika värden.
+  image: thumbnails/images/glossary/programLoop.webp
+  alt: En pil går från instruktionerna tillbaka till villkoret. Den andra grenen lämnar slingan.
+punchedCard:
+  term: Hålkort
+  text: Ett kort där hålens placering anger data eller instruktioner. Babbages maskin skulle läsa av korten för att få veta vilken beräkning som stod på tur.
+  image: thumbnails/images/glossary/punchedCard.webp
+  alt: Ett schematiskt hålkort med rektangulära hål på olika höjd i kolumnerna.
+quantumHallEffect:
+  term: Kvantiserad Halleffekt
+  aliases: [kvantiserade Halleffekten, kvant-Halleffekten]
+  text: Vid låg temperatur och i ett starkt magnetfält kan Hallresistansen i ett tunt elektronskikt bilda trappsteg som går att återskapa mycket exakt.
+  image: thumbnails/images/glossary/quantumHallEffect.webp
+  alt: När magnetfältet B ökar stiger Hallresistansen i trappsteg med plana platåer.
+radicalAxis:
+  term: Radikalaxel
+  aliases: [radikalaxeln]
+  text: För två cirklar med olika medelpunkter är det linjen genom alla punkter som har samma potens med avseende på båda cirklarna.
+  image: thumbnails/images/glossary/radicalAxis.webp
+  alt: Radikalaxeln går genom cirklarnas båda skärningspunkter och är vinkelrät mot linjen mellan medelpunkterna.
+radicalCenter:
+  term: Radikalcentrum
+  text: Om tre cirklars radikalaxlar möts i en punkt har den punkten samma potens med avseende på alla tre cirklarna.
+  image: thumbnails/images/glossary/radicalCenter.webp
+  alt: De tre streckade radikalaxlarna skär varandra i den markerade punkten.
+readingFrame:
+  term: Läsram
+  aliases: [läsramen]
+  text: Startpunkten avgör hur en följd delas in i grupper om tre. Läser du ABCDEFG från första bokstaven får du ABC och DEF, från andra BCD och EFG.
+  image: thumbnails/images/glossary/readingFrame.webp
+  alt: Samma bokstäver ger grupperna ABC och DEF från A eller BCD och EFG från B.
+recurrenceRelation:
+  term: Rekursionsformel
+  aliases: [rekursion]
+  text: En regel som beräknar nya tal i en följd ur tidigare tal. I fiskmodellen används årets bestånd för att beräkna nästa års bestånd.
+rightingMoment:
+  term: Rätande moment
+  aliases: [upprätande moment]
+  text: När ett fartyg lutar kan tyngdkraften och flytkraften verka längs olika lodlinjer. Det vridmoment som får fartyget att räta upp sig kallas rätande moment.
+  image: thumbnails/images/glossary/rightingMoment.webp
+  alt: Tyngdkraften nedåt till vänster och lyftkraften uppåt till höger rätar upp skrovet.
+secondMomentOfArea:
+  term: Yttröghetsmoment
+  aliases: [yttröghetsmomentet]
+  text: Beskriver hur en tvärsnittsarea är fördelad kring en axel. Varje liten del av arean viktas med kvadraten på sitt avstånd till axeln.
+  image: thumbnails/images/glossary/secondMomentOfArea.webp
+  alt: Två lika stora ytor ligger på olika avstånd från den streckade axeln.
+sectionModulus:
+  term: Böjmotstånd
+  aliases: [böjmotståndet]
+  text: Det elastiska böjmotståndet är yttröghetsmomentet delat med avståndet från neutralaxeln till tvärsnittets yttersta fiber.
+  image: thumbnails/images/glossary/sectionModulus.webp
+  alt: Dubbelpilen går från neutralaxeln till I-profilens överkant.
+squarefreePart:
+  term: Kvadratfri del
+  aliases: [kvadratfria delen]
+  text: Det som återstår när man delar ett positivt heltal med den största kvadrat som delar talet. För 72 = 6² · 2 återstår 2.
+  image: thumbnails/images/glossary/squarefreePart.webp
+  alt: 72 rutor bildar två kvadrater med 6 gånger 6 rutor i varje.
+stateFeedback:
+  term: Tillståndsregulator
+  aliases: [tillståndsåterkoppling]
+  text: Regulatorn beräknar en korrigering utifrån systemets aktuella tillstånd. För pendeln används bland annat lutningsvinkeln och hur snabbt vinkeln ändras.
+stationaryPoint:
+  term: Derivera och sätt derivatan lika med noll
+  text: Derivatan anger lutningen. Där den är noll är tangenten horisontell. Man måste sedan kontrollera om punkten är ett minimum.
+  image: thumbnails/images/glossary/stationaryPoint.webp
+  alt: Tangenten är vågrät i parabelns lägsta punkt.
+systemOfEquations:
+  term: Ekvationssystem
+  text: Flera ekvationer som ska gälla samtidigt. Värdena x = 3 och y = 2 uppfyller både x + y = 5 och x − y = 1.
+  image: thumbnails/images/glossary/systemOfEquations.webp
+  alt: De två linjerna skär varandra i punkten (3, 2).
+thickening:
+  term: Förtjockning
+  aliases: [buffertzon]
+  text: Lägg en cirkelskiva med samma radie kring varje punkt i området. Föreningen av skivorna ger det utvidgade området. Överlapp räknas bara en gång.
+  image: thumbnails/images/glossary/thickening.webp
+  alt: En jämnbred kant med rundade ytterhörn omger den ursprungliga figuren.
+transferFunction:
+  term: Överföringsfunktion
+  aliases: [överföringsfunktioner]
+  text: Beskriver hur ett linjärt tidsinvariant system reagerar på en insignal. Vid noll begynnelsevillkor är den kvoten mellan utsignalens och insignalens Laplacetransformer.
+vonKlitzingConstant:
+  term: Von Klitzings konstant
+  aliases: [von Klitzing-konstanten]
+  text: Plancks konstant h delad med elementarladdningen e i kvadrat. Kvoten h/e² mäts i ohm och används som referens för resistans.

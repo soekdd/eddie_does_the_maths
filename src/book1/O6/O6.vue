@@ -237,9 +237,9 @@
 					</div>
 					<div>
 						{{ t( "sections.interactive.highPrecision" ) }}:
-						<code>{{ result.xApprox }}</code><br>
+						<code class="approximation">{{ result.xApprox }}</code><br>
 						{{ t( "sections.interactive.radius" ) }}:
-						<code>{{ result.dxApprox }}</code>
+						<Katex :tex="result.radiusTex" />
 					</div>
 					<div>
 						{{ t( "sections.interactive.width" ) }}:
@@ -257,17 +257,17 @@
 			>
 				<div v-if="result.okAll">
 					{{ t( "sections.interactive.okPrefix" ) }}
-					<code>x1={{ fmt(result.x1, 10) }}</code>
+					<Katex :tex="`x_1=${fmt(result.x1, 10)}`" />
 					{{ t( "sections.interactive.okMiddle" ) }}
-					<code>n={{ result.N }}</code>:
+					<Katex :tex="`n=${result.N}`" />:
 					<Katex tex="0<x_n<x_{n+1}<1" />.
 				</div>
 				<div v-else>
 					{{ t( "sections.interactive.failPrefix" ) }}
-					<code>n={{ result.failAt }}</code>.
+					<Katex :tex="`n=${result.failAt}`" />.
 					{{ t( "sections.interactive.failValues" ) }}
-					<code>x_n={{ fmt(result.failXn, 10) }}</code>,
-					<code>x_{n+1}={{ fmt(result.failXn1, 10) }}</code>.
+					<Katex :tex="`x_n=${fmt(result.failXn, 10)}`" />,
+					<Katex :tex="`x_{n+1}=${fmt(result.failXn1, 10)}`" />.
 				</div>
 			</v-alert>
 		</div>
@@ -281,11 +281,11 @@
 				<v-table density="compact">
 					<thead>
 						<tr>
-							<th>n</th>
-							<th class="text-right">a_n</th>
-							<th class="text-right">b_n</th>
-							<th class="text-right">b_n-a_n</th>
-							<th class="text-right">1/n</th>
+							<th><Katex tex="n" /></th>
+							<th class="text-right"><Katex tex="a_n" /></th>
+							<th class="text-right"><Katex tex="b_n" /></th>
+							<th class="text-right"><Katex tex="b_n-a_n" /></th>
+							<th class="text-right"><Katex tex="\frac{1}{n}" /></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -305,9 +305,9 @@
 				<v-table density="compact">
 					<thead>
 						<tr>
-							<th>n</th>
-							<th class="text-right">x_n</th>
-							<th class="text-right">x_{n+1}</th>
+							<th><Katex tex="n" /></th>
+							<th class="text-right"><Katex tex="x_n" /></th>
+							<th class="text-right"><Katex tex="x_{n+1}" /></th>
 							<th class="text-right">{{ t( "sections.calculation.check" ) }}</th>
 						</tr>
 					</thead>
@@ -515,7 +515,7 @@ function scaledToDisplayNumber( value ) {
 	return Number( `${sign}${whole}.${frac.slice( 0, 17 )}` );
 }
 
-function formatScientificScaled( value, sigDigits = 3 ) {
+function formatScientificScaledTex( value, sigDigits = 3 ) {
 	if ( value === 0n ) {
 		return "0";
 	}
@@ -526,7 +526,7 @@ function formatScientificScaled( value, sigDigits = 3 ) {
 		`${s[ 0 ]}.${s.slice( 1, sigDigits ).padEnd( sigDigits - 1, "0" )}` :
 		s[ 0 ];
 
-	return `${mantissa}e${exponent}`;
+	return `${mantissa}\\cdot 10^{${exponent}}`;
 }
 
 function computeHighPrecisionApproximation( N ) {
@@ -535,8 +535,8 @@ function computeHighPrecisionApproximation( N ) {
 	const radius = ( b - a ) / 2n;
 
 	return {
-		x:      formatScaled( mid ),
-		radius: formatScientificScaled( radius )
+		x:         formatScaled( mid ),
+		radiusTex: formatScientificScaledTex( radius )
 	};
 }
 
@@ -609,7 +609,7 @@ function runCheck() {
 			BN:         bounds.BN,
 			width:      bounds.width,
 			xApprox:    highPrecision.x,
-			dxApprox:   highPrecision.radius,
+			radiusTex:  highPrecision.radiusTex,
 			boundsRows: bounds.rows,
 			seqRows:    seq.rows,
 			okAll:      seq.fail === null,
@@ -668,4 +668,5 @@ runCheck();
 
 <style scoped>
 ol > li { margin: 0.35rem 0; }
+.approximation { overflow-wrap: anywhere; }
 </style>

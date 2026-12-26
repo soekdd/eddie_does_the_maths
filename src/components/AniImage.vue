@@ -45,7 +45,7 @@ const props = defineProps( {
 	minAnimationDelayMs: { type: Number, default: 3000 }
 } );
 
-const images = import.meta.glob( "../**/*.webp", { eager: true, import: "default" } );
+const images = import.meta.glob( [ "../**/*.webp", "!../images/glossary/**" ], { eager: true, import: "default" } );
 const animations = import.meta.glob( "../**/*.mp4", { eager: true, import: "default" } );
 const animationByImage = Object.fromEntries( Object.entries( images )
 	.map( ( [ path, imageUrl ] ) => [ imageUrl, animations[ path.replace( /\.webp$/, ".mp4" ) ] ] )

@@ -17,18 +17,18 @@ sections:
   part1:
     title: "Part 1 - Strictly speaking, dynamic loads should be calculated via impulse"
     p1: "In an impact, the load is not only “weight,” but above all a time-dependent force history. Strictly speaking, the calculation runs via impulse:"
-    p2: "This immediately shows: a short braking time <code>\\Delta t</code> means large force peaks. How high the peak really becomes additionally depends on stiffness, damping, and contact history."
+    p2: "This immediately shows: a short braking time <katex tex=\"\\Delta t\" /> means large force peaks. How high the peak really becomes additionally depends on stiffness, damping, and contact history."
     p3: "In everyday design work, engineers often make life easier here and replace the full impact calculation with a surcharge factor:"
-    p4: "The factor <code>k</code> is therefore a substitute for “everything dynamic”: velocity, braking time, vibration behavior, and uncertainties."
+    p4: "The factor <katex tex=\"k\" /> is therefore a substitute for “everything dynamic”: velocity, braking time, vibration behavior, and uncertainties."
   part2:
     title: "Part 2 - Dynamic loads thought of intuitively (TGL vs. DIN back then)"
     imageIdea: "The idea in one picture"
     slow: "<strong>Slow:</strong> A heavy man sits down on the sofa. Heavy, but rather calm."
     fast: "<strong>Fast and hard:</strong> A child jumps from the sofa onto the floor. Lighter, but a short bang."
     p1: "For the calculation, we use a didactic mental model:"
-    baseLoad: "Base load: <code>F_k</code>"
-    surcharge: "Surcharge: <code>k</code>"
-    designLoad: "Design load: <code>F_d</code>"
+    baseLoad: "Base load: <katex tex=\"F_k\" />"
+    surcharge: "Surcharge: <katex tex=\"k\" />"
+    designLoad: "Design load: <katex tex=\"F_d\" />"
     note: "Important: this is intentionally simplified and not an exact quotation of the standards. It only shows what is meant by “differentiated by load character.”"
   part3:
     title: "Part 3 - Common inputs for all calculation paths"
@@ -54,7 +54,7 @@ sections:
     title: "Part 4 - Conclusion"
     f1: "<strong>TGL way of thinking:</strong> not only “how heavy,” but also “how does it happen?”"
     f2: "<strong>DIN (back then):</strong> one surcharge for everything, robust and simple"
-    p1: "In short: TGL appears finer (<code>\\text{sits down}\\neq \\text{jumps}</code>), DIN (back then) coarser, but easier to apply. Today DIN also distinguishes according to load character."
+    p1: "In short: TGL appears finer (<katex tex=\"\\text{sits down}\\neq \\text{jumps}\" />), DIN (back then) coarser, but easier to apply. Today DIN also distinguishes according to load character."
 interactive:
   title: "Interactive"
   massMan: "Man mass"

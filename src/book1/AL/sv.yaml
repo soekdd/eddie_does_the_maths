@@ -160,15 +160,15 @@ bernoulli:
     resultPrefix: "Den aktuella körningen ger"
     resultMiddle: "(det vill säga"
     resultSuffix: ")."
-    empty: "Kör emulatorn för att se resultatet för <code>n</code>."
+    empty: "Kör emulatorn för att se resultatet för <katex tex=\"n\" />."
   inputs:
     n: "n (för B(2n-1); Not G-demo: n=4 -> B7)"
     startValuesTitle: "Bernoulli-startvärden (för Not G-demon)"
     b1: "B1 (som bråk)"
     b3: "B3 (som bråk)"
     b5: "B5 (som bråk)"
-    warning: "För att beräkna riktiga <code>B_{2n-1}</code>-värden behöver du alla tidigare udda Bernoullital. Detta gränssnitt ligger medvetet nära Not G: det beräknar ett illustrativt exempel med <code>B_1,B_3,B_5</code>."
-  formulaNote: "Här är <code>A_0, A_1, A_3, A_5</code> de ”mekaniska” koefficienterna som fås genom produkter och divisioner, exakt på det sätt korten kan utföra dem."
+    warning: "För att beräkna riktiga <katex tex=\"B_{2n-1}\" />-värden behöver du alla tidigare udda Bernoullital. Detta gränssnitt ligger medvetet nära Not G: det beräknar ett illustrativt exempel med <katex tex=\"B_1,B_3,B_5\" />."
+  formulaNote: "Här är <katex tex=\"A_0, A_1, A_3, A_5\" /> de ”mekaniska” koefficienterna som fås genom produkter och divisioner, exakt på det sätt korten kan utföra dem."
   result:
     fraction: "Utdata (bråk)"
     decimal: "Decimalform (endast visning)"
@@ -178,15 +178,15 @@ bernoulli:
   store:
     const1: "Konstant 1"
     const2: "Konstant 2"
-    factorA: "Faktor A"
-    factorB: "Faktor B"
-    currentA: "A_k (aktuell)"
-    term: "Term (A_k·B_k)"
+    factorA: "Faktor <katex tex=\"A\" />"
+    factorB: "Faktor <katex tex=\"B\" />"
+    currentA: "<katex tex=\"A_k\" /> (aktuell)"
+    term: "Term (<katex tex=\"A_k\\cdot B_k\" />)"
     denominator1: "Nämnardel 1"
     denominator2: "Nämnardel 2"
     denominatorProduct: "Nämnarprodukt"
-    kCounter: "k-räknare"
-    sum: "S (delsumma)"
+    kCounter: "<katex tex=\"k\" />-räknare"
+    sum: "<katex tex=\"S\" /> (delsumma)"
     info: "Minneslayouten följer nu Data/Working/Result; avsnitt 13...23 genereras som en loop."
   deck:
     l1: "2*n -> V4,V5,V6"
@@ -226,8 +226,8 @@ reduceFractions:
   inputs:
     numerator: "Täljare z (heltal)"
     denominator: "Nämnare n (heltal)"
-  warning: "Nämnaren <code>n</code> får inte vara <code>0</code>. Om den är negativ flyttas tecknet uppåt så att <code>n&gt;0</code> förblir sant."
-  formulaNote: "Kortprogrammet beräknar först <code>g=\\gcd(z,n)</code> och dividerar sedan <code>z'=\\frac{z}{g},\\;n'=\\frac{n}{g}</code>."
+  warning: "Nämnaren <katex tex=\"n\" /> får inte vara <katex tex=\"0\" />. Om den är negativ flyttas tecknet uppåt så att <katex tex=\"n>0\" /> förblir sant."
+  formulaNote: "Kortprogrammet beräknar först <katex tex=\"g=\\gcd(z,n)\" /> och dividerar sedan <katex tex=\"z'=\\frac{z}{g},\\;n'=\\frac{n}{g}\" />."
   result:
     fraction: "Förkortat bråk"
     gcdDecimal: "sgd och decimalvärde"
@@ -235,12 +235,12 @@ reduceFractions:
     loops: "Loopar: {count}"
     cards: "Kort: {count}"
   store:
-    normalizedNumerator: "z (normaliserad)"
-    positiveDenominator: "n (>0)"
-    absNumerator: "|z|"
-    absDenominator: "|n|"
+    normalizedNumerator: "<katex tex=\"z\" /> (normaliserad)"
+    positiveDenominator: "<katex tex=\"n>0\" />"
+    absNumerator: "<katex tex=\"|z|\" />"
+    absDenominator: "<katex tex=\"|n|\" />"
     loopCounter: "Loopräknare"
-    gcd: "sgd g"
+    gcd: "sgd <katex tex=\"g\" />"
     info: "Programmet använder den euklidiska loopen (L4...L9); därefter divideras täljare och nämnare med sgd."
   errors:
     denominatorZero: "Nämnaren får inte vara 0."
@@ -264,11 +264,11 @@ horner:
   subtitle: "Kortsekvens för <b>MUL/ADD</b> i en Horner-loop."
   formulaTitle: "Formel (Horner)"
   intro:
-    empty: "Ange koefficienter och ett värde för <code>x</code>."
+    empty: "Ange koefficienter och ett värde för <katex tex=\"x\" />."
   inputs:
     coefficients: "Koefficienter (högsta grad -> konstant)"
     x: "x (heltal)"
-  warning: "Exempel: <code>2,-3,0,5</code> betyder <code>p(x)=2x^3-3x^2+0x+5</code>."
+  warning: "Exempel: <code>2,-3,0,5</code> betyder <katex tex=\"p(x)=2x^3-3x^2+0x+5\" />."
   formulaNote: "I stället för att bilda potenser direkt använder kortprogrammet bara multiplikation och addition."
   result:
     value: "Polynomvärde"
@@ -280,8 +280,8 @@ horner:
     cards: "Kort: {count}"
   store:
     const0: "Konstant 0"
-    accumulator: "Horner-ackumulator y"
-    px: "p(x)"
+    accumulator: "Horner-ackumulator <katex tex=\"y\" />"
+    px: "<katex tex=\"p(x)\" />"
     info: "Varje koefficientkort genererar exakt två operationer i mill: <code>MUL</code>, sedan <code>ADD</code>."
   errors:
     coefficientsEmpty: "Koefficienter: ange minst ett värde."
@@ -297,13 +297,13 @@ primeTest:
   subtitle: "Provdivision via restberäkning med <b>DIV/MUL/SUB</b>."
   formulaTitle: "Formel (resttest)"
   intro:
-    prime: "<code>{n}</code> är <b>primtal</b>."
-    composite: "<code>{n}</code> är <b>inte ett primtal</b>; minsta delare: <b>{divisor}</b>."
-    empty: "Ange ett heltal <code>n≥2</code>."
+    prime: "<katex tex=\"{n}\" /> är <b>primtal</b>."
+    composite: "<katex tex=\"{n}\" /> är <b>inte ett primtal</b>; minsta delare: <b>{divisor}</b>."
+    empty: "Ange ett heltal <katex tex=\"n\\ge 2\" />."
   inputs:
     n: "n (heltal)"
-  warning: "Delare som testas är <code>d=2,3,...,⌊√n⌋</code>."
-  formulaNote: "En delare finns om resten <code>r</code> är 0."
+  warning: "Delare som testas är <katex tex=\"d=2,3,\\dots,\\lfloor\\sqrt{n}\\rfloor\" />."
+  formulaNote: "En delare finns om resten <katex tex=\"r\" /> är 0."
   result:
     classification: "Klassificering"
     prime: "Primtal"
@@ -320,7 +320,7 @@ primeTest:
     primeFlag: "Primtalsflagga (1/0)"
     divisor: "Delare"
     checks: "Kontroller"
-    info: "Resten beräknas som hos Euklides: <code>r = n - floor(n/d)*d</code>."
+    info: "Resten beräknas som hos Euklides: <katex tex=\"r=n-\\left\\lfloor\\frac{n}{d}\\right\\rfloor\\cdot d\" />."
   errors:
     minN: "n måste vara minst 2."
   deck:
@@ -343,13 +343,13 @@ sqrt:
   formulaTitle: "Formel (Heron/Newton)"
   intro:
     result: "Efter {iterations} iterationer:"
-    empty: "Välj <code>N</code>, startvärdet <code>x_0</code> och antalet iterationer."
+    empty: "Välj <katex tex=\"N\" />, startvärdet <katex tex=\"x_0\" /> och antalet iterationer."
   inputs:
     n: "N (heltal, >0)"
     iterations: "Iterationer"
     x0: "Startvärde x0 (bråk tillåtet, t.ex. 1 eller 3/2)"
-  warning: "Iterationsformel: <code>x_{k+1}=\\frac{1}{2}\\left(x_k+\\frac{N}{x_k}\\right)</code>."
-  formulaNote: "Vid varje varv kommer <code>x_k</code> närmare <code>\\sqrt{N}</code>."
+  warning: "Iterationsformel: <katex tex=\"x_{k+1}=\\frac{1}{2}\\left(x_k+\\frac{N}{x_k}\\right)\" />."
+  formulaNote: "Vid varje varv kommer <katex tex=\"x_k\" /> närmare <katex tex=\"\\sqrt{N}\" />."
   result:
     approximation: "Approximation"
     decimalError: "Decimalform & fel"

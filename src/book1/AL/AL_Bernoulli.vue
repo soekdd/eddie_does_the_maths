@@ -17,7 +17,7 @@
 >
 	<template #intro>
 		<template v-if="result">
-			{{ t( "bernoulli.intro.resultPrefix" ) }} <code>n={{ n }}</code>
+			{{ t( "bernoulli.intro.resultPrefix" ) }} <Katex :tex="`n=${n}`" />
 			{{ t( "bernoulli.intro.resultMiddle" ) }} <Katex :tex="`B_{${2 * n - 1}}`" />)
 			<b><Katex :tex="toKaTeXFrac(result.frac)" /></b>.
 		</template>
@@ -144,7 +144,8 @@
 						<tbody>
 							<tr v-for="entry in section.entries" :key="`${section.key}-${entry.col}`">
 								<td><code>V{{ entry.col }}</code></td>
-								<td>{{ entry.label }}</td>
+								<td v-if="entry.tex"><Katex :tex="entry.tex" /></td>
+								<td v-else v-html="entry.label" />
 								<td class="mono text-right">{{ storeView(entry.col) }}</td>
 							</tr>
 						</tbody>
@@ -445,19 +446,19 @@ const storeLayout = computed( () => [
 		entries: [
 			{ col: 1, label: t( "bernoulli.store.const1" ) },
 			{ col: 2, label: t( "bernoulli.store.const2" ) },
-			{ col: 3, label: "n" },
-			{ col: 21, label: "B1" },
-			{ col: 22, label: "B3" },
-			{ col: 23, label: "B5" }
+			{ col: 3, tex: "n" },
+			{ col: 21, tex: "B_1" },
+			{ col: 22, tex: "B_3" },
+			{ col: 23, tex: "B_5" }
 		]
 	},
 	{
 		key:     "working",
 		title:   t( "common.workingColumns" ),
 		entries: [
-			{ col: 4, label: "2n-1" },
-			{ col: 5, label: "2n+1" },
-			{ col: 6, label: "2n" },
+			{ col: 4, tex: "2n-1" },
+			{ col: 5, tex: "2n+1" },
+			{ col: 6, tex: "2n" },
 			{ col: 7, label: t( "bernoulli.store.factorA" ) },
 			{ col: 8, label: t( "bernoulli.store.factorB" ) },
 			{ col: 11, label: t( "bernoulli.store.currentA" ) },
@@ -473,7 +474,7 @@ const storeLayout = computed( () => [
 		title:   t( "common.resultColumns" ),
 		entries: [
 			{ col: 13, label: t( "bernoulli.store.sum" ) },
-			{ col: 24, label: "B_{2n-1}" }
+			{ col: 24, tex: "B_{2n-1}" }
 		]
 	}
 ] );
