@@ -92,7 +92,7 @@ imageZoomer:
   zoom: Suurenna
   close: Sulje
   contentAria: Zoomattu sisältö
-  aiGenerated: AI generated
+  aiGenerated: Tekoälyn luoma
 markdownDownload:
   fileNameFallback: kuvaus
   buttonLabel: Markdown

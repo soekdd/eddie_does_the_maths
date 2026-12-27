@@ -76,7 +76,7 @@ forumThread:
   loadFailed: "Kommentare konnten nicht geladen werden."
   saveCommentFailed: "Kommentar konnte nicht gespeichert werden."
   saveReplyFailed: "Antwort konnte nicht gespeichert werden."
-  realtimeFailed: "PocketBase realtime subscribe failed:"
+  realtimeFailed: "Echtzeit-Updates von PocketBase konnten nicht abonniert werden:"
 imageZoomer:
   zoom: "Zoom"
   close: "Schließen"

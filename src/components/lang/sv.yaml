@@ -81,7 +81,7 @@ imageZoomer:
   zoom: "Zooma"
   close: "Stäng"
   contentAria: "Zoomat innehåll"
-  aiGenerated: "AI generated"
+  aiGenerated: "AI-genererad"
 markdownDownload:
   fileNameFallback: "beskrivning"
   buttonLabel: "Markdown"
